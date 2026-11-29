@@ -152,6 +152,19 @@ portrait (P18) and a Commons category. Gallery refs preferred from files dated 1
   pairs fall out of name-matching in titles, but most of those people are not visible in a
   usable face, so "2% recall" measures the titles, not the matcher.
 
+### Cross-corpus search: a 586-person writer pool vs the 2015 ceremony photos
+
+Pool: 586 Dutch writers born 1930-1949 with refs (327 carrying a dated 2005+ file), built in
+24 min. Corpus: 108 usable faces in 71 non-community Erasmus Prize 2015 photos. Result: **3
+matches, all at 0.53-0.59 and all below the usable band; two are provably wrong** (the label
+was a writer who died in 2010, five years before the corpus).
+
+Read that as a property of the corpus, not of the matcher: the unlabelled faces at that
+ceremony are guests and staff, not writers, so a writer pool cannot name them. A cross-corpus
+search is cheap (about a minute once the pool exists) and the pool is the expensive part
+(~2.4 s per person), so the decision to make in advance is whether the corpus plausibly
+contains the pool at all — evidence for that is one labelled sample, not a bigger gallery.
+
 ### Cohort sampling trap (cost two builds)
 
 `ORDER BY ?p LIMIT 500` on Wikidata sorts the QID **IRI as a string**, so `Q1000123` sorts
