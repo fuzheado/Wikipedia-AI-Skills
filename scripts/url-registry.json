@@ -1759,7 +1759,7 @@
    "classification": "unicode_domain_example"
   }
  },
- "generated_at": "2026-11-24T18:31:27Z",
+ "generated_at": "2026-12-02T03:50:18Z",
  "generator": "scripts/refresh-url-registry.py",
  "skip": {
   "example": "illustrative placeholder URLs",
