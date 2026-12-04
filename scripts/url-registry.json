@@ -3,6 +3,8 @@
   "http://127.0.0.1:8000": "2026-11-16T17:43:56Z",
   "http://127.0.0.1:8000/docs": "2026-11-16T17:43:57Z",
   "http://commons.wikimedia.org/entity/M37200540": "2026-11-10T15:20:28Z",
+  "http://commons.wikimedia.org/entity/M7650719": "2026-12-04T06:37:00Z",
+  "http://commons.wikimedia.org/entity/M7729447": "2026-12-04T06:37:01Z",
   "http://commons.wikimedia.org/wiki/Special:FilePath/": "2026-11-10T15:20:29Z",
   "http://commons.wikimedia.org/wiki/Special:FilePath/Eiffel_Tower_from_below.jpg": "2026-11-10T15:20:30Z",
   "http://example.com": "2026-08-10T12:57:50Z",
@@ -101,6 +103,8 @@
   "https://commons.wikimedia.org/api/rest_v1/": "2026-11-10T15:21:26Z",
   "https://commons.wikimedia.org/api/rest_v1/page/image/Example.jpg/800px": "2026-08-10T12:57:50Z",
   "https://commons.wikimedia.org/entity/": "2026-08-10T12:57:50Z",
+  "https://commons.wikimedia.org/entity/M7650719": "2026-12-04T06:37:02Z",
+  "https://commons.wikimedia.org/entity/M7729447": "2026-12-04T06:37:03Z",
   "https://commons.wikimedia.org/rest.php/oauth2": "2026-08-10T12:57:50Z",
   "https://commons.wikimedia.org/w/api.php": "2026-11-10T15:21:27Z",
   "https://commons.wikimedia.org/w/api.php?action=query&list=search": "2026-09-20T19:06:48Z",
@@ -132,7 +136,7 @@
   "https://commons.wikimedia.org/wiki/Commons_talk:Flickypedia": "2026-10-03T13:51:59Z",
   "https://commons.wikimedia.org/wiki/File:Example.jpg": "2026-08-10T12:57:50Z",
   "https://commons.wikimedia.org/wiki/File:GLAM_CSI_report_2024.pdf": "2026-10-03T13:52:01Z",
-  "https://commons.wikimedia.org/wiki/MediaWiki:Titleblacklist": "2026-09-03T22:46:59Z",
+  "https://commons.wikimedia.org/wiki/MediaWiki:Titleblacklist": "2026-12-04T06:37:15Z",
   "https://commons.wikimedia.org/wiki/Special:BotPasswords": "2026-11-10T15:21:43Z",
   "https://commons.wikimedia.org/wiki/Special:FilePath/Example.jpg?width=800": "2026-08-10T12:57:50Z",
   "https://commons.wikimedia.org/wiki/Special:FilePath/File:Example.jpg": "2026-08-10T12:57:50Z",
@@ -180,7 +184,7 @@
   "https://en.wikipedia.org/api/rest_v1/data/citation/mediawiki/https://example.com": "2026-08-10T12:57:50Z",
   "https://en.wikipedia.org/api/rest_v1/data/citation/mediawiki/https://example.com/article": "2026-08-10T12:57:50Z",
   "https://en.wikipedia.org/api/rest_v1/page/Albert_Einstein/html": "2026-08-10T12:57:50Z",
-  "https://en.wikipedia.org/api/rest_v1/page/summary/Ada_Lovelace": "2026-09-03T22:47:00Z",
+  "https://en.wikipedia.org/api/rest_v1/page/summary/Ada_Lovelace": "2026-12-04T06:37:16Z",
   "https://en.wikipedia.org/api/rest_v1/page/summary/Python_(programming_language": "2026-08-10T12:57:50Z",
   "https://en.wikipedia.org/api/rest_v1/page/summary/Title": "2026-11-10T15:22:26Z",
   "https://en.wikipedia.org/api/rest_v1/search/page?q=quantum+mechanics&limit=10": "2026-08-10T12:57:50Z",
@@ -545,6 +549,8 @@
   "https://qs-dev.toolforge.org/": "2026-11-10T15:27:21Z",
   "https://qs-dev.toolforge.org/batch/new?v1=": "2026-11-10T15:27:22Z",
   "https://qs-dev.toolforge.org/batch/new?v1=<encoded": "2026-08-10T12:57:50Z",
+  "https://query-next.wikidata.org/sparql": "2026-12-04T06:36:59Z",
+  "https://query-scholarly-next.wikidata.org/sparql": "2026-12-04T06:36:59Z",
   "https://query.wikidata.org": "2026-11-10T15:27:23Z",
   "https://query.wikidata.org/": "2026-11-10T15:27:24Z",
   "https://query.wikidata.org/embed.html": "2026-11-10T15:27:25Z",
@@ -778,7 +784,7 @@
   "https://www.mediawiki.org/wiki/Help:Subpages": "2026-11-10T15:30:09Z",
   "https://www.mediawiki.org/wiki/Help:TemplateStyles": "2026-11-10T15:30:10Z",
   "https://www.mediawiki.org/wiki/How_to_report_a_bug": "2026-09-17T16:48:28Z",
-  "https://www.mediawiki.org/wiki/Manual:$wgIllegalFileChars": "2026-09-03T22:47:01Z",
+  "https://www.mediawiki.org/wiki/Manual:$wgIllegalFileChars": "2026-12-04T06:37:17Z",
   "https://www.mediawiki.org/wiki/Manual:Categorylinks_table": "2026-09-20T19:09:15Z",
   "https://www.mediawiki.org/wiki/Manual:Pywikibot": "2026-11-10T15:30:11Z",
   "https://www.mediawiki.org/wiki/Manual:Pywikibot/Cookbook": "2026-11-10T15:30:12Z",
@@ -786,6 +792,7 @@
   "https://www.mediawiki.org/wiki/Manual:RevisionDelete": "2026-11-10T15:30:14Z",
   "https://www.mediawiki.org/wiki/MinT#Disclaimer": "2026-11-16T17:46:25Z",
   "https://www.mediawiki.org/wiki/Phabricator/Bots": "2026-09-17T16:48:29Z",
+  "https://www.mediawiki.org/wiki/Product_Safety_and_Integrity/hCaptcha": "2026-12-04T06:37:04Z",
   "https://www.mediawiki.org/wiki/Reporting_security_bugs": "2026-09-17T16:48:30Z",
   "https://www.mediawiki.org/wiki/Specs/HTML/2.1.0": "2026-11-10T15:30:16Z",
   "https://www.mediawiki.org/wiki/Structured_Discussions/Deprecation": "2026-11-10T15:30:17Z",
@@ -828,6 +835,7 @@
   "https://www.wikidata.org/wiki/Wikidata:Disambiguation": "2026-11-10T15:30:43Z",
   "https://www.wikidata.org/wiki/Wikidata:Embedding_Project": "2026-11-10T15:30:45Z",
   "https://www.wikidata.org/wiki/Wikidata:MCP": "2026-10-05T19:30:48Z",
+  "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update": "2026-12-04T06:37:06Z",
   "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/queries/examples": "2026-11-10T15:30:46Z",
   "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/queries/examples/advanced": "2026-11-10T15:30:47Z",
   "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/query_limits": "2026-11-10T15:30:48Z",
@@ -1430,6 +1438,14 @@
    "allow_reason": "Illustrative placeholder or code fragment, not a literal URL to verify",
    "classification": "example"
   },
+  "https://query-next.wikidata.org/sparql": {
+   "allow_reason": "Illustrative placeholder or code fragment, not a literal URL to verify",
+   "classification": "example"
+  },
+  "https://query-scholarly-next.wikidata.org/sparql": {
+   "allow_reason": "Illustrative placeholder or code fragment, not a literal URL to verify",
+   "classification": "example"
+  },
   "https://query.wikidata.org/sparql": {
    "allow_reason": "Illustrative placeholder or code fragment, not a literal URL to verify",
    "classification": "example"
@@ -1759,7 +1775,7 @@
    "classification": "unicode_domain_example"
   }
  },
- "generated_at": "2026-12-02T03:50:18Z",
+ "generated_at": "2026-12-04T06:37:14Z",
  "generator": "scripts/refresh-url-registry.py",
  "skip": {
   "example": "illustrative placeholder URLs",
@@ -1769,6 +1785,8 @@
   "http://127.0.0.1:8000": 0,
   "http://127.0.0.1:8000/docs": 0,
   "http://commons.wikimedia.org/entity/M37200540": 200,
+  "http://commons.wikimedia.org/entity/M7650719": 200,
+  "http://commons.wikimedia.org/entity/M7729447": 200,
   "http://commons.wikimedia.org/wiki/Special:FilePath/": 200,
   "http://commons.wikimedia.org/wiki/Special:FilePath/Eiffel_Tower_from_below.jpg": 200,
   "http://example.com": -1,
@@ -1867,6 +1885,8 @@
   "https://commons.wikimedia.org/api/rest_v1/": 200,
   "https://commons.wikimedia.org/api/rest_v1/page/image/Example.jpg/800px": -1,
   "https://commons.wikimedia.org/entity/": -1,
+  "https://commons.wikimedia.org/entity/M7650719": 200,
+  "https://commons.wikimedia.org/entity/M7729447": 200,
   "https://commons.wikimedia.org/rest.php/oauth2": -2,
   "https://commons.wikimedia.org/w/api.php": 200,
   "https://commons.wikimedia.org/w/api.php?action=query&list=search": 200,
@@ -2311,6 +2331,8 @@
   "https://qs-dev.toolforge.org/": 200,
   "https://qs-dev.toolforge.org/batch/new?v1=": 200,
   "https://qs-dev.toolforge.org/batch/new?v1=<encoded": -1,
+  "https://query-next.wikidata.org/sparql": -1,
+  "https://query-scholarly-next.wikidata.org/sparql": -1,
   "https://query.wikidata.org": 200,
   "https://query.wikidata.org/": 200,
   "https://query.wikidata.org/embed.html": 200,
@@ -2552,6 +2574,7 @@
   "https://www.mediawiki.org/wiki/Manual:RevisionDelete": 200,
   "https://www.mediawiki.org/wiki/MinT#Disclaimer": 200,
   "https://www.mediawiki.org/wiki/Phabricator/Bots": 200,
+  "https://www.mediawiki.org/wiki/Product_Safety_and_Integrity/hCaptcha": 200,
   "https://www.mediawiki.org/wiki/Reporting_security_bugs": 200,
   "https://www.mediawiki.org/wiki/Specs/HTML/2.1.0": 200,
   "https://www.mediawiki.org/wiki/Structured_Discussions/Deprecation": 200,
@@ -2594,6 +2617,7 @@
   "https://www.wikidata.org/wiki/Wikidata:Disambiguation": 200,
   "https://www.wikidata.org/wiki/Wikidata:Embedding_Project": 200,
   "https://www.wikidata.org/wiki/Wikidata:MCP": 200,
+  "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update": 200,
   "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/queries/examples": 200,
   "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/queries/examples/advanced": 200,
   "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/query_limits": 200,
@@ -2623,5 +2647,5 @@
   "https://your-tool.toolforge.org": -1,
   "https://\u0440\u0443.wikipedia.org": 0
  },
- "user_agent": "wikipedia-ai-skills-url-registry/1.0 (scheduled GitHub Action; https://github.com/fuzheado/Wikipedia-AI-Skills)"
+ "user_agent": "wikipedia-ai-skills-url-registry/1.0 (https://github.com/fuzheado/Wikipedia-AI-Skills)"
 }

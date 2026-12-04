@@ -12,7 +12,12 @@
 set -euo pipefail
 
 UA="sparql-query-demo/1.0 (https://www.wikidata.org; demo@example.com) WikiSkills"
-ENDPOINT="https://query.wikidata.org/sparql"
+# v1 (Blazegraph) and v2 (QLever) both serve /sparql until June 2027; v1 may degrade
+# from February 2027. Point at the new backend without editing this script:
+#   WDQS_ENDPOINT="https://query-next.wikidata.org/sparql" ./sparql-query.sh "SELECT ..."
+# On v2: wikibase:mwapi is unavailable, hint:* is ignored, and a "YYYY-MM-DD"^^xsd:dateTime
+# literal silently matches nothing.
+ENDPOINT="${WDQS_ENDPOINT:-https://query.wikidata.org/sparql}"
 
 if [ $# -eq 0 ] || [ "$1" = "--help" ]; then
     echo "Usage:"

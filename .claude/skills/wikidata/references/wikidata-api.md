@@ -46,7 +46,49 @@ action=wbgetentities&ids=P31&props=labels|descriptions|claims&format=json
 
 ## SPARQL Endpoint
 
-Base: `https://query.wikidata.org/sparql`
+Base: `https://query.wikidata.org/sparql` (v1, Blazegraph)
+v2 (QLever): `https://query-next.wikidata.org/sparql`
+Scholarly subgraph: `query-scholarly.wikidata.org` / `query-scholarly-next.wikidata.org`
+
+Both v1 and v2 answer until **June 2027**; v1 may degrade from **February 2027**. The API is the
+same shape (`?query=…`, `format=json`), so migrating is a URL change plus a query rewrite — see
+"Query compatibility" below.
+
+### Query compatibility (v1 → v2)
+
+| Construct | v2 (QLever) | Rewrite |
+|---|---|---|
+| `SERVICE wikibase:label`, named subqueries | supported | none |
+| `wikibase:mwapi` | **not supported** | call the Action API, then `VALUES` the ids in |
+| `wikibase:decodeURI()` | **not supported** | decode outside SPARQL |
+| `bd:slice`, `bd:sample`, GAS, `hint:*` | not supported / ignored | subqueries, `LIMIT`+`OFFSET`, QLever path search |
+| `"YYYY-MM-DD"^^xsd:dateTime` | **silently matches nothing** | `"YYYY-MM-DDT00:00:00"^^xsd:date` |
+| `"PnD"^^xsd:duration` | not supported | `xsd:dayTimeDuration` |
+| `application/x-binary-rdf-results-table` | 500, not 406 | request `application/sparql-results+json` |
+
+Measured on the live endpoints 2026-11-30: the date-literal row is the dangerous one — v1 returned
+1 row where v2 returned 0, with no error either side. (v1, Blazegraph)
+v2 (QLever): `https://query-next.wikidata.org/sparql`
+Scholarly subgraph: `query-scholarly.wikidata.org` / `query-scholarly-next.wikidata.org`
+
+Both v1 and v2 answer until **June 2027**; v1 may degrade from **February 2027**. The API is the
+same shape (`?query=…`, `format=json`), so migrating is a URL change plus a query rewrite — see
+"Query compatibility" below.
+
+### Query compatibility (v1 → v2)
+
+| Construct | v2 (QLever) | Rewrite |
+|---|---|---|
+| `SERVICE wikibase:label`, named subqueries | supported | none |
+| `wikibase:mwapi` | **not supported** | call the Action API, then `VALUES` the ids in |
+| `wikibase:decodeURI()` | **not supported** | decode outside SPARQL |
+| `bd:slice`, `bd:sample`, GAS, `hint:*` | not supported / ignored | subqueries, `LIMIT`+`OFFSET`, QLever path search |
+| `"YYYY-MM-DD"^^xsd:dateTime` | **silently matches nothing** | `"YYYY-MM-DDT00:00:00"^^xsd:date` |
+| `"PnD"^^xsd:duration` | not supported | `xsd:dayTimeDuration` |
+| `application/x-binary-rdf-results-table` | 500, not 406 | request `application/sparql-results+json` |
+
+Measured on the live endpoints 2026-11-30: the date-literal row is the dangerous one — v1 returned
+1 row where v2 returned 0, with no error either side.
 
 ### Rate Limits
 
