@@ -379,8 +379,13 @@ Wikidata's structured data query endpoint.
 
 | Base URL | Documentation |
 |---|---|
-| `https://query.wikidata.org/sparql` | [SPARQL endpoint](https://query.wikidata.org/) |
+| `https://query.wikidata.org/sparql` | [SPARQL endpoint](https://query.wikidata.org/) — **v1 (Blazegraph)** |
 | `https://query.wikidata.org/embed.html` | Interactive query builder |
+| `https://query-next.wikidata.org/sparql` | **v2 (QLever)** — same request shape; no `wikibase:mwapi`, no `bd:*`, `hint:*` ignored |
+| `https://query-scholarly-next.wikidata.org/sparql` | v2 for the scholarly subgraph |
+
+> ⏳ **Horizon:** v1 and v2 both serve until **June 2027**; v1 may degrade from **February 2027**
+> (probed 2026-11-30). Migration guidance: [WDQS backend update](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update).
 
 ### Parameters
 

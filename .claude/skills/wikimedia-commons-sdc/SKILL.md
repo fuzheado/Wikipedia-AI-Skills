@@ -9,7 +9,7 @@ skill_discovery_hints:
   - keywords: ["AC/DC", "ISA Tool", "OpenRefine Commons", "QuickStatements Commons", "Pattypan"]
   - keywords: ["wbcreateclaim", "wbeditentity", "wbsetclaim", "wbsetlabel", "GLAM Commons"]
   - keywords: ["Structured data editing", "batch SDC", "Commons API editing", "copyright statement", "license statement"]
-last_verified: 2026-10-21
+last_verified: 2026-12-04
 ---
 
 > ⚠️ **User-Agent and authentication required:** All write operations to Wikimedia Commons require authentication. You need a Commons account and either a bot password or OAuth authorization. See the **[wikimedia-auth-oauth](../wikimedia-auth-oauth/SKILL.md)** skill for setup. All HTTP requests need a descriptive `User-Agent` header — see the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill.
@@ -1257,8 +1257,29 @@ def batch_add_sdc(file_list, property_id, value_qid, batch_size=50):
 
 After adding SDC, verify it with the **[wikimedia-commons-sparql](../wikimedia-commons-sparql/SKILL.md)** skill. Example:
 
+```bash
+# 1. Action API: file titles + page ids in the category (no SPARQL service needed)
+curl -sG "https://commons.wikimedia.org/w/api.php" \
+  --data-urlencode "action=query" --data-urlencode "list=categorymembers" \
+  --data-urlencode "cmtitle=Category:My_Collection" --data-urlencode "cmtype=file" \
+  --data-urlencode "cmlimit=500" --data-urlencode "format=json" \
+  -H "User-Agent: MyBot/1.0 (https://example.com; user@example.com)" | jq -r '.query.categorymembers[] | "M\(.pageid)"'
+```
+
 ```sparql
-# Check files in a specific category that are MISSING depicts
+# 2. Those M ids go in with VALUES; works on every endpoint.
+SELECT ?file WHERE {
+  VALUES ?file { <https://commons.wikimedia.org/entity/M7650719> <https://commons.wikimedia.org/entity/M7729447> }
+  FILTER NOT EXISTS { ?file wdt:P180 [] . }
+}
+```
+
+> ⚠️ The `wikibase:mwapi` form below is **Blazegraph-only** — QLever-backed endpoints (WDQS v2, the
+> QLever Commons index) reject it (measured 2026-11-30). Keep it only while you are pinned to WCQS.
+
+```sparql
+# Check files in a specific category that are MISSING depicts (v1 / WCQS only)
+# sparql-v2-allow: mwapi is Blazegraph-only; the two-step form above is the portable one
 SELECT ?file ?title WHERE {
   SERVICE wikibase:mwapi {
     bd:serviceParam wikibase:endpoint "commons.wikimedia.org";

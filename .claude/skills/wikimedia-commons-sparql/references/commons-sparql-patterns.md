@@ -69,6 +69,7 @@ These predicates from the Schema.org vocabulary are available for every MediaInf
 For large result sets, use random sampling to avoid timeouts (especially on WCQS):
 
 ```sparql
+# sparql-v2-allow: Blazegraph-only sampling example; QLever alternative noted below
 # Random sample of 100,000 files with depicts statements
 SELECT (COUNT(DISTINCT(?file)) AS ?count) ?source WHERE {
   SERVICE bd:sample {
@@ -80,13 +81,13 @@ SELECT (COUNT(DISTINCT(?file)) AS ?count) ?source WHERE {
 GROUP BY ?source
 ```
 
-> **Note:** The `bd:sample` SERVICE is a Blazegraph feature and may not be available on QLever. On QLever, use `LIMIT` with `ORDER BY RAND()` or accept results from a LIMIT query.
+> **Note:** The `bd:sample` SERVICE is a Blazegraph extension. It is **not available on QLever-backed endpoints** (WDQS v2, the QLever Commons index) — there, sample with `LIMIT`/`OFFSET`, or pre-select ids through the Action API and pass them in with `VALUES`.
 
 ---
 
 ## Construction of M IDs from Page IDs
 
-When using `wikibase:mwapi` or working with PetScan data, you often get numeric page IDs and need to construct M ID URIs:
+When working with PetScan or Action API data (or `wikibase:mwapi` on a **Blazegraph** endpoint — it does not exist on QLever), you often get numeric page IDs and need to construct M ID URIs:
 
 ```sparql
 BIND(URI(CONCAT('https://commons.wikimedia.org/entity/M', ?pageid)) AS ?file)
@@ -160,7 +161,7 @@ SELECT ?file ?date ?image WHERE {
   ?file wdt:P6216 wd:Q50402863 ;   # public domain
          schema:datePublished ?date ;
          schema:url ?image .
-  FILTER(?date > "2025-01-01"^^xsd:dateTime)
+  FILTER(?date > "2025-01-01T00:00:00"^^xsd:date)   # date-only xsd:dateTime literals match on Blazegraph but silently return 0 rows on QLever
 }
 ORDER BY DESC(?date)
 LIMIT 100

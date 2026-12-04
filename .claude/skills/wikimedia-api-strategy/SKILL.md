@@ -4,7 +4,7 @@ description: Choose the right Wikimedia API or tool for the task — a decision 
 depends_on: [wikimedia-api-access]
 license: MIT
 compatibility: opencode
-last_verified: 2026-10-04
+last_verified: 2026-12-04
 skill_discovery_hints:
   - keywords: ["which API", "best tool", "how to access", "API strategy", "choose between"]
   - keywords: ["REST vs Action", "SPARQL vs API", "Pywikibot vs API", "SQL vs API"]
@@ -58,7 +58,7 @@ What do you want to do?
 |:-:|--------|----------|:----------:|:-------:|:----------:|:------------:|----------|
 | 1 | **REST API** | Single page reads, summaries, HTML content | Read only | Low (~200ms) | Per IP | No | `https://en.wikipedia.org/api/rest_v1/` |
 | 2 | **Action API** | Multi-page queries, filtering, metadata, edits | Read + Write | Low (~200ms) | 200 req/s burst, 50 sustained | For edits | `https://en.wikipedia.org/w/api.php` |
-| 3 | **SPARQL** | Complex graph queries, cross-entity relations | Read only | Medium (1-30s) | 1 req/s sustained, 60s timeout | No | `https://query.wikidata.org/sparql` |
+| 3 | **SPARQL** | Complex graph queries, cross-entity relations | Read only | Medium (1-30s) | 1 req/s sustained, 60s timeout | No | `https://query.wikidata.org/sparql` (v1) · `https://query-next.wikidata.org/sparql` (v2/QLever — both until June 2027, v1 degrades from Feb 2027) |
 | 4 | **SQL Replicas** | Bulk analytics, JOINs across tables, aggregates | Read only | Medium (~1s per query) | Connection pool limited | SSH tunnel + DB creds | Via Toolforge tunnel |
 | 5 | **EventStreams** | Real-time monitoring, live feeds | Read only | Real-time (push) | None (server pushes) | No | `https://stream.wikimedia.org/v2/stream/` |
 | 6 | **Pywikibot** | Bot operations, bulk edits, framework | Read + Write | Varies | Bot-specific | Bot password | Wraps Action API |

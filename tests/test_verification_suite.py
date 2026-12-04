@@ -530,3 +530,89 @@ def test_main_skips_gitignored_markdown(tmp_path, capsys):
     assert rc == 1
     assert "keep/SKILL.md" in out
     assert "assessment-workspace" not in out
+
+
+# ---------------------------------------------------------------------------
+# verify-sparql-v2 (WDQS v1 -> v2 / QLever)
+# ---------------------------------------------------------------------------
+
+sparql_v2 = load("verify-sparql-v2")
+
+
+def make_sparql_skill(tmp_path: Path, query: str) -> Path:
+    d = tmp_path / "skills" / "sparql-skill"
+    d.mkdir(parents=True)
+    (d / "SKILL.md").write_text(
+        "---\nname: sparql-skill\nlast_verified: 2026-08-08\n---\n\n"
+        "```sparql\n" + query + "\n```\n"
+    )
+    return tmp_path / "skills"
+
+
+def test_sparql_v2_clean_on_real_repo():
+    """No false positives on the skills tree as committed."""
+    violations, checked = sparql_v2.scan(SKILLS)
+    assert checked > 0, "expected the skills tree to contain SPARQL"
+    assert violations == [], [f"{v['file']}:{v['line']} {v['rule']}" for v in violations]
+
+
+def test_sparql_v2_flags_mwapi(tmp_path):
+    skills = make_sparql_skill(tmp_path, "SELECT ?x WHERE { SERVICE wikibase:mwapi { ?x ?y ?z } }")
+    violations, _ = sparql_v2.scan(skills)
+    assert [v["rule"] for v in violations] == ["wikibase:mwapi"]
+
+
+def test_sparql_v2_flags_silent_date_literal(tmp_path):
+    """The dangerous class: matches on v1, returns 0 rows on v2, no error either side."""
+    skills = make_sparql_skill(
+        tmp_path, 'SELECT ?i WHERE { ?i wdt:P569 "1952-03-11"^^xsd:dateTime }')
+    violations, _ = sparql_v2.scan(skills)
+    assert [v["rule"] for v in violations] == ["non-SPARQL-1.1 date literal"]
+
+
+def test_sparql_v2_accepts_sparql_11_date(tmp_path):
+    skills = make_sparql_skill(
+        tmp_path, 'SELECT ?i WHERE { ?i wdt:P569 "1952-03-11T00:00:00"^^xsd:date }')
+    violations, _ = sparql_v2.scan(skills)
+    assert violations == []
+
+
+def test_sparql_v2_flags_gas_and_hints(tmp_path):
+    skills = make_sparql_skill(
+        tmp_path,
+        "SELECT ?x WHERE { hint:Query hint:optimizer \"None\". SERVICE gas:service { ?x ?y ?z } }")
+    rules = {v["rule"] for v in sparql_v2.scan(skills)[0]}
+    assert "query hint" in rules and "GAS service" in rules
+
+
+def test_sparql_v2_allow_marker_covers_whole_block(tmp_path):
+    """A deliberate v1-only example stays legal, and only that block is excused."""
+    d = tmp_path / "skills" / "sparql-skill"
+    d.mkdir(parents=True)
+    (d / "SKILL.md").write_text(
+        "---\nname: sparql-skill\nlast_verified: 2026-08-08\n---\n\n"
+        "```sparql\n# sparql-v2-allow: kept for v1 readers\n"
+        "SELECT ?x WHERE { SERVICE wikibase:mwapi { ?x ?y ?z } }\n```\n\n"
+        "```sparql\nSELECT ?y WHERE { SERVICE wikibase:mwapi { ?y ?z ?w } }\n```\n"
+    )
+    violations, _ = sparql_v2.scan(tmp_path / "skills")
+    assert len(violations) == 1, violations
+    assert violations[0]["line"] > 10  # the unmarked block, not the excused one
+
+
+def test_sparql_v2_prose_mentions_are_not_flagged(tmp_path):
+    """Vocabulary in prose is fine; only queries are checked."""
+    d = tmp_path / "skills" / "sparql-skill"
+    d.mkdir(parents=True)
+    (d / "SKILL.md").write_text(
+        "---\nname: sparql-skill\nlast_verified: 2026-08-08\n---\n\n"
+        "Avoid `wikibase:mwapi` and `bd:sample`; they are Blazegraph-only.\n")
+    violations, checked = sparql_v2.scan(tmp_path / "skills")
+    assert violations == [] and checked == 0
+
+
+def test_sparql_v2_json_output(tmp_path, capsys):
+    skills = make_sparql_skill(tmp_path, "SELECT ?x WHERE { SERVICE wikibase:mwapi { ?x ?y ?z } }")
+    assert sparql_v2.main(["--skills-dir", str(skills), "--json"]) == 1
+    out = capsys.readouterr().out
+    assert '"rule": "wikibase:mwapi"' in out

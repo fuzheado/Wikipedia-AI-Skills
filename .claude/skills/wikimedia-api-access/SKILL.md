@@ -8,7 +8,7 @@ skill_discovery_hints:
   - keywords: ["Site Matrix", "sitematrix", "domain mapping", "language code", "language domain", "yue wikipedia", "zh-yue", "interlanguage"]
   - keywords: ["page summary", "page extract", "extintro", "exintro", "page content", "fetch article", "get page"]
   - keywords: ["CORS preflight", "NetworkError", "Load failed", "browser fetch", "Firefox", "Safari", "WebKit", "forbidden header", "OPTIONS 405", "Api-User-Agent"]
-last_verified: 2026-10-04
+last_verified: 2026-12-04
 ---
 
 All requests to Wikimedia APIs **must** include a descriptive `User-Agent` header or they will be blocked (HTTP 403 or 429). This is enforced by the [Wikimedia Foundation User-Agent Policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy).
@@ -76,6 +76,25 @@ response = requests.get('https://en.wikipedia.org/w/api.php', headers=headers, t
 > - **Meta-Wiki:** `https://meta.wikimedia.org/w/api.php` — global user info, cross-wiki settings, Wikimedia Foundation policies
 >
 > The query parameters and response structures are the same; only the domain and the wiki's content differ.
+
+## **Editing rights and CAPTCHA** (changed 1 December 2026)
+
+hCaptcha is now required for **edits made through the API by non-autoconfirmed users**
+([rollout doc](https://www.mediawiki.org/wiki/Product_Safety_and_Integrity/hCaptcha), phab T430520). What that
+means in practice:
+
+| Who is making the edit | Affected? |
+|---|---|
+| A bot account with the `bot` right (`skipcaptcha`) | **No** |
+| The user's own autoconfirmed or OAuth identity | **No** — the challenge applies to non-autoconfirmed accounts |
+| A tool editing **on behalf of newcomers** (fresh accounts, event/workshop tooling) | **Yes** — integrate the ConfirmEdit JS library |
+| Anonymous / IP edits | Already challenged; unchanged |
+
+- The failure surfaces as ConfirmEdit's **`badcaptcha`** error, not one of the usual API error codes.
+- **Do not** retry blindly, attempt to solve the challenge, relay it to a human as text, or create an
+  account to route around it. Stop and hand the decision to a human: a script that keeps hammering
+  `action=edit` after `badcaptcha` is indistinguishable from the bot traffic the change targets.
+- If your tool must act for newcomers, use ConfirmEdit for hCaptcha; there is no API-only exemption.
 
 ## **General Implementation Pattern**
 
