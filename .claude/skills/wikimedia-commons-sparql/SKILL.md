@@ -9,7 +9,7 @@ skill_discovery_hints:
   - keywords: ["depicts", "P180", "schema:url", "schema:contentUrl", "image grid", "commons-query"]
   - keywords: ["federated query Commons", "Commons Wikidata federation", "cross-project SPARQL"]
   - keywords: ["file metadata", "copyright SPARQL", "license SPARQL", "media dimensions", "camera data"]
-last_verified: 2026-09-15
+last_verified: 2026-12-04
 ---
 
 > ⚠️ **User-Agent required:** All HTTP requests to Wikimedia endpoints need a descriptive `User-Agent` header. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns. Requests without a proper User-Agent will be blocked with HTTP 403.
@@ -72,7 +72,7 @@ The biggest difference from Wikidata SPARQL is that **subjects are M IDs** (Medi
 
 ### Finding M IDs
 
-**Method 1: By Commons file title.** Use the `wikibase:mwapi` SERVICE (see [Pattern 7: Media from a Specific Commons Category](#pattern-7-media-from-a-specific-commons-category) below) or construct the URI directly:
+**Method 1: By Commons file title.** Ask the Action API for the page id, or use the `wikibase:mwapi` SERVICE on a **Blazegraph** endpoint only (see [Pattern 7](#pattern-7-media-from-a-specific-commons-category); `mwapi` does not exist on QLever), then construct the URI directly:
 
 ```sparql
 BIND(URI(CONCAT("http://commons.wikimedia.org/entity/M", ?pageid)) AS ?file)
@@ -99,7 +99,7 @@ BIND(URI(CONCAT("http://commons.wikimedia.org/entity/M", ?pageid)) AS ?file)
 | Get file dimensions | `?file schema:width ?w ; schema:height ?h .` | Both |
 | Find files by camera model | `?file wdt:P4082 wd:Q649631 .` (Canon EOS 5D) | Both |
 | Federated: file depicts + Wikidata label | `SERVICE <https://query.wikidata.org/sparql> { ... }` | Both |
-| Files in a Commons category | `SERVICE wikibase:mwapi { ... wikibase:endpoint "commons.wikimedia.org" ... }` | Both |
+| Files in a Commons category | Action API `list=categorymembers` → `VALUES ?file { <…/entity/M…> }` (or `SERVICE wikibase:mwapi`, **Blazegraph only**) | v1 / WCQS; **not on QLever** |
 | Count files by file type | `SELECT ?encoding (COUNT(*) AS ?total) { ?file schema:encodingFormat ?encoding . } GROUP BY ?encoding` | Both |
 | Find files with point-of-view coordinates | `?file wdt:P1259 ?coords .` (Map view) | Both |
 
@@ -442,9 +442,44 @@ LIMIT 100
 
 ### Pattern 7: Media from a Specific Commons Category
 
-Uses the `wikibase:mwapi` SERVICE to find all files in a Category:
+> ⚠️ **`wikibase:mwapi` is Blazegraph-only.** It is **not available on QLever-backed endpoints**
+> (WDQS v2 and the QLever Commons index): WDQS v2 fails to parse it
+> (`parse_error … Unresolved prefixed name: mwapi:*`) and `qlever.dev/api/wikimedia-commons` answers the
+> `SERVICE` with **404** (both measured 2026-11-30). The portable form is two steps — the Action API
+> gives you `title` **and** `pageid`, from which the M id is just `M<pageid>`, and then you feed those
+> URIs into the query with `VALUES`.
+
+```bash
+# Step 1 — Action API (works everywhere, no mwapi)
+curl -sG "https://commons.wikimedia.org/w/api.php" \
+  --data-urlencode "action=query" --data-urlencode "list=categorymembers" \
+  --data-urlencode "cmtitle=Category:Spoken English Wikipedia" \
+  --data-urlencode "cmtype=file" --data-urlencode "cmlimit=500" \
+  --data-urlencode "format=json" \
+  -H "User-Agent: MyBot/1.0 (https://example.com; user@example.com)" \
+  | jq -r '.query.categorymembers[] | "\(.title)\tM\(.pageid)"'
+```
 
 ```sparql
+# Step 2 — VALUES of M-id URIs built from those pageids (index-friendly, no join on schema:url)
+SELECT ?file ?label WHERE {
+  VALUES ?file { <http://commons.wikimedia.org/entity/M7650719>
+                 <http://commons.wikimedia.org/entity/M7729447> }
+  OPTIONAL { ?file rdfs:label ?label FILTER(LANG(?label) = "en") }
+}
+```
+
+> **Not yet verified:** the step-2 join that maps titles to file IRIs (`schema:url` + `STRENDS`)
+> timed out on the QLever Commons index (HTTP 504) and the WCQS endpoint did not return JSON during
+> this audit, so the M-id/`VALUES` route is the one with confirmed inputs. The Commons Query Service
+> has **no published v2/QLever migration plan yet** — check
+> [the migration hub](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update)
+> before rewriting Commons queries for v2.
+
+The `wikibase:mwapi` form below is kept for **v1 / WCQS** endpoints only:
+
+```sparql
+# sparql-v2-allow: v1/WCQS-only example (mwapi is Blazegraph-only)
 # Files directly in Category:Spoken English Wikipedia
 SELECT ?member WHERE {
   BIND("Category:Spoken English Wikipedia" AS ?category) .
@@ -464,6 +499,7 @@ SELECT ?member WHERE {
 To construct M IDs from the MWAPI output:
 
 ```sparql
+# sparql-v2-allow: v1/WCQS-only example, kept for readers pinned to Blazegraph
 SELECT ?file ?category WHERE {
   BIND("Category:Media from iNaturalist" AS ?category) .
   SERVICE wikibase:mwapi {
@@ -549,6 +585,7 @@ LIMIT 1000
 ### Pattern D: Camera analytics — cameras used by iNaturalist contributors
 
 ```sparql
+# sparql-v2-allow: v1/WCQS-only example (mwapi is Blazegraph-only)
 SELECT DISTINCT ?capturedWith ?capturedWithLabel (COUNT(?file) AS ?counts)
 WITH {
   SELECT ?file ?title WHERE {
@@ -582,14 +619,10 @@ ORDER BY DESC(?counts)
 ### ⚠️ Federation Performance Notes
 
 - Federated queries are **slower** than single-endpoint queries — expect 10-60s
-- On WCQS, the Blazegraph optimizer can interfere with federated queries. Add hints if needed:
-  ```sparql
-  hint:Query hint:optimizer "None"
-  ```
-  or
-  ```sparql
-  hint:Prior hint:runFirst true
-  ```
+- On **WCQS (Blazegraph only)**, the optimizer can interfere with federated queries; older guidance suggested
+  `hint:Query hint:optimizer "None"` / `hint:Prior hint:runFirst true`. Those hints are **Blazegraph
+  extensions**: QLever-based endpoints accept them but ignore them, so restructure the query instead
+  (subqueries, and `VALUES` to force early evaluation).
 - On QLever, federation performance is generally better due to the QLever engine's design
 - For performance, consider fetching data from Wikidata first (small result set), then using `VALUES` to pass it to the Commons endpoint
 
@@ -681,7 +714,7 @@ ORDER BY DESC(?count)
 
 - 1.5 billion triples/year growth — data volumes will continue increasing
 - MediaInfo vocabulary is a subset of the full Wikidata property space — not all properties are equally populated on Commons files
-- The query you write may need to use a random sample (`bd:sample` SERVICE on WCQS) to avoid timeouts on large result sets
+- Large result sets need sampling to avoid timeouts. `bd:sample` is **Blazegraph-only** (WCQS); it is not available on QLever, where you sample with `LIMIT`/`OFFSET` or by pre-selecting ids via the Action API
 
 ---
 

@@ -14,7 +14,7 @@ skill_discovery_hints:
   - keywords: ["translation", "content translation", "cross-language", "recommendation"]
   - keywords: ["LLM", "chat completions", "Qwen", "OpenAI-compatible", "text generation", "LiftWing Studio", "large language model"]
   - keywords: ["429", "rate limited", "rate limit", "Toolforge", "high-throughput", "burst", "LLM testing"]
-last_verified: 2026-11-02
+last_verified: 2026-12-04
 ---
 
 > 🛑 **Read this BEFORE writing a probe or a request.** The endpoint contracts are in
@@ -240,7 +240,7 @@ should be re-checked rather than assumed either way.
 ### Capabilities
 
 Works today: chat & text completions (OpenAI-compatible), streaming,
-multilingual input, context up to 32K tokens, and tool/function calling for
+multilingual input, context up to 262,144 tokens on `llm-qwen38-27b` (32,768 on `llm-qwen36-27b`), and tool/function calling for
 public general-purpose models. Wikitech documents hosted tools including
 `current_date` and `wikipedia_semantic_search`, plus a shared **tool-server**
 (REST + MCP, T436892) — but that server is **internal-only**

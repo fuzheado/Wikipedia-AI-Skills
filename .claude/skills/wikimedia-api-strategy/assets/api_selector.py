@@ -143,6 +143,10 @@ def recommend(description: str, has_db_access: Optional[bool] = None,
         else:
             result["method"] = "sparql"
             result["endpoint"] = "https://query.wikidata.org/sparql"
+            # v2/QLever serves the same API; both live until June 2027 (v1 degrades from Feb 2027)
+            result["endpoint_v2"] = "https://query-next.wikidata.org/sparql"
+            # v2/QLever serves the same API; both live until June 2027 (v1 degrades from Feb 2027)
+            result["endpoint_v2"] = "https://query-next.wikidata.org/sparql"
             result["reason"] = "Best alternative when SQL replicas are unavailable."
             result["alternatives"] = [
                 {"method": "action_api", "why": "For very small datasets (<50 items)"}
@@ -181,6 +185,10 @@ def recommend(description: str, has_db_access: Optional[bool] = None,
     elif category == "graph":
         result["method"] = "sparql"
         result["endpoint"] = "https://query.wikidata.org/sparql"
+            # v2/QLever serves the same API; both live until June 2027 (v1 degrades from Feb 2027)
+            result["endpoint_v2"] = "https://query-next.wikidata.org/sparql"
+            # v2/QLever serves the same API; both live until June 2027 (v1 degrades from Feb 2027)
+            result["endpoint_v2"] = "https://query-next.wikidata.org/sparql"
         result["reason"] = "SPARQL is the only way to do complex graph traversal across Wikidata entities."
         result["alternatives"] = [
             {"method": "action_api", "why": "For single-entity lookups (wbgetentities is faster for one QID)"}

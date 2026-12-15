@@ -8,7 +8,7 @@ skill_discovery_hints:
   - keywords: ["SPARQL", "Wikidata", "knowledge graph", "semantic query", "QID", "Q number", "P number", "entity"]
   - keywords: ["cross-wiki", "interlanguage", "sitelink", "language link", "gap analysis"]
   - keywords: ["image", "P18", "property lookup", "item type", "instance of", "P31"]
-last_verified: 2026-09-29
+last_verified: 2026-12-04
 ---
 
 > ⚠️ **User-Agent required:** All curl and code examples in this skill access Wikimedia APIs. Requests without a descriptive `User-Agent` header will be blocked with HTTP 403 or 429. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns. Before writing any code, load that skill for the required User-Agent boilerplate.
@@ -175,6 +175,24 @@ English *description*, no `en` label.
 ## **SPARQL Query Service**
 
 Wikidata's most powerful query interface is the **SPARQL endpoint** at `https://query.wikidata.org`. It allows you to ask complex, relational questions across the entire knowledge graph.
+
+> ⏳ **Two backends, one deadline** (probed live 2026-11-30, [migration hub](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update)). `query.wikidata.org` (Blazegraph, v1) and **`query-next.wikidata.org` (QLever, v2)** both serve `/sparql` **until June 2027**; v1 may begin **degrading from February 2027** as capacity moves to v2. The scholarly pair is `query-scholarly[-next].wikidata.org`.
+>
+> - ✅ **`SERVICE wikibase:label` works unchanged on v2** — no rewrite needed. Named subqueries work too.
+> - ❌ **Not available on v2:** `wikibase:mwapi` (call the Action API, then pass the ids in with `VALUES`), `wikibase:decodeURI()`, `bd:slice`, `bd:sample`, and GAS. `hint:*` directives are *accepted but ignored*, so a hint-tuned query silently gets slower rather than failing.
+> - ⚠️ **Silent wrong answers, not errors:** a non-SPARQL-1.1 date literal such as `"1952-03-11"^^xsd:dateTime` returns **1 row on v1 and 0 rows on v2**. Write `"1952-03-11T00:00:00"^^xsd:date`, and use `xsd:dayTimeDuration` rather than `xsd:duration`.
+> - ⚠️ Asking for `application/x-binary-rdf-results-table` returns **HTTP 500** on v2 — it looks like an outage rather than an unsupported format.
+>
+> `scripts/sparql-query.sh` reads `WDQS_ENDPOINT`, so you can point it at v2 without editing the script.
+
+> ⏳ **Two backends, one deadline** (probed live 2026-11-30, [migration hub](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update)). `query.wikidata.org` (Blazegraph, v1) and **`query-next.wikidata.org` (QLever, v2)** both serve `/sparql` **until June 2027**; v1 may begin **degrading from February 2027** as capacity moves to v2. The scholarly pair is `query-scholarly[-next].wikidata.org`.
+>
+> - ✅ **`SERVICE wikibase:label` works unchanged on v2** — no rewrite needed. Named subqueries work too.
+> - ❌ **Not available on v2:** `wikibase:mwapi` (call the Action API, then pass the ids in with `VALUES`), `wikibase:decodeURI()`, `bd:slice`, `bd:sample`, and GAS. `hint:*` directives are *accepted but ignored*, so a hint-tuned query silently gets slower rather than failing.
+> - ⚠️ **Silent wrong answers, not errors:** a non-SPARQL-1.1 date literal such as `"1952-03-11"^^xsd:dateTime` returns **1 row on v1 and 0 rows on v2**. Write `"1952-03-11T00:00:00"^^xsd:date`, and use `xsd:dayTimeDuration` rather than `xsd:duration`.
+> - ⚠️ Asking for `application/x-binary-rdf-results-table` returns **HTTP 500** on v2 — it looks like an outage rather than an unsupported format.
+>
+> `scripts/sparql-query.sh` reads `WDQS_ENDPOINT`, so you can point it at v2 without editing the script.
 
 ### **Web Interface**
 
