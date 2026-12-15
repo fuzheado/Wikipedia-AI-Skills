@@ -13,7 +13,7 @@ These properties link a Commons file to a Wikidata item.
 | P180 | depicts | `wikibase-item` | No | The most-used SDC property. Can have qualifiers: P462 (color), P6022 (expression/gesture), P518 (applies to part). |
 | P6243 | digital representation of | `wikibase-item` | **Yes** | A file should represent at most one Wikidata item. Use depicts (P180) for additional subjects. |
 | P170 | creator | `wikibase-item` | No | Use `somevalue` + qualifier P2093 (author name string) for unknown Wikidata creators. |
-| P6216 | copyright status | `wikibase-item` | No | Common values: Q19652 (public domain), Q50423863 (copyrighted), Q24238356 (unknown). |
+| P6216 | copyright status | `wikibase-item` | No | Common values: Q50423863 (copyrighted), Q19652 (public domain), Q88088423 (copyrighted, dedicated to the public domain). |
 | P275 | copyright license | `wikibase-item` | No | Common values: Q6938433 (CC0), Q18199165 (CC BY-SA 4.0), Q20007257 (CC BY 4.0). |
 | P7482 | source of file | `wikibase-item` | No | Common values: Q74228490 (file available on the internet), Q66458942 (original creation by uploader). |
 | P4082 | captured with | `wikibase-item` | No | Camera model as a Wikidata item (e.g., Q64955 for Canon EOS 5D). |
@@ -31,9 +31,10 @@ These properties link a Commons file to a Wikidata item.
 
 | Q ID | Label | When to Use |
 |------|-------|-------------|
-| Q19652 | public domain | File is in the public domain (copyright expired, not copyrighted, or government work) |
 | Q50423863 | copyrighted | File is under copyright |
-| Q24238356 | unknown | Copyright status has not been determined |
+| Q19652 | public domain | File is in the public domain (copyright expired, not copyrighted, or government work) |
+| Q88088423 | copyrighted, dedicated to the public domain by copyright holder | Copyright holder released the work into the public domain |
+| Q99263261 | no known copyright restrictions | Institution states no known copyright restrictions apply |
 
 ### Common Q IDs for License (P275)
 
@@ -62,19 +63,34 @@ Do not guess item ids for a property's "common values" — ask the data which
 values are actually used. A histogram of the property gives the answer:
 
 ```sparql
-SELECT ?q ?qLabel (COUNT(?q) as ?count) WHERE {
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?q (COUNT(?q) AS ?count) WHERE {
     ?item wdt:P6216 ?q .
-    SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". }
 }
-GROUP BY ?q ?qLabel
+GROUP BY ?q
 ORDER BY DESC (?count)
 LIMIT 100
 ```
 
-Run it against <https://query-next.wikidata.org/sparql> (QLever; the legacy
-query.wikidata.org times this out). For P6216 the top values are Q19652
-(1.74M), Q50423863 (195K), Q24238356 (86K). Swap the property for the one you
-need — an id that never appears in the histogram is a guess, not a value.
+Run it against the **Commons SDC** dataset on QLever:
+<https://qlever.dev/api/wikimedia-commons> (web UI:
+<https://qlever.dev/wikimedia-commons>). Two endpoints to avoid:
+`commons-query.wikimedia.org` needs OAuth and times out easily, and
+`query.wikidata.org` / `query-next.wikidata.org` do **not** contain Commons
+MediaInfo entities — a histogram there counts Wikidata items instead, which is
+why a value like `Q24238356` "unknown" looks popular (86K there, **0** on
+Commons).
+
+Measured on Commons SDC, 2026-12-15:
+
+| Property | Top values |
+|---|---|
+| P6216 copyright status | Q50423863 (87.4M), Q19652 (33.8M), Q88088423 (13.0M), Q99263261 (759K) |
+| P7482 source of file | Q66458942 (47.8M), Q74228490 (43.3M) |
+| P275 copyright license | Q18199165 (36.9M), Q19068220 (16.0M), Q14946043 (13.5M), Q6938433 (10.5M), Q20007257 (8.8M) |
+
+An id that never appears in the histogram is a guess, not a value — which is how
+the bad ids above got in.
 
 ---
 

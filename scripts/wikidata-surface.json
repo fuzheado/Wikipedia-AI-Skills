@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T21:25:51Z",
+ "generated_at": "2026-12-15T21:34:01Z",
  "generator": "scripts/refresh-wikidata-surface.py",
  "ids": {
   "P10": {
@@ -815,6 +815,9 @@
   "Q8274129": {
    "type": "item"
   },
+  "Q88088423": {
+   "type": "item"
+  },
   "Q90": {
    "type": "item"
   },
@@ -831,6 +834,9 @@
    "type": "item"
   },
   "Q970555": {
+   "type": "item"
+  },
+  "Q99263261": {
    "type": "item"
   }
  },
