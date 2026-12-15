@@ -8,7 +8,7 @@ skill_discovery_hints:
   - keywords: ["Toolforge", "tool hosting", "Kubernetes", "web service", "cron job", "deploy"]
   - keywords: ["toolsadmin", "become", "webservice", "toolforge jobs"]
   - keywords: ["CDN", "cdnjs", "tools-static", "privacy-preserving CDN", "content delivery", "third-party script", "external CDN tracking"]
-last_verified: 2026-11-17
+last_verified: 2026-12-15
 ---
 
 Toolforge (formerly Wikimedia Tool Labs) is a cloud hosting platform for community-developed tools that interact with Wikimedia wikis and data. This skill covers account setup, service management, deployment, and debugging.
@@ -202,7 +202,7 @@ gunicorn -w 4 -b 0.0.0.0:8000 my_app:app
 
 Mark it executable: `chmod +x launch.sh`, then start with:
 ```bash
-webservice --backend=kubernetes python3.11 start --launch launch.sh
+webservice --backend=kubernetes python3.11 start ./launch.sh
 ```
 
 ## SOP 4: Kubernetes Jobs (One-Off Tasks)
@@ -350,9 +350,9 @@ become my-tool-name
 webservice --backend=kubernetes python3.11 logs
 ```
 
-Add `--tail` to see only the last N lines:
+Add `--last N` to see only the last N lines:
 ```bash
-webservice --backend=kubernetes python3.11 logs --tail=50
+webservice --backend=kubernetes python3.11 logs --last 50
 ```
 
 ### 7.2 Job Logs

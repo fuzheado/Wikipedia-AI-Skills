@@ -26,7 +26,7 @@ Quick reference for the `toolforge` CLI and related commands.
 | `webservice --backend=kubernetes <type> restart` | Restart a web service |
 | `webservice --backend=kubernetes <type> status` | Check service status |
 | `webservice --backend=kubernetes <type> logs` | View service logs |
-| `webservice --backend=kubernetes <type> logs --tail=50` | Last 50 log lines |
+| `webservice --backend=kubernetes <type> logs --last 50` | Last 50 log lines |
 
 ### Web Service Types
 

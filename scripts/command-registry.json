@@ -171,10 +171,65 @@
       "version": "pywikibot (script list from official docs)"
     },
     "sql": {
+      "flags": [
+        "--cluster",
+        "--extension",
+        "--help",
+        "--skip-column-names",
+        "--verbose"
+      ],
       "subcommands": [],
       "version": "usage: sql [-h] [-v] [-N] [--cluster {analytics,web}]"
     },
     "toolforge": {
+      "flags": [
+        "--all",
+        "--command",
+        "--continuous",
+        "--cpu",
+        "--debug",
+        "--detach",
+        "--emails",
+        "--envvar",
+        "--filelog",
+        "--filelog-stderr",
+        "--filelog-stdout",
+        "--follow",
+        "--health-check-http",
+        "--health-check-script",
+        "--help",
+        "--image",
+        "--image-name",
+        "--job",
+        "--json",
+        "--last",
+        "--mem",
+        "--mount",
+        "--no-filelog",
+        "--no-truncate",
+        "--output",
+        "--port",
+        "--publish",
+        "--raw",
+        "--ref",
+        "--replicas",
+        "--retry",
+        "--schedule",
+        "--show-values",
+        "--since",
+        "--timeout",
+        "--to-file",
+        "--truncate",
+        "--until",
+        "--use-deprecated-versions",
+        "--use-latest-versions",
+        "--verbose",
+        "--version",
+        "--wait",
+        "--webservice",
+        "--yes-i-know",
+        "--yes-im-sure"
+      ],
       "sub": {
         "build": [
           "cancel",
@@ -225,6 +280,23 @@
       "version": "Toolforge CLI, version 0.3.8"
     },
     "webservice": {
+      "flags": [
+        "--backend",
+        "--buildservice-image",
+        "--command",
+        "--cpu",
+        "--follow",
+        "--health-check-http",
+        "--health-check-path",
+        "--help",
+        "--image",
+        "--last",
+        "--mem",
+        "--mount",
+        "--replicas",
+        "--template",
+        "--webservice"
+      ],
       "subcommands": [],
       "version": "Traceback (most recent call last):"
     }

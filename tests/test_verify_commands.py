@@ -147,3 +147,37 @@ def test_registry_schema():
     assert "tools" not in tf["subcommands"]  # never existed — must never reappear
     assert "env" not in tf["subcommands"]
     assert "db" not in tf["subcommands"]
+
+
+# ---------------------------------------------------------------------------
+# Flags must exist in the registry too (captured from --help)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("bad", [
+    "webservice --backend=kubernetes python3.11 logs --tail=50",
+    "toolforge jobs run --image foo --nope 1",
+])
+def test_unknown_flags_are_flagged(tmp_path, bad):
+    skill = make_skill(tmp_path, f"```bash\n{bad}\n```\n")
+    violations = verify_commands.scan_file(skill / "SKILL.md",
+                                           verify_commands.load_registry(REGISTRY))
+    assert any("unknown flag" in v["reason"] for v in violations)
+
+
+def test_known_flags_pass(tmp_path):
+    skill = make_skill(tmp_path, "```bash\n"
+        "webservice --backend=kubernetes python3.11 logs --last 50\n"
+        "toolforge jobs run --image foo --wait\n"
+        "```\n")
+    assert verify_commands.scan_file(skill / "SKILL.md",
+                                     verify_commands.load_registry(REGISTRY)) == []
+
+
+def test_quoted_flags_and_wrappers_are_not_misread(tmp_path):
+    skill = make_skill(tmp_path, "```bash\n"
+        'toolforge jobs run --image foo --command "migrate --production"\n'
+        "become my-tool kubectl logs --tail=100\n"
+        "mw toolforge shell --tool=my-tool -- whoami\n"
+        "```\n")
+    assert verify_commands.scan_file(skill / "SKILL.md",
+                                     verify_commands.load_registry(REGISTRY)) == []
