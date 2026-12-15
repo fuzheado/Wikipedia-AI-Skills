@@ -39,7 +39,7 @@ SDC uses the same **Wikibase** technology that powers Wikidata, but with its own
 | **Captions** | "Sugar cubes on a blue surface" | `rdfs:label` (not a property — it's the entity label) |
 | **Depicts** | File depicts Douglas Adams | `wdt:P180` → `wd:Q42` |
 | **Creator** | File created by Vincent van Gogh | `wdt:P170` → `wd:Q5582` |
-| **Copyright status** | File is public domain | `wdt:P6216` → `wd:Q50402863` |
+| **Copyright status** | File is public domain | `wdt:P6216` → `wd:Q19652` |
 | **License** | File is CC BY-SA 4.0 | `wdt:P275` → `wd:Q18199165` |
 | **Inception date** | File created on 15 January 2023 | `wdt:P571` → date value |
 | **Source of file** | File available on the internet | `wdt:P7482` → `wd:Q74228490` |
@@ -49,7 +49,7 @@ SDC uses the same **Wikibase** technology that powers Wikidata, but with its own
 | **Genre** | Documentary photography | `wdt:P136` → `wd:Q615498` |
 | **Main subject** | Primary topic of the work | `wdt:P921` → `wd:Q1003` |
 | **Instance of** | File is a photograph | `wdt:P31` → `wd:Q125191` |
-| **Fabrication method** | Digital photography | `wdt:P2079` → `wd:Q226881` |
+| **Fabrication method** | Digital photography | `wdt:P2079` → `wd:Q173095` |
 | **Digital representation of** | File represents a specific artwork | `wdt:P6243` → `wd:Q179900` |
 | **Described at URL** | Source URL for the file | `wdt:P973` → URL literal |
 | **Inception** | Date of creation | `wdt:P571` → date value |
@@ -135,7 +135,7 @@ A MediaInfo entity in JSON looks like this:
             "property": "P6216",
             "datavalue": {
               "type": "wikibase-entityid",
-              "value": { "id": "Q50402863", "numeric-id": 50402863 }
+              "value": { "id": "Q19652", "numeric-id": 19652 }
             },
             "datatype": "wikibase-item"
           },
@@ -445,37 +445,37 @@ resp = SESSION.post(
 ### 4. Adding Copyright Status (`wbcreateclaim` with item value)
 
 ```python
-# Set copyright status to "public domain" (Q50402863)
+# Set copyright status to "public domain" (Q19652)
 resp = SESSION.post(
     "https://commons.wikimedia.org/w/api.php",
     data={
         "action": "wbcreateclaim",
         "entity": "M12345",
         "property": "P6216",
-        "value": json.dumps({"id": "Q50402863"}),
+        "value": json.dumps({"id": "Q19652"}),
         "token": csrf_token,
         "format": "json",
     },
 )
 ```
 
-**Common copyright status values:**
-- `Q50402863` — public domain
+**Common copyright status values** (the top three P6216 values by usage — see
+"Finding the legitimate values for a property" in `references/sdc-properties.md`):
+- `Q19652` — public domain
 - `Q50423863` — copyrighted
-- `Q50402887` — copyrighted, not necessarily subject to a free license
-- `Q50402894` — copyright status not stated
+- `Q24238356` — unknown
 
 ### 5. Adding License (`wbcreateclaim` with item value)
 
 ```python
-# Set license to CC0 (Q50829104)
+# Set license to CC0 (Q6938433)
 resp = SESSION.post(
     "https://commons.wikimedia.org/w/api.php",
     data={
         "action": "wbcreateclaim",
         "entity": "M12345",
         "property": "P275",
-        "value": json.dumps({"id": "Q50829104"}),
+        "value": json.dumps({"id": "Q6938433"}),
         "token": csrf_token,
         "format": "json",
     },
@@ -483,11 +483,11 @@ resp = SESSION.post(
 ```
 
 **Common license values:**
-- `Q50829104` — CC0 1.0 Universal
+- `Q6938433` — CC0 1.0 Universal
 - `Q18199165` — CC BY-SA 4.0 International
-- `Q50824423` — CC BY 4.0 International
+- `Q20007257` — CC BY 4.0 International
 - `Q14946043` — CC BY-SA 3.0 Unported
-- `Q19168217` — CC BY 2.0 Generic
+- `Q19125117` — CC BY 2.0 Generic
 
 ### 6. Adding Creator (`wbcreateclaim` with item value)
 
@@ -593,10 +593,7 @@ resp = SESSION.post(
 
 **Common source values:**
 - `Q74228490` — file available on the internet
-- `Q548662` — original creation by uploader
-- `Q66458942` — file transferred from Flickr
-- `Q21951427` — file transferred from Wikimedia Commons
-- `Q21951635` — file donated by the copyright holder
+- `Q66458942` — original creation by uploader
 
 ### 9. Adding Coordinates (`wbcreateclaim` with globecoordinate value)
 
@@ -632,7 +629,7 @@ resp = SESSION.post(
         "action": "wbsetqualifier",
         "claim": claim_id,
         "property": "P462",              # color
-        "value": json.dumps({"id": "Q23444"}),  # blue
+        "value": json.dumps({"id": "Q1088"}),  # blue
         "token": csrf_token,
         "format": "json",
     },
@@ -1158,9 +1155,9 @@ Workflow:
 **Command syntax:**
 ```
 M12345|P180|Q42                    # Add depicts → Douglas Adams
-M12345|P180|Q42|P462|Q23444        # Add depicts + color qualifier
+M12345|P180|Q42|P462|Q1088        # Add depicts + color qualifier
 M12345|Len|"Sugar cubes"           # Set English caption
-M12345|P6216|Q50402863             # Set copyright status → public domain
+M12345|P6216|Q19652             # Set copyright status → public domain
 ```
 
 **Batch via curl (using the QuickStatements API):**
@@ -1318,7 +1315,7 @@ SELECT ?file ?title WHERE {
 ### Copyright / License
 
 - **Always add both** copyright status (P6216) and license (P275) for completeness
-- **Public domain files** use P6216 = Q50402863
+- **Public domain files** use P6216 = Q19652
 - **CC-licensed files** use the appropriate license Q ID for P275
 
 ### Date (P571)
