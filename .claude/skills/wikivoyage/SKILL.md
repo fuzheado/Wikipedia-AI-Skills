@@ -11,7 +11,7 @@ skill_discovery_hints:
   - keywords: ["banner", "pagebanner", "article skeleton", "IsPartOf", "breadcrumb"]
   - keywords: ["article status", "usable", "guide", "star", "outline", "stub"]
   - keywords: ["hotel", "restaurant", "attraction", "accommodation", "itinerary", "phrasebook"]
-last_verified: 2026-09-20
+last_verified: 2026-12-15
 ---
 
 > ⚠️ **Prerequisites:** This skill assumes familiarity with the MediaWiki Action
@@ -1032,28 +1032,23 @@ directly when a task needs them.
 
 ### 🔧 Scripts
 
-*No scripts shipped yet — this is a starting point for the community to build.*
+`scripts/extract-listings.sh` ships here. These are still just planned — **not
+written and not shipped**, so do not run or fetch them:
 
-Planned script categories:
-- `scripts/extract-listings.sh` — Extract all listings from a page into JSON
-- `scripts/article-status.sh` — Check article status and suggest improvements
-- `scripts/find-stale-listings.sh` — Find listings with old `lastedit` dates
-- `scripts/check-coverage.sh` — Identify missing listing sections per article
+- an article-status checker (article status + improvement suggestions)
+- a stale-listing finder (listings with old `lastedit` dates)
+- a coverage scanner (missing listing sections per article)
 
 ### 🐍 Python Assets
 
-*No assets shipped yet.*
+*No assets shipped yet.* Planned modules, none of which exist:
 
-Planned:
-- `assets/listing_parser.py` — Importable module: extract/validate/transform listings
-- `assets/status_checker.py` — Importable module: article status analysis
-- `assets/coverage_scanner.py` — Importable module: section completeness checks
+- a listing parser (extract/validate/transform listings)
+- a status checker (article status analysis)
+- a coverage scanner (section completeness checks)
 
 ### 📚 Reference Docs
 
-*No reference docs shipped yet.*
-
-Planned:
-- `references/listing-parameters.md` — Full parameter reference for all listing types
-- `references/article-skeletons.md` — Section maps for all 10+ skeleton types
-- `references/wikidata-mapping.md` — Complete Wikidata property mapping for listings
+`references/listing-parameters.md` and `references/article-skeletons.md` ship
+here. Still planned, **not written**: a complete Wikidata property mapping for
+listings.

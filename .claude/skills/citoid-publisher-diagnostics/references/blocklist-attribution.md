@@ -64,7 +64,7 @@ Useful research starting points, **not a current offender list**:
 - [nginx-more](https://github.com/karljohns0n/nginx-more)
 - [Anubis](https://github.com/TecharoHQ/anubis)
 
-The first project's Citoid-removal [PR 679](https://github.com/mitchellkrogza/nginx-ultimate-bad-bot-blocker/pull/679) merged on 3 November 2026. At that investigation date, FlyWP's `scripts/update-bad-bot-blocker.sh` and Blackweb's `fpack/fpack.sh` downloaded its source list, whereas nginx-more carried a separately maintained copy. Recheck current source and generated files before asserting any still contains the token.
+The first project's Citoid-removal [PR 679](https://github.com/mitchellkrogza/nginx-ultimate-bad-bot-blocker/pull/679) merged on 3 November 2026. At that investigation date, FlyWP's update-bad-bot-blocker script and Blackweb's `fpack/fpack.sh` downloaded its source list, whereas nginx-more carried a separately maintained copy. Recheck current source and generated files before asserting any still contains the token.
 
 ## 4. Test the ordering of layers
 

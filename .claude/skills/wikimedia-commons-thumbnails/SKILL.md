@@ -10,7 +10,7 @@ skill_discovery_hints:
   - keywords: ["thumb.php", "thumbhandler", "thumbnailUrl", "contentUrl", "rendering pipeline", "image thumbnail API"]
   - keywords: ["SVG rasterize", "PDF page render", "DjVu thumbnail", "keyframe", "video thumbnail", "page rendering"]
   - keywords: ["resize image", "downscale", "preview size", "Varnish cache", "thumb cache"]
-last_verified: 2026-10-03
+last_verified: 2026-12-15
 ---
 
 > ⚠️ **User-Agent required:** All curl and code examples in this skill access Wikimedia APIs. Requests without a descriptive `User-Agent` header will be blocked with HTTP 403 or 429. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns.
@@ -854,7 +854,7 @@ task + WMF platform/SRE buy-in. Ship the proxy to iterate, start the Phab task
 for the long game.
 
 Implementation: a **face-aware-cropping** companion skill (not published in this repo)
-(detector + crop geometry + `face-aware-cropping/scripts/proxy.py`).
+(detector + crop geometry + a smart-crop proxy script).
 
 ## Related Skills
 

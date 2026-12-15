@@ -3,7 +3,7 @@ name: citoid-publisher-diagnostics
 description: This skill should be used when asked to "check if a publisher blocks Citoid", "research a domain's bot blocking", or "verify an unblock"; distinguish access, caching, WAF, and metadata failures.
 license: MIT
 compatibility: opencode
-last_verified: 2026-11-07
+last_verified: 2026-12-15
 depends_on: [wikimedia-api-access, wikipedia-citations]
 skill_discovery_hints:
   - keywords: [citoid, publisher blocking, domain diagnosis, allowlisting, zotero translation server]
