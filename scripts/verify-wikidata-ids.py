@@ -11,7 +11,11 @@ Checks:
   1. every Q…/P… token in the docs is present in the snapshot
   2. an entry the snapshot marks missing (not on Wikidata) is a violation
   3. the entity type matches the prefix — Q = item, P = property
-  4. (warning only) the snapshot is not older than --max-age-days
+  4. a table row `| Q123 | label |` (or `| P123 | label |`) must have its claimed
+     label overlap with Wikidata's label/aliases/description — this catches a
+     **valid id with the wrong meaning** (`| Q12136 | mountain |` when Q12136 is
+     "disease"); placeholder cells (`<type>`, `{{…}}`) are skipped
+  5. (warning only) the snapshot is not older than --max-age-days
 
 Usage:
     python3 scripts/verify-wikidata-ids.py
@@ -39,6 +43,7 @@ DEFAULT_SKILLS_DIR = REPO_ROOT / ".claude" / "skills"
 DEFAULT_SURFACE = SCRIPT_DIR / "wikidata-surface.json"
 
 ID_RE = re.compile(r"\b([QP]\d{2,})\b")
+ROW_RE = re.compile(r"^\|\s*`?([QP]\d{2,})`?\s*\|\s*([^|]+?)\s*\|")
 EXPECTED_TYPE = {"Q": "item", "P": "property"}
 
 
@@ -78,6 +83,56 @@ def check(surface: dict, found: dict[str, list[str]]) -> list[dict]:
     return problems
 
 
+def collect_label_claims(skills_dir: Path) -> list[tuple[str, str, str]]:
+    """Table rows of the form `| Q123 | Label |` (or `| P123 | label |`)."""
+    claims: list[tuple[str, str, str]] = []
+    for md in sorted(skills_dir.rglob("*.md")):
+        rel = str(md.relative_to(skills_dir.parent))
+        for i, line in enumerate(md.read_text().splitlines(), 1):
+            m = ROW_RE.match(line)
+            if not m:
+                continue
+            qid, claim = m.group(1), m.group(2).strip()
+            if not claim or any(ch in claim for ch in "<>{}"):
+                continue  # placeholder cell, not a label claim
+            claims.append((qid, claim, f"{rel}:{i}"))
+    return claims
+
+
+def _tokens(text: str) -> list[str]:
+    return [t for t in re.split(r"[^a-z0-9]+", text.lower()) if len(t) >= 3]
+
+
+def label_matches(claim: str, entry: dict) -> bool:
+    """True when any meaningful word of the claim occurs in the id's label,
+    aliases or description. Lenient on purpose: it only fires when *nothing*
+    matches, so paraphrases (film/motion picture) pass."""
+    vocab = " ".join(
+        [entry.get("label", "")] + list(entry.get("aliases") or [])
+        + [entry.get("description", "")]).lower()
+    if not vocab.strip():
+        return True          # nothing to compare against
+    toks = _tokens(claim)
+    if not toks:
+        return True          # claim too short to judge
+    return any(t in vocab for t in toks)
+
+
+def check_labels(surface: dict, claims: list[tuple[str, str, str]]) -> list[dict]:
+    ids = surface.get("ids", {})
+    problems: list[dict] = []
+    for qid, claim, where in claims:
+        entry = ids.get(qid)
+        if not entry or entry.get("missing"):
+            continue         # existence problems are reported by check()
+        if label_matches(claim, entry):
+            continue
+        problems.append({
+            "id": qid, "file": where,
+            "reason": f"claims {claim!r} but Wikidata label is {entry.get('label', '')!r}"})
+    return problems
+
+
 def surface_age_days(surface: dict) -> int | None:
     ts = surface.get("generated_at")
     if not ts:
@@ -107,6 +162,8 @@ def main(argv: list[str] | None = None) -> int:
 
     found = collect_ids(args.skills_dir)
     problems = check(surface, found)
+    claims = collect_label_claims(args.skills_dir)
+    problems += check_labels(surface, claims)
 
     if args.json:
         print(json.dumps(problems, indent=2))
@@ -115,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  x {p['id']} ({p['file']}): {p['reason']}")
         md_count = len(list(args.skills_dir.rglob("*.md")))
         print(f"\n{md_count} skill files scanned, {len(found)} distinct ids, "
-              f"{len(problems)} violation(s) found.")
+              f"{len(claims)} label rows, {len(problems)} violation(s) found.")
 
     return 1 if problems else 0
 

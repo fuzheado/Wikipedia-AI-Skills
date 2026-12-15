@@ -11,7 +11,7 @@ skill_discovery_hints:
   - keywords: ["animated SVG", "SVG flag", "SVG map", "SVG logo", "SVG category", "SVG diagram"]
   - keywords: ["SVG versioning", "SVG diff", "SVG edit", "re-upload SVG", "SVG upload"]
   - keywords: ["Commons SVG", "Wikimedia SVG", "Wikipedia SVG", "vector file Commons"]
-last_verified: 2026-06-16
+last_verified: 2026-12-15
 ---
 
 > ⚠️ **User-Agent required:** All curl and code examples in this skill access Wikimedia APIs. Requests without a descriptive `User-Agent` header will be blocked with HTTP 403 or 429. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns.
@@ -377,10 +377,10 @@ SVGs often depict abstract, structured, or typographic subjects:
 | Type | Common P180 Values |
 |------|-------------------|
 | Flag | `Q14660` (flag), specific country/city flag Q item |
-| Map | `Q40087` (map), geographic region Q item |
-| Logo | `Q179903` (logo), organization Q item |
+| Map | `Q4006` (map), geographic region Q item |
+| Logo | `Q1886349` (logo), organization Q item |
 | Diagram | Appropriate topic Q item |
-| Emblem | `Q1642034` (coat of arms), specific entity Q item |
+| Emblem | `Q14659` (coat of arms), specific entity Q item |
 | Symbol | Appropriate concept Q item |
 
 ### Digital Representation of (P6243)
@@ -401,11 +401,11 @@ This is especially common for:
 
 | P31 Value | SVG Type | Example |
 |-----------|----------|---------|
-| `Q207694` | Flag | `File:Flag_of_France.svg` |
-| `Q40087` | Map | `File:World_map.svg` |
-| `Q179903` | Logo | `File:Wikipedia-logo-v2.svg` |
-| `Q1642034` | Coat of arms | `File:Coat_of_arms_of_Germany.svg` |
-| `Q8274129` | Vector image | Generic SVG (fallback) |
+| `Q14660` | Flag | `File:Flag_of_France.svg` |
+| `Q4006` | Map | `File:World_map.svg` |
+| `Q1886349` | Logo | `File:Wikipedia-logo-v2.svg` |
+| `Q14659` | Coat of arms | `File:Coat_of_arms_of_Germany.svg` |
+| `Q170130` | Vector image | Generic SVG (fallback) |
 
 ---
 

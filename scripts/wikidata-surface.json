@@ -1,842 +1,3854 @@
 {
- "generated_at": "2026-12-15T21:54:01Z",
+ "generated_at": "2026-12-15T22:30:15Z",
  "generator": "scripts/refresh-wikidata-surface.py",
  "ids": {
   "P10": {
+   "aliases": [
+    "media",
+    "animation",
+    "trailer",
+    "vid",
+    "visual media",
+    "audiovisual media",
+    "video file"
+   ],
+   "description": "relevant video; use property P18 for images; for film trailers, qualify with \"object has role\" (P3831)=\"trailer\" (Q622550); for films, qualify with \"object has role\" (P3831)=\"full video available on Wikimedia Commons\" (Q89347362)",
+   "label": "video",
    "type": "property"
   },
   "P101": {
+   "aliases": [
+    "field of study",
+    "fields",
+    "discipline",
+    "subject",
+    "area",
+    "specialism",
+    "domain",
+    "academic discipline",
+    "scientific discipline",
+    "academic area",
+    "scientific area",
+    "FOW",
+    "studies",
+    "responsible for",
+    "conduct research about",
+    "be researcher in",
+    "research on",
+    "speciality",
+    "activity",
+    "domain of activity",
+    "activity domain",
+    "academic subject",
+    "trade",
+    "area of work",
+    "specialty",
+    "research",
+    "field of research",
+    "research fields",
+    "research field",
+    "purpose",
+    "work field",
+    "work area",
+    "field of activity",
+    "area of research",
+    "area of study",
+    "research theme"
+   ],
+   "description": "specialization of a person or organization; see P106 for the occupation/ P452 for industry",
+   "label": "field of work",
+   "type": "property"
+  },
+  "P10283": {
+   "aliases": [
+    "OpenAlex identifier",
+    "OpenAlex.org identifier"
+   ],
+   "description": "identifier for works, grants, authors, institutes, venues, concepts/subjects in OpenAlex",
+   "label": "OpenAlex ID",
    "type": "property"
   },
   "P10565": {
+   "aliases": [
+    "Encyclopedia of China ID (Third Edition)",
+    "Encyclopedia of China (Third Edition) leaf ID"
+   ],
+   "description": "identifier in the 2021 system for an article in the online version of Encyclopedia of China (third edition)",
+   "label": "Encyclopedia of China (Third Edition) old ID (2021)",
    "type": "property"
   },
   "P106": {
+   "aliases": [
+    "profession",
+    "job",
+    "work",
+    "career",
+    "employment",
+    "craft",
+    "employ",
+    "vocation",
+    "avocation"
+   ],
+   "description": "occupation of a person. See also \"field of work\" (Property:P101), \"position held\" (Property:P39). Not for groups of people. There, use \"field of work\" (Property:P101), \"industry\" (Property:P452), \"members have occupation\" (Property:P3989).",
+   "label": "occupation",
    "type": "property"
   },
   "P1071": {
+   "aliases": [
+    "assembly location",
+    "built at",
+    "built in",
+    "composed at",
+    "created at",
+    "creation location",
+    "creation place",
+    "locality of creation",
+    "location created",
+    "location of creation",
+    "location of final assembly",
+    "location of origin",
+    "location of production",
+    "made in",
+    "manufactured in",
+    "manufacturing location",
+    "mint",
+    "minted at",
+    "photographed at",
+    "place built",
+    "place made",
+    "place of creation",
+    "place of manufacture",
+    "place of origin",
+    "place of production",
+    "production location",
+    "production place",
+    "written at",
+    "region of creation",
+    "creation region",
+    "location of invention",
+    "place of invention",
+    "invented in",
+    "created in",
+    "photographed in",
+    "recorded in",
+    "recorded at"
+   ],
+   "description": "place where the item was conceived or made; where applicable, location of final assembly",
+   "label": "location of creation",
    "type": "property"
   },
   "P108": {
+   "aliases": [
+    "employed by",
+    "works at",
+    "working for",
+    "worked for",
+    "works for",
+    "worked at",
+    "working place",
+    "working at",
+    "organization",
+    "organisation",
+    "of employer"
+   ],
+   "description": "person or organization for which the subject works or worked",
+   "label": "employer",
    "type": "property"
   },
   "P1082": {
+   "aliases": [
+    "inhabitants",
+    "human population"
+   ],
+   "description": "number of people inhabiting the place; number of people of subject",
+   "label": "population",
    "type": "property"
   },
   "P1098": {
+   "aliases": [
+    "speakers of language",
+    "signers of a language",
+    "writers of a language"
+   ],
+   "description": "number of people who use a language",
+   "label": "number of speakers, writers, or signers",
    "type": "property"
   },
   "P123": {
+   "aliases": [
+    "book publisher",
+    "video game publisher",
+    "software publisher",
+    "publishing house",
+    "published by",
+    "board game publisher",
+    "comic publisher",
+    "comic book publisher",
+    "music publisher",
+    "printed music publisher",
+    "sheet music publisher"
+   ],
+   "description": "organization or person responsible for publishing a work, such as a book, periodical, printed music, podcast, game or software",
+   "label": "publisher",
    "type": "property"
   },
   "P1234": {
+   "aliases": [
+    "Internet Speculative Fiction Database publication ID",
+    "ISFDB edition ID",
+    "The Internet Speculative Fiction Database edition ID",
+    "The Internet Speculative Fiction Database publication ID",
+    "Internet Speculative Fiction Database edition ID"
+   ],
+   "description": "identifier for an edition of a publication in the Internet Speculative Fiction Database",
+   "label": "ISFDB publication ID",
    "type": "property"
   },
   "P1259": {
+   "aliases": [
+    "camera location",
+    "viewpoint coordinates",
+    "camera coordinates",
+    "coordinates of point of view",
+    "coordinates of pov",
+    "cam coordinates",
+    "POV coordinates"
+   ],
+   "description": "point from which the scene depicted by the element is seen (element can be a photo, a painting, etc.)",
+   "label": "coordinates of the point of view",
    "type": "property"
   },
   "P131": {
+   "aliases": [
+    "located in the administrative unit",
+    "located in administrative unit",
+    "is in administrative unit",
+    "is located in",
+    "is in the state of",
+    "is in the province of",
+    "is in the county of",
+    "is in the district of",
+    "is in the department of",
+    "is in the region of",
+    "is in the borough of",
+    "is in the city of",
+    "is in the town of",
+    "is in the village of",
+    "is in the municipality of",
+    "is in the territory of",
+    "is in the prefecture of",
+    "is in the voivodeship of",
+    "is in the Indian reservation of",
+    "is in the Indian reserve of",
+    "is in the ward of",
+    "is in the administrative region of",
+    "is in the settlement of",
+    "is in the local government area of",
+    "is in the rural city of",
+    "is in the shire of",
+    "happens in",
+    "is in the commune of",
+    "in administrative unit",
+    "in",
+    "is in the administrative unit",
+    "administrative territorial entity",
+    "city",
+    "town",
+    "state",
+    "Indian reservation",
+    "in the administrative unit",
+    "locality",
+    "is in the parish of",
+    "location (administrative territorial entity)",
+    "is in the principal area of",
+    "located in the territorial entity",
+    "region",
+    "is in the arrondissement of",
+    "administrative territory",
+    "territory"
+   ],
+   "description": "the item is located on the territory of the following administrative entity. Use P276 for specifying locations that are non-administrative places and for items about events. Use P1382 if the item falls only partially into the administrative entity",
+   "label": "located in the administrative territorial entity",
    "type": "property"
   },
   "P1319": {
-   "type": "property"
-  },
-  "P1320": {
+   "aliases": [
+    "terminus post quem",
+    "after this date",
+    "later than",
+    "earliest start date",
+    "start date (earliest)",
+    "on or after this date",
+    "after",
+    "minimum date",
+    "min date",
+    "no earlier than",
+    "earliest time",
+    "earliest start time",
+    "start time (earliest)",
+    "NET"
+   ],
+   "description": "earliest date at which an event could have happened. Use as qualifier for other date properties",
+   "label": "earliest date",
    "type": "property"
   },
   "P1329": {
+   "aliases": [
+    "telephone number",
+    "landline number",
+    "mobile number",
+    "VOIP number",
+    "toll-free number",
+    "freephone number"
+   ],
+   "description": "telephone number in standard format (RFC3966), without \"tel:\" prefix",
+   "label": "phone number",
    "type": "property"
   },
   "P136": {
+   "aliases": [
+    "music genre",
+    "film genre",
+    "artistic genre",
+    "literary genre",
+    "kind of music",
+    "type of film",
+    "genre of music",
+    "type of music",
+    "art style",
+    "genres",
+    "genre of literature",
+    "map genre",
+    "atlas genre"
+   ],
+   "description": "creative work's genre or an artist's field of work (P101). Use main subject (P921) to relate creative works to their topic",
+   "label": "genre",
    "type": "property"
   },
   "P137": {
+   "aliases": [
+    "service operator",
+    "facility operator",
+    "operated by",
+    "managed by",
+    "administrator",
+    "item operator",
+    "user",
+    "webmaster",
+    "manager",
+    "maintainer",
+    "run by",
+    "offered by",
+    "provided by",
+    "service provider",
+    "website operator",
+    "in use by",
+    "controlled by",
+    "secretariat"
+   ],
+   "description": "person, profession, organization or entity that operates the equipment, facility, or service",
+   "label": "operator",
    "type": "property"
   },
   "P1412": {
+   "aliases": [
+    "language spoken",
+    "languages of expression",
+    "languages signed",
+    "language signed",
+    "language written",
+    "language read",
+    "language used",
+    "language",
+    "speaks language",
+    "writes language",
+    "signs language",
+    "uses language",
+    "wrote language",
+    "spoke language",
+    "used language",
+    "signed language",
+    "languages spoken, written, or signed",
+    "language(s) spoken, written or signed",
+    "languages spoken",
+    "language of expression",
+    "speaks",
+    "writes",
+    "signs"
+   ],
+   "description": "language(s) that a person or a people speaks, writes or signs, including the native language(s)",
+   "label": "languages spoken, written or signed",
    "type": "property"
   },
   "P143": {
+   "aliases": [
+    "imported from",
+    "imported from WM project",
+    "import from Wikimedia project",
+    "import from WM project",
+    "Wikimedia project",
+    "imported from Wikipedia project",
+    "Wikipedia project",
+    "from Wikimedia project",
+    "imported from wiki"
+   ],
+   "description": "source of this claim's value; used in references section by bots or humans importing data from Wikimedia projects",
+   "label": "imported from Wikimedia project",
    "type": "property"
   },
   "P1476": {
+   "aliases": [
+    "original title",
+    "known as",
+    "full title",
+    "headline",
+    "titled",
+    "page name",
+    "article title"
+   ],
+   "description": "published name of a work, such as a newspaper article, a literary work, piece of music, a website, or a performance work",
+   "label": "title",
    "type": "property"
   },
   "P1545": {
+   "aliases": [
+    "sorting order",
+    "position in series",
+    "number",
+    "ordinal number",
+    "series number",
+    "sort order",
+    "section number",
+    "unit number",
+    "index",
+    "num.",
+    "rank",
+    "ordinal"
+   ],
+   "description": "position of an item in its parent series (most frequently a 1-based index), generally to be used as a qualifier (different from \"rank\" defined as a class, and from \"ranking\" defined as a property for evaluating a quality)",
+   "label": "series ordinal",
    "type": "property"
   },
   "P155": {
+   "aliases": [
+    "succeeds to",
+    "previous is",
+    "before was",
+    "predecessor",
+    "preceded by",
+    "prequel is",
+    "sequel of",
+    "split from",
+    "comes after",
+    "successor to",
+    "succeeds",
+    "prev",
+    "previous element",
+    "is after",
+    "successor of"
+   ],
+   "description": "immediately prior item in a series of which the subject is a part, preferably use as qualifier of P179 [if the subject has replaced the preceding item, e.g. political offices, use \"replaces\" (P1365)]",
+   "label": "follows",
    "type": "property"
   },
   "P1552": {
+   "aliases": [
+    "trait",
+    "inherent property",
+    "attribute",
+    "aspect",
+    "defining feature",
+    "has feature",
+    "has property",
+    "characterized by",
+    "required property",
+    "quality",
+    "defining parameter",
+    "parameter",
+    "requirement",
+    "defined by",
+    "feature",
+    "characteristic",
+    "has quality",
+    "object has characteristic",
+    "known to be"
+   ],
+   "description": "inherent or distinguishing quality or feature of the entity. Use a more specific property when possible",
+   "label": "has characteristic",
    "type": "property"
   },
   "P156": {
+   "aliases": [
+    "continued as",
+    "prequel of",
+    "next is",
+    "precedes",
+    "sequel is",
+    "successor",
+    "comes before",
+    "next",
+    "next element",
+    "then",
+    "succeeded by"
+   ],
+   "description": "immediately following item in a series of which the subject is a part, preferably use as qualifier of P179 [if the subject has been replaced, e.g. political offices, use \"replaced by\" (P1366)]",
+   "label": "followed by",
    "type": "property"
   },
   "P166": {
+   "aliases": [
+    "prize received",
+    "awards",
+    "honorary title",
+    "recognition title",
+    "award",
+    "honours",
+    "honors",
+    "medals",
+    "awarded",
+    "award won",
+    "prize awarded",
+    "awards received",
+    "win",
+    "winner of",
+    "received award"
+   ],
+   "description": "award or recognition received by a person, organization or creative work",
+   "label": "award received",
    "type": "property"
   },
   "P17": {
+   "aliases": [
+    "sovereign state",
+    "state",
+    "land",
+    "host country"
+   ],
+   "description": "sovereign state that this subject item is in (not to be used for human beings)",
+   "label": "country",
    "type": "property"
   },
   "P170": {
+   "aliases": [
+    "artist (non-musical)",
+    "created by",
+    "painter",
+    "sculptor",
+    "made by",
+    "painted by",
+    "sculpted by",
+    "visual artist",
+    "art by",
+    "artwork by",
+    "art work by",
+    "realized by",
+    "realised by",
+    "drawer",
+    "drawn by",
+    "by",
+    "original author",
+    "photographer"
+   ],
+   "description": "maker of this creative work or other object (where no more specific property exists)",
+   "label": "creator",
    "type": "property"
   },
   "P1705": {
+   "aliases": [
+    "label in original language",
+    "label in official language",
+    "name in original language",
+    "name in official language",
+    "title in original language",
+    "title in official language",
+    "original language label",
+    "official language label",
+    "original language name",
+    "official language name",
+    "original language title",
+    "official language title",
+    "original label",
+    "official label",
+    "original name",
+    "official name",
+    "original title",
+    "official title",
+    "autonym",
+    "nat label"
+   ],
+   "description": "label for the items in their official language or their original language",
+   "label": "native label",
    "type": "property"
   },
   "P179": {
+   "aliases": [
+    "part of series",
+    "listed in",
+    "collection",
+    "issue of",
+    "episode of",
+    "subseries",
+    "video game series",
+    "in series",
+    "series"
+   ],
+   "description": "series which contains the subject",
+   "label": "part of the series",
    "type": "property"
   },
   "P18": {
+   "aliases": [
+    "portrait",
+    "illustration",
+    "picture",
+    "drawing",
+    "photo",
+    "img",
+    "Commons image",
+    "screenshot",
+    "still",
+    "screen capture",
+    "image capture",
+    "graph",
+    "image of subject",
+    "File:",
+    "infobox image",
+    "photograph",
+    "graphic",
+    "still capture",
+    "camera picture",
+    "album cover",
+    "album artwork",
+    "artwork",
+    "image on Commons",
+    "image on Wikimedia Commons",
+    "Wikimedia Commons image",
+    "images"
+   ],
+   "description": "image of relevant illustration of the subject; if available, also use more specific properties (sample: coat of arms image, locator map, flag image, signature image, logo image, collage image)",
+   "label": "image",
    "type": "property"
   },
   "P180": {
+   "aliases": [
+    "depicting",
+    "pictures",
+    "shows",
+    "show of",
+    "plot",
+    "resembles",
+    "displays",
+    "presents",
+    "depiction of",
+    "painting of",
+    "motif",
+    "portrait of",
+    "landscape of",
+    "represents",
+    "portrays",
+    "subject",
+    "conveys",
+    "reproduces",
+    "sounds like",
+    "features",
+    "preserves",
+    "quotes",
+    "includes"
+   ],
+   "description": "entity visually depicted in an image, literarily described in a work, or otherwise incorporated into an audiovisual or other medium; see also P921, 'main subject'",
+   "label": "depicts",
    "type": "property"
   },
   "P1813": {
+   "aliases": [
+    "acronym",
+    "abbreviation",
+    "shortened name",
+    "brief name",
+    "abbreviated name",
+    "initialism",
+    "shortname",
+    "short title",
+    "abbrev"
+   ],
+   "description": "short name of a place, organisation, person, journal, Wikidata property, etc. Used by some Wikipedia templates",
+   "label": "short name",
    "type": "property"
   },
   "P19": {
+   "aliases": [
+    "birthplace",
+    "born in",
+    "POB",
+    "birth place",
+    "location born",
+    "born at",
+    "birth location",
+    "location of birth",
+    "birth city",
+    "born"
+   ],
+   "description": "most specific known birth location of a person, animal or fictional character",
+   "label": "place of birth",
    "type": "property"
   },
   "P1957": {
+   "aliases": [
+    "index namespace",
+    "index page in Wikisource",
+    "Wikisource index URL",
+    "Wikisource URL"
+   ],
+   "description": "URL of the page in Wikisource containing digital and paper pagination of the source",
+   "label": "Wikisource index page URL",
    "type": "property"
   },
   "P20": {
+   "aliases": [
+    "deathplace",
+    "died in",
+    "death place",
+    "POD",
+    "location of death",
+    "death location",
+    "killed in",
+    "died"
+   ],
+   "description": "most specific known (e.g. city instead of country, or hospital instead of city) death location of a person, animal or fictional character",
+   "label": "place of death",
    "type": "property"
   },
   "P2044": {
+   "aliases": [
+    "altitude",
+    "height",
+    "MAMSL",
+    "MASL",
+    "AMSL",
+    "EASL",
+    "elevation",
+    "elevation above mean sea level"
+   ],
+   "description": "height of the item (geographical object) as measured relative to sea level",
+   "label": "elevation above sea level",
    "type": "property"
   },
   "P2046": {
+   "aliases": [
+    "surface area",
+    "acreage",
+    "surface",
+    "size",
+    "total area",
+    "die size",
+    "die area",
+    "resolution",
+    "image resolution",
+    "photo resolution",
+    "camera resolution"
+   ],
+   "description": "area occupied by an object",
+   "label": "area",
    "type": "property"
   },
   "P2079": {
+   "aliases": [
+    "fabrication process",
+    "manufacturing process",
+    "production process",
+    "manufacturing method",
+    "production method",
+    "made by",
+    "assembly method",
+    "technique used",
+    "by method",
+    "method used",
+    "process used",
+    "technology used",
+    "by means",
+    "creation method",
+    "method of fabrication",
+    "method of assembly",
+    "assembly process",
+    "produced by",
+    "produced using",
+    "method of preparation",
+    "preparation method",
+    "method of cooking",
+    "cooking method",
+    "obtained by",
+    "building technique",
+    "result of process",
+    "created by",
+    "construction method",
+    "construction technique"
+   ],
+   "description": "method, process or technique used to grow, cook, weave, build, assemble, manufacture the item",
+   "label": "fabrication method",
    "type": "property"
   },
   "P2093": {
+   "aliases": [
+    "short author name",
+    "author string",
+    "songwriting credits string",
+    "creator name string",
+    "maker name string",
+    "editor name string",
+    "byline",
+    "author indicated as",
+    "author named as",
+    "creator indicated as",
+    "creator named as",
+    "writer name",
+    "writer named as",
+    "writer indicated as",
+    "contributor name string"
+   ],
+   "description": "stores unspecified author or editor name for publications; use if Wikidata item for author (P50) or editor (P98) does not exist or is not known. Do not use both.",
+   "label": "author name string",
    "type": "property"
   },
   "P21": {
+   "aliases": [
+    "biological sex",
+    "sex",
+    "gender or sex",
+    "gender identity",
+    "gender expression",
+    "gender"
+   ],
+   "description": "sex or gender identity of human or animal. For human: male, female, non-binary, intersex, transgender female, transgender male, agender, etc. For animal: male organism, female organism. Groups of same gender use subclass of (P279)",
+   "label": "sex or gender",
    "type": "property"
   },
   "P213": {
+   "aliases": [
+    "International Standard Name Identifier",
+    "ISO 27729"
+   ],
+   "description": "International Standard Name Identifier for an identity. Starting with 0000.",
+   "label": "ISNI",
    "type": "property"
   },
   "P214": {
+   "aliases": [
+    "VIAF identifier",
+    "Virtual International Authority File",
+    "viaf.org ID",
+    "VIAF",
+    "VIAF ID"
+   ],
+   "description": "identifier for the Virtual International Authority File database [format: up to 22 digits]; please note: VIAF is a cluster, the ID can include multiple items",
+   "label": "VIAF cluster ID",
    "type": "property"
   },
   "P220": {
+   "aliases": [
+    "iso 639-3",
+    "ISO639-3",
+    "ISO language code (3 letter)"
+   ],
+   "description": "3-letter identifier for language defined in ISO 639-3, extension of ISO 639-2",
+   "label": "ISO 639-3 code",
    "type": "property"
   },
   "P2241": {
+   "aliases": [
+    "deprecated because",
+    "cause of deprecation",
+    "Wikidata reason for deprecation",
+    "deprecation reason",
+    "reason for deprecation",
+    "reason for rank (deprecated)",
+    "rfdr"
+   ],
+   "description": "qualifier to indicate why a particular statement should have deprecated rank",
+   "label": "reason for deprecated rank",
    "type": "property"
   },
   "P244": {
+   "aliases": [
+    "Library of Congress Name Authority File",
+    "Library of Congress Subject Headings",
+    "LCAuth identifier",
+    "SACO ID",
+    "NACO ID",
+    "LC/NACO/SACO Authority File ID",
+    "Library of Congress Subject Headings ID",
+    "LCSH ID",
+    "LCAuth ID",
+    "LCNAF ID",
+    "LCCN",
+    "Authority LCCN",
+    "LC Subject Heading ID",
+    "LC Name Authority ID",
+    "LC Name Authority File ID",
+    "LC Control Number",
+    "LC Subject ID",
+    "LC Name ID",
+    "Library of Congress Control Number (Authorities)",
+    "Library of Congress Control Number (Name Authority)",
+    "Library of Congress Control Number (Subject Authority)",
+    "NAF LCCN",
+    "LCSH LCCN",
+    "NACO LCCN",
+    "LC/NACO LCCN",
+    "LC/NACO Authority File ID",
+    "LCSH Authority File ID",
+    "LCNACO",
+    "LC Name Authority (LCCN)",
+    "LC Subject Authority (LCCN)",
+    "SACO LCCN",
+    "LoC Authority ID"
+   ],
+   "description": "Library of Congress name authority (persons, families, corporate bodies, events, places, works and expressions) and subject authority identifier [Format: 1-2 specific letters followed by 8-10 digits (see regex). For manifestations, use P1144]",
+   "label": "Library of Congress Authorities ID",
    "type": "property"
   },
   "P248": {
+   "aliases": [
+    "originating source",
+    "source of claim",
+    "in statement",
+    "stated at",
+    "cited in",
+    "cited from",
+    "cited by",
+    "cited at",
+    "cited on",
+    "stated on"
+   ],
+   "description": "to be used in the references field to refer to the information document or database in which a claim is made; for qualifiers use P805; for the type of document in which a claim is made use P3865",
+   "label": "stated in",
    "type": "property"
   },
   "P2677": {
+   "aliases": [
+    "IIIF syntax relative position",
+    "pct relative position",
+    "image map",
+    "pct:",
+    "location in the image",
+    "position within image",
+    "position in the image",
+    "location within image",
+    "relative position in image",
+    "image position"
+   ],
+   "description": "position of a motif within a larger image, defined by x-offset (from left), y-offset (down from top), width w, and height h of the crop region (as a percentage of the whole image) values",
+   "label": "relative position within image",
    "type": "property"
   },
   "P27": {
+   "aliases": [
+    "subject of (country)",
+    "citizenship",
+    "citizen of",
+    "nation of citizenship",
+    "national of",
+    "(legal) nationality",
+    "nationality",
+    "country",
+    "nation"
+   ],
+   "description": "the object is a country that recognizes the subject as its citizen",
+   "label": "country of citizenship",
    "type": "property"
   },
   "P275": {
+   "aliases": [
+    "licence",
+    "content license",
+    "content licence",
+    "copyright licence",
+    "license",
+    "software license"
+   ],
+   "description": "license under which this copyrighted work is released",
+   "label": "copyright license",
    "type": "property"
   },
   "P276": {
+   "aliases": [
+    "whereabouts",
+    "located in",
+    "venue",
+    "is in",
+    "place held",
+    "based in",
+    "neighborhood",
+    "region",
+    "in",
+    "located",
+    "locality",
+    "locale",
+    "from",
+    "place",
+    "neighbourhood",
+    "suburb",
+    "held by",
+    "city",
+    "town",
+    "village",
+    "near",
+    "exact location",
+    "position"
+   ],
+   "description": "location of the object, structure or event; use P131 to indicate the containing administrative entity, P8138 for statistical entities, or P706 for geographic entities; use P7153 for locations associated with the object",
+   "label": "location",
    "type": "property"
   },
   "P279": {
+   "aliases": [
+    "rdfs:subClassOf",
+    "has superclass",
+    "subtype of",
+    "subcategory of",
+    "is thereby also a",
+    "is necessarily also a",
+    "whose instances are among",
+    "is a type of",
+    "is a class of",
+    "type of",
+    "form of",
+    "way of",
+    "all members of this class also belong to",
+    "category of",
+    "whose instances are a subset of those of",
+    "sc (abbreviation)",
+    "kind of",
+    "sort of",
+    "variant of",
+    "subgenre of",
+    "superclass"
+   ],
+   "description": "this item is a subclass (subset) of that item; ALL instances of this item are instances of that item; different from P31 (instance of), e.g.: volcano is a subclass of mountain; Everest is an instance of mountain",
+   "label": "subclass of",
    "type": "property"
   },
   "P2795": {
+   "aliases": [
+    "locality or place"
+   ],
+   "description": "describe how to find the subject - directions, objects along way, comments",
+   "label": "directions",
    "type": "property"
   },
   "P2900": {
+   "aliases": [
+    "facsimile number"
+   ],
+   "description": "telephone number of a facsimile line",
+   "label": "fax number",
    "type": "property"
   },
   "P301": {
+   "aliases": [
+    "cmt",
+    "main article in category",
+    "main category topic",
+    "main topic of category",
+    "category's main article",
+    "article with category's topic",
+    "page with category's topic",
+    "item for this category",
+    "topic of category",
+    "main subject of category",
+    "category's topic",
+    "category topic",
+    "category's main subject",
+    "category's subject"
+   ],
+   "description": "primary topic of the subject Wikimedia category",
+   "label": "category's main topic",
    "type": "property"
   },
   "P3025": {
+   "aliases": [
+    "open on days",
+    "days open",
+    "opening days"
+   ],
+   "description": "days in the week subject item is open within the opening season",
+   "label": "open days",
    "type": "property"
   },
   "P3028": {
+   "aliases": [
+    "end opening season",
+    "end of opening season",
+    "open until"
+   ],
+   "description": "qualifier to P3025 (open days) for season when open days apply",
+   "label": "open period to",
    "type": "property"
   },
   "P31": {
+   "aliases": [
+    "is a",
+    "is an",
+    "is a[n]",
+    "unique individual of",
+    "unitary element of class",
+    "type",
+    "example of",
+    "is of type",
+    "has type",
+    "item of type",
+    "was a[n]",
+    "will be a[n] (use 'nature of statement' = 'expected')"
+   ],
+   "description": "type to which this subject corresponds/belongs. Different from P279 (subclass of); for example: K2 is an instance of mountain; volcano is a subclass of mountain",
+   "label": "instance of",
    "type": "property"
   },
   "P3150": {
+   "aliases": [
+    "birth day",
+    "bday",
+    "b-day"
+   ],
+   "description": "item for day and month on which the subject was born. Used when full \"date of birth\" (P569) isn't known.",
+   "label": "birthday",
    "type": "property"
   },
   "P3267": {
+   "aliases": [
+    "Flickr ID",
+    "Flickr",
+    "Flickr username",
+    "Flickr account",
+    "NSID",
+    "Flickr NSID"
+   ],
+   "description": "identifier for a person or organisation, with an account at Flickr",
+   "label": "Flickr user ID",
    "type": "property"
   },
   "P373": {
+   "aliases": [
+    "commonscat",
+    "category Commons",
+    "category on Commons",
+    "Commons cat",
+    "Wikimedia Commons category",
+    "category Wikipedia Commons",
+    "category on Wikimedia Commons",
+    "Wikimedia Commons cat"
+   ],
+   "description": "name of the Wikimedia Commons category containing files related to this item (without the prefix \"Category:\")",
+   "label": "Commons category",
    "type": "property"
   },
   "P3831": {
+   "aliases": [
+    "value has role",
+    "object has generic identity",
+    "role",
+    "specifically",
+    "has role",
+    "circumstances of employment",
+    "object of qualified statement has role",
+    "object had role",
+    "object has role",
+    "as",
+    "role of object"
+   ],
+   "description": "(qualifier) role held by the predicate value (object) of a statement in the context of that statement; for the role of the item the statement appears on (subject), use P2868",
+   "label": "object of statement has role",
    "type": "property"
   },
   "P393": {
+   "aliases": [
+    "version number",
+    "software version number",
+    "number of event"
+   ],
+   "description": "number of an edition (first, second, ... as 1, 2, ...) or event",
+   "label": "edition number",
    "type": "property"
   },
   "P407": {
+   "aliases": [
+    "broadcasting language",
+    "audio language",
+    "available in",
+    "language of work",
+    "language of the reference",
+    "language of website",
+    "language of URL",
+    "used language",
+    "language of the name",
+    "language of name",
+    "language of spoken text",
+    "named in language",
+    "language",
+    "language of object"
+   ],
+   "description": "language associated with this creative work (such as books, shows, songs, broadcasts or websites) or a name (for persons use \"native language\" (P103) and \"languages spoken, written or signed\" (P1412))",
+   "label": "language of work or name",
    "type": "property"
   },
   "P4082": {
+   "aliases": [
+    "camera used",
+    "photographed with",
+    "filmed with",
+    "recorded with",
+    "camera model",
+    "taken with",
+    "image captured with",
+    "recording device",
+    "equipment used"
+   ],
+   "description": "equipment (e.g. model of camera, lens, microphone), used to capture this image, video, audio, or data",
+   "label": "captured with",
    "type": "property"
   },
   "P4342": {
+   "aliases": [
+    "SNL ID",
+    "Snl ID",
+    "GNE ID",
+    "Store norske leksikon ID"
+   ],
+   "description": "identifier of an article in the online encyclopedia snl.no",
+   "label": "Great Norwegian Encyclopedia ID",
    "type": "property"
   },
   "P462": {
+   "aliases": [
+    "colour",
+    "colors",
+    "colours",
+    "has color",
+    "has colour",
+    "pigment",
+    "dye",
+    "has the colour",
+    "has the color",
+    "of the color",
+    "of the colour",
+    "with the colour",
+    "with the color"
+   ],
+   "description": "color of subject",
+   "label": "color",
    "type": "property"
   },
   "P4656": {
+   "aliases": [
+    "URL imported from Wikimedia",
+    "Wikimedia URL",
+    "Wikipedia import URL",
+    "Wikimedia reference URL",
+    "Wikimedia permalink",
+    "WMF import URL",
+    "WMF URL",
+    "Wikipedia URL",
+    "import URL from a Wikimedia project",
+    "Wikipedia reference URL",
+    "reference URL from Wikimedia",
+    "reference URL from Wikipedia",
+    "Wiktionary import URL",
+    "Wikibooks import URL",
+    "Wikinews import URL",
+    "Wikiquote import URL",
+    "Wikisource import URL",
+    "Wikiversity import URL",
+    "Wikivoyage import URL",
+    "Wikispecies import URL",
+    "Wikifunctions import URL",
+    "Wikimedia Commons import URL",
+    "Wikidata import URL",
+    "Wikimania import URL",
+    "MetaWiki import URL"
+   ],
+   "description": "URL of source to indicate the page or revision of an import source from another Wikimedia project (except actual references, such as Wikisource source texts). Use instead of \"reference URL\" (P854). Permalinks are preferred.",
+   "label": "Wikimedia import URL",
    "type": "property"
   },
   "P50": {
+   "aliases": [
+    "written by",
+    "writer",
+    "creator",
+    "playwright",
+    "poet",
+    "maker"
+   ],
+   "description": "main creator(s) of a written work (use on works, not humans); use P2093 (author name string) when Wikidata item is unknown or does not exist",
+   "label": "author",
    "type": "property"
   },
   "P509": {
+   "aliases": [
+    "method of murder",
+    "death cause",
+    "die from",
+    "murder method",
+    "die of",
+    "died of"
+   ],
+   "description": "underlying or immediate cause of death. Underlying cause (e.g. car accident, stomach cancer) preferred. Use 'manner of death' (P1196) for broadest category, e.g. natural causes, accident, homicide, suicide",
+   "label": "cause of death",
    "type": "property"
   },
   "P518": {
+   "aliases": [
+    "valid for part",
+    "line item",
+    "apply to",
+    "applied to",
+    "applies to aspect",
+    "apply to part",
+    "in form",
+    "when viewed as",
+    "of part",
+    "limited to part",
+    "involved part",
+    "for",
+    "in part",
+    "section",
+    "area",
+    "region",
+    "applies to phase",
+    "of",
+    "per",
+    "applies to form",
+    "relates to",
+    "aspect",
+    "limited to",
+    "restricted by"
+   ],
+   "description": "part, aspect, or form of the item to which the claim applies",
+   "label": "applies to part",
    "type": "property"
   },
   "P527": {
+   "aliases": [
+    "formed from",
+    "formed out of",
+    "assembled from",
+    "assembled out of",
+    "created from",
+    "created out of",
+    "amalgamation of",
+    "set of",
+    "consists of",
+    "holonym of",
+    "parts",
+    "comprised of",
+    "includes part",
+    "has as part",
+    "has component",
+    "have part",
+    "composed of",
+    "has ingredient",
+    "has ingredients",
+    "ingredients",
+    "contain",
+    "contains",
+    "has member",
+    "has branch",
+    "divided by",
+    "incorporates",
+    "had part",
+    "has parts",
+    "has part",
+    "has part or parts",
+    "made up of",
+    "includes",
+    "has subclasses"
+   ],
+   "description": "part of this subject; inverse property of \"part of\" (P361). See also \"has parts of the class\" (P2670).",
+   "label": "has part(s)",
    "type": "property"
   },
   "P569": {
+   "aliases": [
+    "birthdate",
+    "birthyear",
+    "born",
+    "born on",
+    "year of birth",
+    "DOB",
+    "birth date",
+    "birth year"
+   ],
+   "description": "date on which the subject was born",
+   "label": "date of birth",
    "type": "property"
   },
   "P570": {
+   "aliases": [
+    "date of the end",
+    "died on",
+    "DOD",
+    "year of death",
+    "dead",
+    "deathdate",
+    "death",
+    "died",
+    "death date"
+   ],
+   "description": "date on which the subject died",
+   "label": "date of death",
    "type": "property"
   },
   "P571": {
+   "aliases": [
+    "built",
+    "commenced on date",
+    "commencement date",
+    "completed",
+    "composed",
+    "constructed",
+    "construction end date",
+    "created",
+    "created in",
+    "created in year",
+    "created on",
+    "created on date",
+    "creation date",
+    "creation year",
+    "date commenced",
+    "date constructed",
+    "date created",
+    "date first created",
+    "date formed",
+    "date founded",
+    "date of commencement",
+    "date of creation",
+    "date of establishment",
+    "date of foundation",
+    "date of foundation or creation",
+    "date of founding",
+    "date of inception",
+    "date of origin",
+    "day of inception",
+    "dedication date",
+    "established",
+    "established on date",
+    "establishment date",
+    "first created on",
+    "first issue",
+    "formation",
+    "formation date",
+    "formed at",
+    "formed in",
+    "formed in year",
+    "formed on",
+    "formed on date",
+    "foundation",
+    "foundation date",
+    "foundation\u202f/\u2009creation date",
+    "founded",
+    "founded in",
+    "founded on",
+    "founded on date",
+    "founding date",
+    "inception date",
+    "initial release date",
+    "initiated",
+    "installated in",
+    "installated on",
+    "installation date",
+    "instantiation date",
+    "introduced",
+    "introduction",
+    "launch date",
+    "made in year",
+    "made on",
+    "start date",
+    "starting date",
+    "time of foundation or creation",
+    "time of inception",
+    "written on date",
+    "year commenced",
+    "year created",
+    "year established",
+    "year founded",
+    "year of creation",
+    "year of inception",
+    "year written",
+    "release date",
+    "released",
+    "released in",
+    "date of release",
+    "year of release",
+    "manufactured on",
+    "year of manufacture",
+    "year of mfg",
+    "date of manufacture",
+    "date of work",
+    "work date",
+    "date of creation of work",
+    "date of origin of work",
+    "origin date"
+   ],
+   "description": "time when an entity begins to exist; for date of official opening use P1619",
+   "label": "inception",
    "type": "property"
   },
   "P576": {
+   "aliases": [
+    "abolished",
+    "abolishment date",
+    "ceased date",
+    "ceased on",
+    "ceased publication",
+    "ceased to exist",
+    "cessation date",
+    "closed on",
+    "closure date",
+    "date disbanded",
+    "date disestablished",
+    "date dissolved",
+    "date of cessation",
+    "date of demolition",
+    "date of dissolution",
+    "date of termination",
+    "date repealed",
+    "defunct",
+    "defunct date",
+    "demise date",
+    "demolished",
+    "demolition date",
+    "destroyed in",
+    "disbanded",
+    "disbanded on",
+    "disestablished",
+    "dissolution date",
+    "dissolved",
+    "dissolved on date",
+    "dissolved or abolished",
+    "dissolved, abolished, or demolished",
+    "end date",
+    "ended",
+    "final issue",
+    "final year",
+    "folded",
+    "last issue",
+    "publication end date",
+    "publication terminal date",
+    "razed in",
+    "repealed date",
+    "terminal date",
+    "terminal issue",
+    "terminated on",
+    "termination date",
+    "time abolished",
+    "time dissolved",
+    "time of abolishment",
+    "time of dissolution",
+    "wound up on date",
+    "shutdown",
+    "disestablishment date",
+    "decommissioned (as a highway)"
+   ],
+   "description": "point in time at which the subject (organisation, building) ceased to exist; see \"date of official closure\" (P3999) for closing a facility, \"service retirement\" (P730) for retiring equipment, \"discontinued date\" (P2669) for stopping a product",
+   "label": "dissolved, abolished or demolished",
    "type": "property"
   },
   "P580": {
+   "aliases": [
+    "from",
+    "starting",
+    "began",
+    "from time",
+    "since",
+    "from date",
+    "building date",
+    "starttime",
+    "introduced",
+    "introduction",
+    "started in",
+    "beginning",
+    "join date",
+    "join time",
+    "start date",
+    "joined",
+    "effective",
+    "effectivity",
+    "valid",
+    "validity",
+    "first air date",
+    "air date",
+    "first broadcast date",
+    "broadcast date",
+    "began airing",
+    "began broadcasting",
+    "began streaming"
+   ],
+   "description": "time an entity begins to exist or a statement starts being valid",
+   "label": "start time",
    "type": "property"
   },
   "P582": {
+   "aliases": [
+    "abolished",
+    "cease date",
+    "cease operation",
+    "cease time",
+    "closed",
+    "completed in",
+    "discontinued",
+    "dissolved",
+    "divorced",
+    "end date",
+    "enddate",
+    "ending",
+    "ends",
+    "endtime",
+    "fall date",
+    "left office",
+    "stop time",
+    "till",
+    "to",
+    "until",
+    "ineffective",
+    "ineffectivity",
+    "invalid",
+    "invalidity",
+    "concluded on",
+    "concluded",
+    "concluded date",
+    "concluded time",
+    "conclusion on",
+    "finished airing",
+    "finished broadcasting",
+    "end of broadcast"
+   ],
+   "description": "moment when an entity ceases to exist and a statement stops being entirely valid or no longer be true",
+   "label": "end time",
    "type": "property"
   },
   "P585": {
+   "aliases": [
+    "date",
+    "as of",
+    "time of event",
+    "at time",
+    "when",
+    "year",
+    "time",
+    "during",
+    "on",
+    "by date",
+    "occurred on",
+    "point time"
+   ],
+   "description": "date something took place, existed or a statement was true; for providing time use the \"refine date\" property (P4241)",
+   "label": "point in time",
    "type": "property"
   },
   "P6022": {
+   "aliases": [
+    "expression",
+    "facial expression",
+    "gesture",
+    "movement",
+    "position",
+    "pose",
+    "action"
+   ],
+   "description": "qualifier on \"depicts\" (P180) for position of a figure in an artwork",
+   "label": "expression, gesture or body pose",
    "type": "property"
   },
   "P6216": {
+   "aliases": [
+    "copyright restriction",
+    "copyrighted"
+   ],
+   "description": "copyright status for intellectual creations like works of art, publications, software, etc.",
+   "label": "copyright status",
    "type": "property"
   },
   "P6243": {
+   "aliases": [
+    "faithful reproduction of",
+    "faithful representation of",
+    "digitization of",
+    "digital surrogate of",
+    "faithful two-dimensional representation of",
+    "digital replica of",
+    "digitized copy of",
+    "digital version of",
+    "scanned copy of",
+    "digital copy of"
+   ],
+   "description": "faithful digitized representation of the indicated object or work. For use on Commons MediaInfo entities.",
+   "label": "digital representation of",
    "type": "property"
   },
   "P625": {
+   "aliases": [
+    "coordinates",
+    "co-ordinate location",
+    "co-ordinates",
+    "coords",
+    "co-ords",
+    "geographic coordinate",
+    "gps coordinate",
+    "gps co-ordinate",
+    "gps coordinates",
+    "gps co-ordinates",
+    "gps location",
+    "geotag",
+    "wgs 84",
+    "wgs-84",
+    "wgs84",
+    "position",
+    "longitude",
+    "latitude",
+    "gps",
+    "geographical coordinates",
+    "geo",
+    "location",
+    "point on a map",
+    "point on the globe",
+    "point on earth",
+    "location on earth",
+    "geolocation",
+    "geocoordinates",
+    "location on map",
+    "geographic coordinates"
+   ],
+   "description": "geocoordinates of the subject. For Earth, please note that only the WGS84 geodetic datum is currently supported",
+   "label": "coordinate location",
    "type": "property"
   },
   "P629": {
+   "aliases": [
+    "edition of",
+    "version of",
+    "edition, version, or translation of",
+    "translation or edition of",
+    "is an edition or translation of",
+    "is an edition of",
+    "is a translation of",
+    "translation of"
+   ],
+   "description": "is a version, edition or translation of this entity",
+   "label": "version, edition or translation of",
    "type": "property"
   },
   "P6375": {
+   "aliases": [
+    "address",
+    "physical address",
+    "mailing address",
+    "mail address",
+    "postal address",
+    "located at street address",
+    "full address",
+    "located at building",
+    "located on building"
+   ],
+   "description": "full street address where subject is located. Include building number, city/locality, post code, but not country; use also P669 if the street has its own separate item",
+   "label": "street address",
    "type": "property"
   },
   "P69": {
+   "aliases": [
+    "alma mater",
+    "education",
+    "alumni of",
+    "alumna of",
+    "college attended",
+    "school attended",
+    "studied at",
+    "graduate of",
+    "graduated from",
+    "faculty",
+    "place of education",
+    "alumnus of",
+    "attended",
+    "went to school at",
+    "schooled at",
+    "attended school at",
+    "schooling place",
+    "education place",
+    "student of",
+    "student at",
+    "university attended",
+    "trained at",
+    "trained by",
+    "training at",
+    "training by",
+    "training from",
+    "training provided by"
+   ],
+   "description": "educational institution attended by subject",
+   "label": "educated at",
    "type": "property"
   },
   "P734": {
+   "aliases": [
+    "last name",
+    "surname",
+    "clan name",
+    "fam name",
+    "lastname"
+   ],
+   "description": "part of full name of person",
+   "label": "family name",
    "type": "property"
   },
   "P735": {
+   "aliases": [
+    "forename",
+    "first name",
+    "personal name",
+    "middle name",
+    "Christian name",
+    "name",
+    "proper name",
+    "firstname"
+   ],
+   "description": "first name or another given name of this person; values used with the property should not link disambiguations nor family names",
+   "label": "given name",
    "type": "property"
   },
   "P747": {
+   "aliases": [
+    "editions",
+    "translation(s)",
+    "edition",
+    "has translation",
+    "has edition",
+    "version",
+    "has version",
+    "released as",
+    "edition or translation",
+    "has edition, version, or translation",
+    "edition, version, or translation",
+    "has arrangement",
+    "has modified version",
+    "arrangement",
+    "arranged as",
+    "modified as",
+    "has translation or edition"
+   ],
+   "description": "item that is an edition or translation of this item",
+   "label": "has version, edition or translation",
    "type": "property"
   },
   "P7482": {
+   "aliases": [
+    "source of image",
+    "file source",
+    "image source"
+   ],
+   "description": "broad nature of the origin of the file",
+   "label": "source of file",
    "type": "property"
   },
   "P800": {
+   "aliases": [
+    "artwork",
+    "author of",
+    "bibliography",
+    "books by",
+    "creator of",
+    "famous books",
+    "famous for",
+    "famous works",
+    "founded",
+    "founder of",
+    "known for",
+    "literary works",
+    "main work",
+    "major works",
+    "notable books",
+    "principal works",
+    "representative of artwork type",
+    "representative work",
+    "significance",
+    "significant works",
+    "they created",
+    "they designed",
+    "they discovered",
+    "they invented",
+    "they wrote",
+    "work",
+    "works",
+    "writer of",
+    "wrote"
+   ],
+   "description": "notable scientific, artistic or literary work, or other work of significance among subject's works",
+   "label": "notable work",
    "type": "property"
   },
   "P813": {
+   "aliases": [
+    "access date",
+    "date accessed",
+    "accessdate",
+    "retrieved at",
+    "date retrieved",
+    "date of retrieval",
+    "time of retrieval",
+    "accessed",
+    "consulted",
+    "visited at",
+    "viewed on",
+    "viewed on date",
+    "retrieved date",
+    "date of access",
+    "reference date"
+   ],
+   "description": "date or point in time that information was retrieved from a database or website (for use in online sources)",
+   "label": "retrieved",
    "type": "property"
   },
   "P854": {
+   "aliases": [
+    "webref",
+    "URL",
+    "ref",
+    "ref URL",
+    "source URL",
+    "website",
+    "url for reference",
+    "reference Uniform Resource Locator",
+    "stated at URL",
+    "refURL"
+   ],
+   "description": "should be used for Internet URLs as references. Use \"Wikimedia import URL\" (P4656) for imports from Wikimedia sites",
+   "label": "reference URL",
    "type": "property"
   },
   "P856": {
+   "aliases": [
+    "site",
+    "web address",
+    "home page",
+    "homepage",
+    "official page",
+    "official web site",
+    "website (official)",
+    "web site",
+    "official URL",
+    "home page (official)",
+    "official site",
+    "website",
+    "URL (official)",
+    "homepage (official)",
+    "official homepage",
+    "www site (official)",
+    "site official",
+    "website official",
+    "site (official)",
+    "URL",
+    "URL official",
+    "personal website",
+    "URL of subject"
+   ],
+   "description": "URL of the official page of an item (current or former). Usage: If a listed URL no longer points to the official website, do not remove it, but see the \"Hijacked or dead websites\" section of the Talk page",
+   "label": "official website",
    "type": "property"
   },
   "P8592": {
+   "aliases": [
+    "aerial image",
+    "aerial photograph",
+    "orthophotograph",
+    "aerial photo",
+    "orthophoto",
+    "aerial video",
+    "sky view",
+    "overhead view",
+    "bird's-eye view"
+   ],
+   "description": "image of the subject taken from the air",
+   "label": "aerial view",
    "type": "property"
   },
   "P910": {
+   "aliases": [
+    "main category",
+    "category for this topic",
+    "subject category",
+    "has category",
+    "category",
+    "Wikimedia category",
+    "Wikipedia category",
+    "Wiki category",
+    "article's main category",
+    "item's main category",
+    "maincat",
+    "catmain"
+   ],
+   "description": "main Wikimedia category",
+   "label": "topic's main category",
    "type": "property"
   },
-  "P914": {
+  "P9149": {
+   "aliases": [
+    "geolocation of object",
+    "object geolocation",
+    "depicted item geolocation",
+    "object location"
+   ],
+   "description": "coordinates of the place depicted in the work (or Commons image)",
+   "label": "coordinates of depicted place",
    "type": "property"
   },
   "P921": {
+   "aliases": [
+    "about",
+    "artistic theme",
+    "content deals with",
+    "content describes",
+    "content is about",
+    "describes",
+    "descriptor",
+    "focus",
+    "focuses on",
+    "has a subject",
+    "has subject",
+    "has topic",
+    "in regards to",
+    "index term",
+    "is about",
+    "keyword",
+    "main issue",
+    "main keyword",
+    "main theme",
+    "main thing",
+    "main topic",
+    "mainly about",
+    "of",
+    "plot keyword",
+    "primary keyword",
+    "primary subject",
+    "primary topic",
+    "regarding",
+    "regards",
+    "sitter",
+    "subject",
+    "subject heading",
+    "theme",
+    "topic",
+    "topic of work",
+    "/common/topic/subject",
+    "iconography",
+    "subject matter"
+   ],
+   "description": "primary topic of a work or act of communication",
+   "label": "main subject",
    "type": "property"
   },
   "P953": {
+   "aliases": [
+    "online version",
+    "archived at",
+    "available at",
+    "text at",
+    "URL for full text",
+    "fulltext",
+    "text mirror url",
+    "online mirror",
+    "full text available at",
+    "ebook",
+    "ebook URL",
+    "transcription",
+    "article at",
+    "document at",
+    "paper at",
+    "full text at",
+    "full text available at URL",
+    "full text url",
+    "available at URL",
+    "full work available online at",
+    "archives at"
+   ],
+   "description": "URL of a web page containing this work",
+   "label": "work available at URL",
    "type": "property"
   },
   "P968": {
+   "aliases": [
+    "mailto:",
+    "e-mail address",
+    "electronic mail address",
+    "email",
+    "e-mail",
+    "electronic mail"
+   ],
+   "description": "email address, prefixed with mailto:",
+   "label": "email address",
    "type": "property"
   },
   "P973": {
+   "aliases": [
+    "info URL",
+    "described by URL",
+    "described in URL",
+    "URL described in",
+    "web page describing",
+    "described in url",
+    "described at webpage",
+    "described on webpage",
+    "rdfs:isDefinedBy",
+    "descURL",
+    "discussed at URL",
+    "d@url",
+    "mentioned at URL",
+    "described at Uniform Resource Locator",
+    "described at website",
+    "description at URL"
+   ],
+   "description": "item is described at the following URL",
+   "label": "described at URL",
    "type": "property"
   },
   "P996": {
+   "aliases": [
+    "scan file (Commons)",
+    "full text",
+    "book image",
+    "book file",
+    "scan image",
+    "scanned file on Wikimedia Commons",
+    "Commons scanned file",
+    "PDF on Wikimedia Commons",
+    "PDF on Commons",
+    "document scan",
+    "Wikimedia Commons file"
+   ],
+   "description": "file on Wikimedia Commons related to the content of the source/book/report",
+   "label": "document file on Wikimedia Commons",
    "type": "property"
   },
   "Q1000123": {
+   "aliases": [
+    "Coonabarabran, New South Wales",
+    "Coonabarabran, New South Wales, Australia"
+   ],
+   "description": "town in New South Wales, Australia",
+   "label": "Coonabarabran",
    "type": "item"
   },
   "Q1001": {
+   "aliases": [
+    "Mohandas K. Gandhi",
+    "M. K. Gandhi",
+    "Mohandas K Gandhi",
+    "Gandhiji",
+    "M K Gandhi",
+    "Bapuji",
+    "MK Gandhi",
+    "Father of the Nation"
+   ],
+   "description": "Indian independence activist (1869\u20131948)",
+   "label": "Mahatma Gandhi",
    "type": "item"
   },
   "Q1003": {
+   "aliases": [
+    "Solidarno\u015b\u0107"
+   ],
+   "description": "Polish trade union federation evolved into broad anti-authoritarian social movement",
+   "label": "Solidarity",
    "type": "item"
   },
   "Q101352": {
+   "aliases": [
+    "last name",
+    "fam name",
+    "family surname",
+    "surname",
+    "clan name"
+   ],
+   "description": "part of a naming scheme for individuals, used in many cultures worldwide",
+   "label": "family name",
    "type": "item"
   },
   "Q102231": {
+   "aliases": [],
+   "description": "common idea of a plant, typically with flowers considered beautiful",
+   "label": "rose",
    "type": "item"
   },
   "Q103204": {
+   "aliases": [
+    "flickr"
+   ],
+   "description": "American image and video hosting website",
+   "label": "Flickr",
    "type": "item"
   },
   "Q1042920": {
+   "aliases": [
+    "piece of cube sugar",
+    "cube of sugar",
+    "lump of cube sugar",
+    "sugar lump",
+    "lump of sugar"
+   ],
+   "description": "sugar shaped into a cube, often used for coffee or tea",
+   "label": "sugar cube",
    "type": "item"
   },
   "Q104526": {
+   "aliases": [
+    "tobacco pipe",
+    "smoking pipe",
+    "pipes",
+    "smoking pipes"
+   ],
+   "description": "tool specifically made to smoke tobacco or other products",
+   "label": "pipe",
    "type": "item"
   },
   "Q10536300": {
+   "aliases": [],
+   "description": "annual convention organized by the Swedish Internet Foundation",
+   "label": "Internetdagarna",
    "type": "item"
   },
   "Q108095628": {
+   "aliases": [
+    "Edition of conference event",
+    "convention edition"
+   ],
+   "description": "subclass of recurrent event edition",
+   "label": "conference edition",
    "type": "item"
   },
   "Q1084": {
+   "aliases": [
+    "substantive",
+    "common noun"
+   ],
+   "description": "word that functions as the name of a specific object or set of objects",
+   "label": "noun",
    "type": "item"
   },
   "Q108474139": {
+   "aliases": [
+    "novalue",
+    "placeholder for <novalue>",
+    "placeholder for no value",
+    "QuickStatements no value",
+    "OpenRefine no value",
+    "no value",
+    "placeholder for \"no value\""
+   ],
+   "description": "temporary placeholder, for use as a value with QuickStatements, for statements that should have the special value <novalue>",
+   "label": "placeholder for \"novalue\"",
    "type": "item"
   },
   "Q1088": {
+   "aliases": [
+    "Blue (RGB) (X11 blue)",
+    "X11 blue",
+    "Blue (RGB)",
+    "Blue X11 blue",
+    "blue color",
+    "color blue"
+   ],
+   "description": "primary color between purple and green in the spectrum",
+   "label": "blue",
    "type": "item"
   },
   "Q111": {
+   "aliases": [
+    "Planet Mars",
+    "Red Planet"
+   ],
+   "description": "fourth planet from the Sun, tellurian and orange-red due to iron oxide",
+   "label": "Mars",
    "type": "item"
   },
   "Q1141279": {
+   "aliases": [
+    "Crossing Europe - Film Festival Linz",
+    "Film Festival Linz"
+   ],
+   "description": "annual film festival held in Linz, Austria",
+   "label": "Crossing Europe",
    "type": "item"
   },
   "Q11424": {
+   "aliases": [
+    "movie",
+    "motion picture",
+    "cinematic work",
+    "moving picture"
+   ],
+   "description": "visual art work that simulates experiences and communicates ideas, stories, or emotions through moving images, generally synchronized with sound since the 1930s",
+   "label": "film",
    "type": "item"
   },
   "Q115": {
-   "type": "item"
-  },
-  "Q12136": {
+   "aliases": [
+    "Federal Democratic Republic of Ethiopia",
+    "et"
+   ],
+   "description": "country in the Horn of Africa",
+   "label": "Ethiopia",
    "type": "item"
   },
   "Q1214098": {
+   "aliases": [
+    "The Teutonic Knights"
+   ],
+   "description": "novel by Henryk Sienkiewicz",
+   "label": "The Knights of the Cross",
    "type": "item"
   },
   "Q12280": {
+   "aliases": [
+    "bridge (structure)",
+    "bridge (engineering)",
+    "bridges"
+   ],
+   "description": "structure that spans and provides a passage over a road, railway, river, or some other obstacle",
+   "label": "bridge",
    "type": "item"
   },
   "Q123": {
+   "aliases": [
+    "Sept",
+    "Sep"
+   ],
+   "description": "ninth month in the Julian and Gregorian calendars",
+   "label": "September",
    "type": "item"
   },
   "Q12418": {
+   "aliases": [
+    "The Mona Lisa"
+   ],
+   "description": "oil painting by Leonardo da Vinci in the Louvre, Paris",
+   "label": "Mona Lisa",
    "type": "item"
   },
   "Q125191": {
+   "aliases": [
+    "photo",
+    "photographs",
+    "photos",
+    "picture",
+    "pictures"
+   ],
+   "description": "image created by light falling on a light-sensitive surface",
+   "label": "photograph",
    "type": "item"
   },
   "Q13442814": {
+   "aliases": [
+    "article",
+    "academic paper",
+    "research paper",
+    "scientific paper",
+    "scholarly paper",
+    "academic article",
+    "article in science",
+    "collection of articles",
+    "scientific article",
+    "data article"
+   ],
+   "description": "article in an academic publication, usually peer reviewed",
+   "label": "scholarly article",
    "type": "item"
   },
   "Q140965123": {
+   "aliases": [],
+   "description": "scholarly article published in Scientific Papers of the Vinnytsia Mykhailo Kotsyiubynskyi State Pedagogical University Series History, no. 29 (2019) (DOI: 10.31652/2411-2143-2019-29-109-116)",
+   "label": "\u00ab\u0414\u0435\u0440\u0436\u0430\u0432\u0430 \u0437\u0430\u0433\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0434\u043e\u0431\u0440\u043e\u0431\u0443\u0442\u0443\u00bb \u0442\u0430 \u00ab\u0448\u0432\u0435\u0434\u0441\u044c\u043a\u0430 \u043c\u043e\u0434\u0435\u043b\u044c\u00bb: \u0456\u0441\u0442\u043e\u0440\u0438\u043a\u043e-\u0442\u0435\u043e\u0440\u0435\u0442\u0438\u0447\u043d\u0438\u0439 \u0430\u043d\u0430\u043b\u0456\u0437 \u043f\u043e\u043d\u044f\u0442\u044c (Scientific Papers of the Vinnytsia Mykhailo Kotsyiubynskyi State Pedagogical University Series History, no. 29)",
    "type": "item"
   },
   "Q140965125": {
+   "aliases": [],
+   "description": "scholarly article published in Scientific Papers of the Vinnytsia Mykhailo Kotsyiubynskyi State Pedagogical University Series History, no. 28 (2019) (DOI: 10.31652/2411-2143-2019-28-35-40)",
+   "label": "\u0421\u0456\u043b\u044c\u0441\u044c\u043a\u0456 \u043a\u043b\u0443\u0431\u0438 \u0432 \u0441\u043e\u0446\u0456\u0430\u043b\u044c\u043d\u0456\u0439 \u0441\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u0456 \u043a\u043e\u043b\u0433\u043e\u0441\u043f\u043d\u043e\u0433\u043e \u0441\u0435\u043b\u044f\u043d\u0441\u0442\u0432\u0430 \u0423\u043a\u0440\u0430\u0457\u043d\u0438 \u0432 \u0434\u0440\u0443\u0433\u0456\u0439 \u043f\u043e\u043b\u043e\u0432\u0438\u043d\u0456 1940-\u0445 \u2013 \u043f\u0435\u0440\u0448\u0456\u0439 \u043f\u043e\u043b\u043e\u0432\u0438\u043d\u0456 1950-\u0445 \u0440\u0440. (Scientific Papers of the Vinnytsia Mykhailo Kotsyiubynskyi State Pedagogical University Series History, no. 28)",
    "type": "item"
   },
   "Q140965327": {
+   "aliases": [],
+   "description": "film festival edition",
+   "label": "Crossing Europe 2004",
    "type": "item"
   },
   "Q143": {
+   "aliases": [
+    "Esperanto language"
+   ],
+   "description": "international auxiliary language designed by L. L. Zamenhof",
+   "label": "Esperanto",
    "type": "item"
   },
   "Q144": {
+   "aliases": [
+    "domestic dog",
+    "domestic dogs",
+    "dogs"
+   ],
+   "description": "domesticated mammal of the family Canidae",
+   "label": "dog",
    "type": "item"
   },
   "Q145": {
+   "aliases": [
+    "United Kingdom of Great Britain and Northern Ireland",
+    "U K",
+    "G B",
+    "Great Britain",
+    "Great Britain and Northern Ireland",
+    "the United Kingdom of Great Britain and Northern Ireland",
+    "the UK",
+    "the United Kingdom"
+   ],
+   "description": "island country in north-west Europe",
+   "label": "United Kingdom",
    "type": "item"
   },
   "Q146": {
+   "aliases": [
+    "house cat",
+    "domestic cat",
+    "housecat",
+    "puss",
+    "pet cat"
+   ],
+   "description": "small domesticated carnivorous mammal",
+   "label": "cat",
+   "type": "item"
+  },
+  "Q14659": {
+   "aliases": [
+    "armorial bearings",
+    "arms",
+    "heraldic device"
+   ],
+   "description": "heraldic design on a shield, surcoat or tabard",
+   "label": "coat of arms",
    "type": "item"
   },
   "Q14660": {
+   "aliases": [
+    "flags"
+   ],
+   "description": "distinctive image used as a symbol, traditionally embodied as a piece of fabric",
+   "label": "flag",
    "type": "item"
   },
   "Q14790": {
+   "aliases": [
+    "Ethnologue: Languages of the World",
+    "ethnologue:Languages of the World",
+    "ethnologue.com"
+   ],
+   "description": "database of world's languages published on web and in print",
+   "label": "Ethnologue",
    "type": "item"
   },
   "Q14946043": {
+   "aliases": [
+    "CC-BY-SA 3.0",
+    "CC BY-SA 3.0 Unported",
+    "CC BY-SA 3.0",
+    "Creative Commons Attribution-ShareAlike 3.0",
+    "CC-BY-SA 3.0 Unported",
+    "Creative Commons Attribution-Share Alike 3.0 Unported License",
+    "Creative Commons BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/",
+    "Attribution-ShareAlike 3.0 Unported"
+   ],
+   "description": "Creative Commons license",
+   "label": "Creative Commons Attribution-ShareAlike 3.0 Unported",
    "type": "item"
   },
   "Q152332": {
-   "type": "item"
-  },
-  "Q1642034": {
+   "aliases": [
+    "Copyleft Attitude",
+    "LAL"
+   ],
+   "description": "type of free content license",
+   "label": "Free Art License",
    "type": "item"
   },
   "Q16521": {
+   "aliases": [
+    "taxa",
+    "taxonomic unit"
+   ],
+   "description": "group of one or more organism(s), which a taxonomist adjudges to be a unit",
+   "label": "taxon",
    "type": "item"
   },
   "Q1666554": {
+   "aliases": [
+    "IFFR",
+    "Rotterdam Film Festival"
+   ],
+   "description": "annual film festival held in the Netherlands",
+   "label": "International Film Festival Rotterdam",
    "type": "item"
   },
   "Q169470": {
+   "aliases": [],
+   "description": "scientist who does research in physics",
+   "label": "physicist",
    "type": "item"
   },
   "Q169514": {
+   "aliases": [],
+   "description": "Swedish-language edition of Wikipedia",
+   "label": "Swedish Wikipedia",
+   "type": "item"
+  },
+  "Q170130": {
+   "aliases": [
+    "vector image",
+    "vector graphic"
+   ],
+   "description": "computer graphic image defined by points, lines and curves",
+   "label": "vector graphic",
    "type": "item"
   },
   "Q173095": {
+   "aliases": [],
+   "description": "commonly used term for photography with a digital camera",
+   "label": "digital photography",
    "type": "item"
   },
   "Q17437796": {
+   "aliases": [
+    "FA",
+    "Star article",
+    "featured text",
+    "featured article badge"
+   ],
+   "description": "badge being used for featured articles",
+   "label": "featured article",
    "type": "item"
   },
   "Q17437798": {
+   "aliases": [
+    "GA",
+    "guide article",
+    "GA badge",
+    "Good Article badge",
+    "good Article badge",
+    "Good article badge",
+    "good article badge"
+   ],
+   "description": "badge being used for good articles",
+   "label": "good article",
    "type": "item"
   },
   "Q1754": {
+   "aliases": [
+    "Sthlm",
+    "STHLM"
+   ],
+   "description": "capital and largest city of Sweden",
+   "label": "Stockholm",
    "type": "item"
   },
   "Q17559452": {
+   "aliases": [
+    "quality article",
+    "RA",
+    "QA",
+    "usable article"
+   ],
+   "description": "badge being used for recommended articles (also known as quality articles or usable articles)",
+   "label": "recommended article",
    "type": "item"
   },
   "Q1768721": {
+   "aliases": [
+    "Imperial Encyclopaedia",
+    "Complete Classics Collection of Ancient China"
+   ],
+   "description": "Chinese encyclopedia completed in 1725",
+   "label": "Gujin Tushu Jicheng",
    "type": "item"
   },
   "Q177220": {
+   "aliases": [
+    "vocalist",
+    "songstress",
+    "songster"
+   ],
+   "description": "person singing for a listening audience",
+   "label": "singer",
    "type": "item"
   },
   "Q1774": {
+   "aliases": [],
+   "description": "semi-autonomous part of Tanzania",
+   "label": "Zanzibar Islands",
    "type": "item"
   },
   "Q177773": {
-   "type": "item"
-  },
-  "Q179903": {
+   "aliases": [
+    "WIPO"
+   ],
+   "description": "specialized UN agency focused on intellectual property protection",
+   "label": "World Intellectual Property Organization",
    "type": "item"
   },
   "Q181": {
+   "aliases": [
+    "Jimmy Donal Wales",
+    "Jimbo Wales",
+    "Jimmy D. Wales"
+   ],
+   "description": "co-founder of Wikipedia (born 1966)",
+   "label": "Jimmy Wales",
    "type": "item"
   },
   "Q18199165": {
+   "aliases": [
+    "CC BY-SA 4.0",
+    "CC-BY-SA-4.0",
+    "Creative Commons Attribution Share-Alike 4.0 International",
+    "by-sa 4.0",
+    "CC-BY-SA 4.0 International",
+    "Creative Commons Attribution-ShareAlike 4.0 Unported License",
+    "https://creativecommons.org/licenses/by-sa/4.0/",
+    "Creative Commons by Share Alike 4.0 International",
+    "Creative Commons Attribution-ShareAlike 4.0 International License",
+    "\ud83c\udd6d\ud83c\udd6f\ud83c\udd0e 4.0"
+   ],
+   "description": "Creative Commons license",
+   "label": "Creative Commons Attribution-ShareAlike 4.0 International",
    "type": "item"
   },
   "Q185": {
+   "aliases": [
+    "Lawrence Mark \"Larry\" Sanger"
+   ],
+   "description": "American former professor, co-founder of Wikipedia, founder of Citizendium and other projects (born 1968)",
+   "label": "Larry Sanger",
    "type": "item"
   },
   "Q1860": {
+   "aliases": [
+    "English language",
+    "English (language)"
+   ],
+   "description": "West Germanic language",
+   "label": "English",
+   "type": "item"
+  },
+  "Q1886349": {
+   "aliases": [
+    "logotype",
+    "brand",
+    "branding",
+    "logo image"
+   ],
+   "description": "graphic mark or emblem serving as an abstract representation of a product, organization, or event",
+   "label": "logo",
    "type": "item"
   },
   "Q19026962": {
+   "aliases": [],
+   "description": "1874 edition of a work by a signalman",
+   "label": "A voice from the signal-box",
    "type": "item"
   },
   "Q19068220": {
+   "aliases": [
+    "CC BY-SA 2.0",
+    "CC-BY-SA 2.0",
+    "Creative Commons Attribution-Share Alike 2.0 Generic"
+   ],
+   "description": "Creative Commons license",
+   "label": "Creative Commons Attribution-ShareAlike 2.0 Generic",
    "type": "item"
   },
   "Q19125117": {
+   "aliases": [
+    "CC-BY 2.0",
+    "CC BY 2.0",
+    "\ud83c\udd6d \ud83c\udd6f"
+   ],
+   "description": "Creative Commons license",
+   "label": "Creative Commons Attribution 2.0 Generic",
    "type": "item"
   },
   "Q19597233": {
+   "aliases": [],
+   "description": "Apple cultivar",
+   "label": "Falmenco",
    "type": "item"
   },
   "Q19652": {
+   "aliases": [
+    "PD",
+    "out of copyright",
+    "DP",
+    "\ud83c\udd6e"
+   ],
+   "description": "no exclusive intellectual property rights apply",
+   "label": "public domain",
    "type": "item"
   },
   "Q1985727": {
+   "aliases": [],
+   "description": "extension of the Gregorian calendar before its introduction",
+   "label": "proleptic Gregorian calendar",
    "type": "item"
   },
   "Q1985786": {
+   "aliases": [
+    "Julian calendar",
+    "Julian proleptic calendar"
+   ],
+   "description": "extension of the regular Julian calendar",
+   "label": "proleptic Julian calendar",
    "type": "item"
   },
   "Q20007257": {
+   "aliases": [
+    "CC Attribution 4.0",
+    "Creative Commons Attribution 4.0 License",
+    "Creative Commons Attribution 4.0 International License",
+    "Creative Commons License Attribution 4.0 International",
+    "Creative Commons Attribution 4.0 International Public Licence",
+    "Creative Commons Attribution License 4.0",
+    "Attribution 4.0 International",
+    "Creative Commons Attribution 4.0 International Public License",
+    "Creative Commons CC BY 4.0"
+   ],
+   "description": "Creative Commons license",
+   "label": "Creative Commons Attribution 4.0 International",
    "type": "item"
   },
   "Q20748091": {
+   "aliases": [],
+   "description": "badge being used as a Wikisource work status indicator",
+   "label": "not proofread",
    "type": "item"
   },
   "Q20748092": {
+   "aliases": [],
+   "description": "badge being used as a Wikisource work status indicator",
+   "label": "proofread",
    "type": "item"
   },
   "Q20748093": {
+   "aliases": [],
+   "description": "badge being used as a Wikisource work status indicator",
+   "label": "validated",
    "type": "item"
   },
   "Q20748094": {
-   "type": "item"
-  },
-  "Q207694": {
+   "aliases": [],
+   "description": "badge being used as a Wikisource work status indicator",
+   "label": "problematic",
    "type": "item"
   },
   "Q214051": {
+   "aliases": [
+    "Chiyoda, Tokyo",
+    "Chiyoda-ku"
+   ],
+   "description": "special ward in the Tokyo Metropolis in Japan",
+   "label": "Chiyoda",
    "type": "item"
   },
   "Q21441764": {
+   "aliases": [
+    "identifier withdrawn",
+    "discontinued identifier value",
+    "removed identifier value",
+    "deleted identifier value",
+    "deleted id",
+    "not in the database anymore",
+    "ID deleted",
+    "ID no longer in the database",
+    "ID withdrawn",
+    "ID removed",
+    "unavailable ID",
+    "ID unavailable"
+   ],
+   "description": "former identifier value that is no longer operative (use as a value for qualifier P2241 on deprecated statement; if the ID is still retained use Q67125514 instead)",
+   "label": "withdrawn identifier value",
    "type": "item"
   },
   "Q220505": {
+   "aliases": [
+    "movie festival",
+    "motion picture festival",
+    "film fest"
+   ],
+   "description": "dedicated event to screen films",
+   "label": "film festival",
    "type": "item"
   },
   "Q22124656": {
+   "aliases": [],
+   "description": "",
+   "label": "Got\u014d Ichij\u014d",
    "type": "item"
   },
   "Q23445": {
+   "aliases": [
+    "blackness"
+   ],
+   "description": "color",
+   "label": "black",
    "type": "item"
   },
   "Q24238356": {
+   "aliases": [
+    "unknown entity"
+   ],
+   "description": "entity whose identity is not known",
+   "label": "unknown",
    "type": "item"
   },
   "Q24255708": {
+   "aliases": [],
+   "description": "book by Jim Al-Khalili",
+   "label": "Black Holes, Wormholes and Time Machines",
    "type": "item"
   },
   "Q243": {
+   "aliases": [
+    "the Eiffel Tower"
+   ],
+   "description": "tower located on the Champ de Mars in Paris, France",
+   "label": "Eiffel Tower",
    "type": "item"
   },
   "Q24731821": {
+   "aliases": [
+    "Creator:",
+    "Commons Creator",
+    "Creator Template",
+    "Creator page"
+   ],
+   "description": "Infobox template based on Template:Creator in \"Creator\" namespace on Wikimedia Commons",
+   "label": "Commons Creator page",
    "type": "item"
   },
   "Q2513": {
+   "aliases": [
+    "Large Space Telescope"
+   ],
+   "description": "NASA and ESA space telescope (launched 1990)",
+   "label": "Hubble Space Telescope",
+   "type": "item"
+  },
+  "Q25173": {
+   "aliases": [
+    "The Titanic",
+    "RMS Titanic",
+    "Royal Mail Steamship Titanic",
+    "SS Titanic"
+   ],
+   "description": "British transatlantic passenger liner, launched and foundered in 1912",
+   "label": "Titanic",
    "type": "item"
   },
   "Q2519376": {
+   "aliases": [
+    "jewellery maker",
+    "jeweller",
+    "jewelry maker",
+    "jeweler",
+    "jewellery designer",
+    "jewellery artist",
+    "jewelry artist"
+   ],
+   "description": "one who creates jewelry or designs for its manufacture",
+   "label": "jewelry designer",
    "type": "item"
   },
   "Q2526255": {
+   "aliases": [
+    "movie director",
+    "director",
+    "motion picture director"
+   ],
+   "description": "person who controls the artistic and dramatic aspects of a film production",
+   "label": "film director",
    "type": "item"
   },
   "Q261": {
+   "aliases": [
+    "LP"
+   ],
+   "description": "American rock band",
+   "label": "Linkin Park",
    "type": "item"
   },
   "Q27787439": {
+   "aliases": [
+    "specific year of film festival"
+   ],
+   "description": "specific edition of a film festival, e.g. in a given year of an annual festival",
+   "label": "film festival edition",
    "type": "item"
   },
   "Q287165": {
+   "aliases": [
+    "Meiji Jing\u016b Shrine",
+    "Meiji Grand Shrine",
+    "Meiji Shrine"
+   ],
+   "description": "Shinto shrine in Tokyo, Japan",
+   "label": "Meiji Jing\u016b",
    "type": "item"
   },
   "Q28840786": {
+   "aliases": [
+    "emflag",
+    "regional indicator sequences",
+    "emoji regional indicator sequence",
+    "emoji regional indicator sequences",
+    "emoji flag sequences",
+    "emflags",
+    "regional indicator sequence"
+   ],
+   "description": "pair of regional indicator symbols identifying a specific country or region according to their ISO 3166-1 alpha-2 code, intended to optionally display its flag as an emoji",
+   "label": "emoji flag sequence",
    "type": "item"
   },
   "Q28865": {
+   "aliases": [
+    "Python programming language",
+    "Python language",
+    "Python (language)",
+    "Python computer language",
+    "Python Programming Language",
+    "Python (scripting language)",
+    "Python (lang)",
+    "Python (programming)",
+    "Python (computer language)",
+    "Python (software)",
+    "Python (Programming Language)",
+    "Python (computing)",
+    "Python.org"
+   ],
+   "description": "general-purpose programming language",
+   "label": "Python",
    "type": "item"
   },
   "Q30": {
+   "aliases": [
+    "the States",
+    "the United States of America",
+    "US of America",
+    "the US",
+    "the U.S.",
+    "the US of A",
+    "U.S. of America",
+    "the US of America",
+    "the USA",
+    "the U.S.A.",
+    "the U.S. of A",
+    "US of A",
+    "the U.S. of America",
+    "the United States",
+    "Merica",
+    "Murica",
+    "U. S.",
+    "U. S. A.",
+    "United States of America",
+    "'Murica"
+   ],
+   "description": "country located primarily in North America",
+   "label": "United States",
    "type": "item"
   },
   "Q3070609": {
+   "aliases": [],
+   "description": "music festival in Salon-de-Provence",
+   "label": "International Chamber Music Festival of Salon-de-Provence",
    "type": "item"
   },
   "Q3107329": {
+   "aliases": [
+    "Hitchhiker's Guide to the Galaxy",
+    "H2G2",
+    "HG2G",
+    "HHGTTG"
+   ],
+   "description": "1979 novel by Douglas Adams",
+   "label": "The Hitchhiker's Guide to the Galaxy",
    "type": "item"
   },
   "Q3160150": {
+   "aliases": [],
+   "description": "French politician (1897-1988)",
+   "label": "Jacques Vendroux",
    "type": "item"
   },
   "Q3305213": {
+   "aliases": [
+    "paintings",
+    "painting (object)"
+   ],
+   "description": "visual artwork, surface artistically covered with paint",
+   "label": "painting",
    "type": "item"
   },
   "Q331226": {
+   "aliases": [],
+   "description": "short story by J.R.R. Tolkien",
+   "label": "Of the Rings of Power and the Third Age",
    "type": "item"
   },
   "Q3331189": {
+   "aliases": [
+    "edition",
+    "version",
+    "expression",
+    "translation",
+    "issue",
+    "version, edition, or translation",
+    "(translated) version or edition",
+    "(translated) version or (translated) edition",
+    "version, edition, translated version or translated edition"
+   ],
+   "description": "specific expression (Q111955324) or manifestation (Q111955382) of a work, consisting in its adaptation, edition, or translation (to be used with P31 [\"instance of\"])",
+   "label": "version, edition or translation",
    "type": "item"
   },
   "Q33506": {
+   "aliases": [
+    "museum-style institution",
+    "museal institution"
+   ],
+   "description": "institution that holds artifacts and other objects of scientific, artistic, cultural, historical, or other importance",
+   "label": "museum",
    "type": "item"
   },
   "Q33999": {
+   "aliases": [
+    "actress",
+    "actors",
+    "actresses",
+    "movie actresses",
+    "movie actress"
+   ],
+   "description": "person who acts in a dramatic or comic production and works in film, television, theatre, or radio",
+   "label": "actor",
    "type": "item"
   },
   "Q34": {
+   "aliases": [
+    "Kingdom of Sweden",
+    "se",
+    "Swedish Kingdom"
+   ],
+   "description": "country in Northern Europe",
+   "label": "Sweden",
    "type": "item"
   },
   "Q340122": {
+   "aliases": [
+    "Cyprjan Kamil Norwid",
+    "Cypryan Kamil Norvid",
+    "Cyprian Kamil Norwid",
+    "Cyprian Konstanty Norwid"
+   ],
+   "description": "Polish poet (1821\u20131883)",
+   "label": "Cyprian Norwid",
    "type": "item"
   },
   "Q34370": {
+   "aliases": [
+    "R'dam",
+    "Roffa",
+    "Rotjeknor"
+   ],
+   "description": "city in South Holland, the Netherlands",
+   "label": "Rotterdam",
    "type": "item"
   },
   "Q3450504": {
+   "aliases": [
+    "Res\u00edgaro language",
+    "Resigaro",
+    "Resigaro language"
+   ],
+   "description": "language",
+   "label": "Res\u00edgaro",
    "type": "item"
   },
   "Q34687": {
+   "aliases": [
+    "the rose genus",
+    "rose",
+    "rose bush",
+    "rose flower"
+   ],
+   "description": "genus of plants",
+   "label": "Rosa",
    "type": "item"
   },
   "Q348308": {
+   "aliases": [
+    "freephone number",
+    "toll-free number",
+    "toll-free phone number"
+   ],
+   "description": "type of telephone number where the provider thereof is billed instead of the calling party",
+   "label": "toll-free telephone number",
    "type": "item"
   },
   "Q350": {
+   "aliases": [],
+   "description": "city in Cambridgeshire, England",
+   "label": "Cambridge",
    "type": "item"
   },
   "Q35120": {
+   "aliases": [
+    "thing",
+    "object",
+    "resource",
+    "any",
+    "all",
+    "res (LRM)"
+   ],
+   "description": "anything that can be considered, discussed, or observed",
+   "label": "entity",
    "type": "item"
   },
   "Q3533063": {
+   "aliases": [
+    "Eiffel Tower"
+   ],
+   "description": "painting by Robert Delaunay (Solomon R. Guggenheim Museum)",
+   "label": "Eiffel Tower with Trees",
    "type": "item"
   },
   "Q3540992": {
+   "aliases": [
+    "Black Holes and Time Warps: Einstein's Outrageous Legacy"
+   ],
+   "description": "non-fiction work by Kip S. Thorne",
+   "label": "Black Holes and Time Warps",
    "type": "item"
   },
   "Q36153": {
+   "aliases": [
+    "Third Ward Trill",
+    "Queen B",
+    "Queen Bey",
+    "Harmonies by the Hive",
+    "Beyonc\u00e9 Giselle Knowles Carter"
+   ],
+   "description": "American singer-songwriter (born 1981)",
+   "label": "Beyonc\u00e9",
    "type": "item"
   },
   "Q36180": {
+   "aliases": [
+    "writers",
+    "author",
+    "authors"
+   ],
+   "description": "person who uses written words to communicate ideas and to produce literary works",
+   "label": "writer",
    "type": "item"
   },
   "Q3640160": {
+   "aliases": [],
+   "description": "scientist specializing in marine biology",
+   "label": "marine biologist",
    "type": "item"
   },
   "Q3660410": {
+   "aliases": [
+    "Carnegie Foundation",
+    "Carnegie Corporation of New York"
+   ],
+   "description": "American philanthropic fund",
+   "label": "Andrew Carnegie Foundation",
    "type": "item"
   },
   "Q3669835": {
+   "aliases": [],
+   "description": "church building in San Dalmazio, Pomarance",
+   "label": "San Dalmazio",
    "type": "item"
   },
   "Q380": {
+   "aliases": [],
+   "description": "American technology company",
+   "label": "Meta Platforms",
    "type": "item"
   },
   "Q38104": {
+   "aliases": [
+    "Physics Nobel Prize"
+   ],
+   "description": "yearly physics award given by the Royal Swedish Academy of Sciences",
+   "label": "Nobel Prize in Physics",
    "type": "item"
   },
   "Q38105": {
+   "aliases": [
+    "Swedish Elkhound"
+   ],
+   "description": "Dog breed",
+   "label": "J\u00e4mthund",
    "type": "item"
   },
   "Q3918": {
+   "aliases": [
+    "universities",
+    "varsity"
+   ],
+   "description": "an institution of tertiary education and research which awards academic degrees in several academic disciplines",
+   "label": "university",
    "type": "item"
   },
   "Q395": {
+   "aliases": [
+    "math",
+    "maths"
+   ],
+   "description": "field of study",
+   "label": "mathematics",
    "type": "item"
   },
   "Q40": {
+   "aliases": [
+    "Republic of Austria"
+   ],
+   "description": "country in Central Europe",
+   "label": "Austria",
    "type": "item"
   },
-  "Q40087": {
+  "Q4006": {
+   "aliases": [
+    "chart",
+    "maps",
+    "charts"
+   ],
+   "description": "publication type or genre, visual representation of geographic space",
+   "label": "map",
    "type": "item"
   },
   "Q4022": {
+   "aliases": [
+    "rivers"
+   ],
+   "description": "larger natural watercourse",
+   "label": "river",
    "type": "item"
   },
   "Q40269": {
+   "aliases": [
+    "Porto Alegre, Brazil"
+   ],
+   "description": "municipality of Rio Grande do Sul state, Brazil",
+   "label": "Porto Alegre",
    "type": "item"
   },
   "Q4115189": {
+   "aliases": [
+    "SB",
+    "Property test",
+    "test",
+    "Wikidata SandboxItem",
+    "Wikidata BOX"
+   ],
+   "description": "Wikidata item for testing edits and features",
+   "label": "Wikidata Sandbox",
    "type": "item"
   },
   "Q413": {
+   "aliases": [
+    "physical",
+    "physic",
+    "general physics"
+   ],
+   "description": "study of matter and its motion, along with related concepts such as energy and force",
+   "label": "physics",
    "type": "item"
   },
   "Q41329": {
+   "aliases": [],
+   "description": "capital city of Upper Austria, Austria",
+   "label": "Linz",
    "type": "item"
   },
   "Q41576278": {
+   "aliases": [],
+   "description": "",
+   "label": "Antoni Ignacy Mietelski",
    "type": "item"
   },
   "Q41576483": {
+   "aliases": [],
+   "description": "",
+   "label": "Bronis\u0142aw Podbielski",
    "type": "item"
   },
   "Q41577083": {
+   "aliases": [
+    "Federigo Parmense",
+    "Giovan Federico Bonzagni",
+    "Federigo Parmense Bonzagna",
+    "Gian Federigo Bonzagni",
+    "Federigo Parmense Bonzagni"
+   ],
+   "description": "Italian medallist and goldsmith",
+   "label": "Gian Federigo Bonzagna",
    "type": "item"
   },
   "Q41582469": {
+   "aliases": [],
+   "description": "specific edition of a music festival, e.g. in a given year of an annual festival",
+   "label": "music festival edition",
    "type": "item"
   },
   "Q4167410": {
+   "aliases": [
+    "disambiguation",
+    "disambiguation page",
+    "Wiki disambiguation page",
+    "dabpage"
+   ],
+   "description": "type of wiki page usually in main namespace (article namespace, ns=0) containing links to articles with similar names, and very little details only, use with P31 \"instance of\"",
+   "label": "Wikimedia disambiguation page",
    "type": "item"
   },
   "Q4167836": {
+   "aliases": [
+    "project category",
+    "Project:Categorization",
+    "Project:Category",
+    "category page",
+    "Wikimedia category page",
+    "Wikipedia category",
+    "wmcat",
+    "category",
+    "cat",
+    "p31cat",
+    "catp31",
+    "category (Wikimedia)",
+    "WM category",
+    "Wikinews:Categories",
+    "Categories",
+    "wiki cat",
+    "Commons category"
+   ],
+   "description": "use with 'instance of' (P31) for Wikimedia category",
+   "label": "Wikimedia category",
    "type": "item"
   },
   "Q42": {
+   "aliases": [],
+   "description": "British science fiction writer and humorist (1952\u20132001)",
+   "label": "Douglas Adams",
    "type": "item"
   },
   "Q43229": {
+   "aliases": [
+    "organisation",
+    "organizations",
+    "organisations",
+    "institution"
+   ],
+   "description": "social entity established to meet needs or pursue goals",
+   "label": "organization",
    "type": "item"
   },
   "Q4502142": {
+   "aliases": [
+    "art image",
+    "work of visual art"
+   ],
+   "description": "work of art that is primarily visual",
+   "label": "visual artwork",
    "type": "item"
   },
   "Q4659809": {
+   "aliases": [],
+   "description": "fictional biographical novel by Andrew Robinson",
+   "label": "A Stitch in Time",
    "type": "item"
   },
   "Q47461344": {
+   "aliases": [
+    "creative written work",
+    "written delivery"
+   ],
+   "description": "any work expressed in writing, such as inscriptions, manuscripts, documents or maps",
+   "label": "written work",
    "type": "item"
   },
   "Q4830453": {
+   "aliases": [
+    "businesses",
+    "enterprise",
+    "enterprises"
+   ],
+   "description": "organization undertaking commercial, industrial, or professional activity",
+   "label": "business",
    "type": "item"
   },
   "Q486972": {
+   "aliases": [
+    "settlement",
+    "inhabited place",
+    "human settlements",
+    "settlements"
+   ],
+   "description": "place of any size, in which people permanently live",
+   "label": "human settlement",
    "type": "item"
   },
   "Q487": {
+   "aliases": [
+    "smiling",
+    "grin",
+    "grinning"
+   ],
+   "description": "conscious or subconscious facial muscular movement conveying mirth or pleasure",
+   "label": "smile",
    "type": "item"
   },
   "Q50423863": {
+   "aliases": [
+    "under copyright",
+    "protected by copyrights",
+    "copyright-protected"
+   ],
+   "description": "legal state of a work as recognised as an intellectual property of an entity",
+   "label": "copyrighted",
    "type": "item"
   },
   "Q515": {
+   "aliases": [
+    "cities"
+   ],
+   "description": "large human settlement",
+   "label": "city",
    "type": "item"
   },
   "Q53569537": {
+   "aliases": [
+    "placeholder for unknown value",
+    "unknown value",
+    "somevalue",
+    "placeholder for \"unknown value\"",
+    "placeholder for <somevalue>",
+    "QuickStatements unknown value",
+    "OpenRefine unknown value"
+   ],
+   "description": "temporary placeholder, for use as a value with QuickStatements, for statements that should have the special value <somevalue>",
+   "label": "placeholder for \"somevalue\"",
    "type": "item"
   },
   "Q55": {
+   "aliases": [
+    "the Netherlands",
+    "Nederlanden",
+    "de Nederlanden"
+   ],
+   "description": "one of the four autonomous countries of the Kingdom of the Netherlands; with territories in the Caribbean",
+   "label": "Netherlands",
    "type": "item"
   },
   "Q5582": {
+   "aliases": [
+    "Van Gogh"
+   ],
+   "description": "Dutch painter (1853\u20131890)",
+   "label": "Vincent van Gogh",
    "type": "item"
   },
   "Q570116": {
+   "aliases": [
+    "visitor attraction",
+    "tourist spot",
+    "tourist place",
+    "attraction for tourists",
+    "POI for tourists",
+    "tourism attraction",
+    "touristic attraction"
+   ],
+   "description": "place of interest where tourists visit",
+   "label": "tourist attraction",
    "type": "item"
   },
   "Q571": {
+   "aliases": [
+    "books"
+   ],
+   "description": "medium for recording information (words or images) typically on bound pages or more abstractly in electronic or audio form",
+   "label": "book",
    "type": "item"
   },
   "Q615498": {
+   "aliases": [],
+   "description": "form of photography used to chronicle significant and historical events",
+   "label": "documentary photography",
    "type": "item"
   },
   "Q61654036": {
+   "aliases": [
+    "IFFR 2018"
+   ],
+   "description": "2018 international film festival in Rotterdam",
+   "label": "47th International Film Festival Rotterdam",
    "type": "item"
   },
   "Q625994": {
+   "aliases": [
+    "conference"
+   ],
+   "description": "meeting of a group of individuals and/or companies in a certain field",
+   "label": "convention",
    "type": "item"
   },
   "Q63241773": {
+   "aliases": [
+    "CC BY 2.0 UK"
+   ],
+   "description": "license",
+   "label": "Creative Commons Attribution 2.0 UK: England & Wales",
    "type": "item"
   },
   "Q634": {
+   "aliases": [
+    "planetary body",
+    "planets"
+   ],
+   "description": "celestial body directly orbiting a star or stellar remnant",
+   "label": "planet",
    "type": "item"
   },
   "Q6454": {
+   "aliases": [
+    "Saint-Pierre-l\u00e8s-Calais (r\u00e9unie \u00e0 Calais)",
+    "Dampierre-les-Dunes"
+   ],
+   "description": "commune in Pas-de-Calais, France",
+   "label": "Calais",
    "type": "item"
   },
   "Q64955": {
+   "aliases": [],
+   "description": "digital camera model",
+   "label": "Canon EOS 5D",
    "type": "item"
   },
   "Q65057135": {
+   "aliases": [
+    "He Tingbo"
+   ],
+   "description": "China business executive at Huawei",
+   "label": "Teresa He Tingbo",
    "type": "item"
   },
   "Q6534": {
+   "aliases": [],
+   "description": "A period of political and societal change in France from 1789 to 1799",
+   "label": "French Revolution",
    "type": "item"
   },
   "Q6581072": {
+   "aliases": [
+    "woman",
+    "human female",
+    "female person",
+    "lady",
+    "female human",
+    "fairer sex",
+    "female gender",
+    "fem",
+    "women",
+    "girl",
+    "girls",
+    "female character"
+   ],
+   "description": "to be used in \"sex or gender\" (P21) to indicate that the human subject is a female or \"semantic gender\" (P10339) to indicate that a word refers to a female person",
+   "label": "female",
    "type": "item"
   },
   "Q6581097": {
+   "aliases": [
+    "male gender",
+    "man",
+    "male person",
+    "male human",
+    "guy",
+    "sterner sex",
+    "masc",
+    "boy",
+    "male character"
+   ],
+   "description": "to be used in \"sex or gender\" (P21) to indicate that the human subject is a male or \"semantic gender\" (P10339) to indicate that a word refers to a male person",
+   "label": "male",
    "type": "item"
   },
   "Q66458942": {
+   "aliases": [
+    "own work",
+    "original work by uploader"
+   ],
+   "description": "value to indicate source of an image on Wikimedia Commons",
+   "label": "original creation by uploader",
    "type": "item"
   },
   "Q682894": {
+   "aliases": [
+    "Tokyo Metro Co., Ltd.",
+    "Tokyo Chikatetsu"
+   ],
+   "description": "operator of one of the urban train systems in Tokyo, Japan",
+   "label": "Tokyo Metro",
    "type": "item"
   },
   "Q6938433": {
+   "aliases": [
+    "CCZero",
+    "Public Domain Dedication",
+    "CC-ZERO license",
+    "CC0 1.0 Universal",
+    "Creative Commons Public Domain Dedication Universal",
+    "Creative Commons Public Domain Dedication 1.0 Universal",
+    "CC0 1.0",
+    "Public Domain Dedication 1.0 Universal",
+    "Creative Commons Zero",
+    "Creative Commons Public Domain Dedication",
+    "Creative Commons CC0 1.0 Universal Public Domain Dedication",
+    "Creative Commons Zero 1.0 Universal",
+    "CC0 1.0 Universal Public Domain Dedication",
+    "Creative Commons Zero v1.0 Universal"
+   ],
+   "description": "legal document dedicating a copyrighted work to the public domain",
+   "label": "Creative Commons CC0 License",
    "type": "item"
   },
   "Q6999": {
+   "aliases": [
+    "celestial body",
+    "celestial object",
+    "astronomical body",
+    "astronomical objects",
+    "celestial bodies",
+    "celestial objects",
+    "astronomical bodies",
+    "object",
+    "stellar body",
+    "stellar object"
+   ],
+   "description": "physical body of astronomically-significant size, mass, or role, naturally occurring in a universe",
+   "label": "astronomical object",
    "type": "item"
   },
   "Q7186": {
+   "aliases": [],
+   "description": "Polish-born French physicist and chemist (1867\u20131934)",
+   "label": "Marie Curie",
    "type": "item"
   },
   "Q7257361": {
+   "aliases": [
+    "Creative Commons Public Domain Mark",
+    "PDM",
+    "Public Domain Mark",
+    "Public Domain Mark 1.0",
+    "No Copyright",
+    "PDM 1.0 deed",
+    "Public Domain Mark 1.0 Universal deed",
+    "PDM 1.0"
+   ],
+   "description": "mark indicating that a work is free of copyright restrictions",
+   "label": "Public Domain Mark 1.0 Universal",
    "type": "item"
   },
   "Q7263755": {
-   "type": "item"
-  },
-  "Q727": {
+   "aliases": [],
+   "description": "American whaler (1814\u20131897)",
+   "label": "Pyrrhus Concer",
    "type": "item"
   },
   "Q729": {
+   "aliases": [
+    "animals",
+    "the animal kingdom"
+   ],
+   "description": "kingdom of multicellular eukaryotic organisms",
+   "label": "animal",
    "type": "item"
   },
   "Q7363": {
+   "aliases": [],
+   "description": "organ that smells and facilitates breathing",
+   "label": "nose",
    "type": "item"
   },
   "Q7377": {
+   "aliases": [
+    "mammalian"
+   ],
+   "description": "class of animals, mostly terrestrial tetrapods, some aquatic",
+   "label": "mammal",
    "type": "item"
   },
   "Q739484": {
+   "aliases": [],
+   "description": "(highest) peak in Brazil",
+   "label": "Pico da Neblina",
    "type": "item"
   },
   "Q74228490": {
+   "aliases": [
+    "somewhere on the internet",
+    "file downloaded from the internet",
+    "file from the internet",
+    "available on the internet",
+    "found online",
+    "file on the internet",
+    "file found on the internet",
+    "internet file",
+    "available online",
+    "file on the web"
+   ],
+   "description": "value to indicate the source of an image on Wikimedia Commons",
+   "label": "file available on the internet",
    "type": "item"
   },
   "Q75488338": {
+   "aliases": [
+    "Language authority table"
+   ],
+   "description": "controlled vocabulary that list language names of the European Union",
+   "label": "Language",
    "type": "item"
   },
   "Q7725634": {
+   "aliases": [
+    "work in literature",
+    "literary text"
+   ],
+   "description": "written work read for enjoyment or edification",
+   "label": "literary work",
    "type": "item"
   },
   "Q7889": {
+   "aliases": [
+    "computer game",
+    "computer games",
+    "VG",
+    "VGs",
+    "video games"
+   ],
+   "description": "electronic game that involves interaction with a user interface to generate visual feedback",
+   "label": "video game",
    "type": "item"
   },
   "Q8023": {
+   "aliases": [
+    "Father of the Nation"
+   ],
+   "description": "President of South Africa and anti-apartheid activist (1918\u20132013)",
+   "label": "Nelson Mandela",
    "type": "item"
   },
-  "Q8274129": {
+  "Q8502": {
+   "aliases": [
+    "mount",
+    "mt.",
+    "mtn."
+   ],
+   "description": "large natural elevation of the Earth's surface",
+   "label": "mountain",
    "type": "item"
   },
   "Q88088423": {
+   "aliases": [
+    "dedicated to the public domain by copyright holder",
+    "released into PD",
+    "released into public domain",
+    "released into the public domain",
+    "copyrighted, released into to the public domain by copyright holder",
+    "dedicated to public domain",
+    "dedicated to PD"
+   ],
+   "description": "to describe that a specific artifact was dedicated to the public domain by copyright holder, but its copyright term has not yet expired",
+   "label": "copyrighted, dedicated to the public domain by copyright holder",
    "type": "item"
   },
   "Q90": {
+   "aliases": [
+    "City of Light",
+    "City of Love",
+    "Lutetia"
+   ],
+   "description": "capital and most populous city in France",
+   "label": "Paris",
    "type": "item"
   },
   "Q9143": {
+   "aliases": [
+    "computer language",
+    "computer programming language",
+    "coding language",
+    "computer programming"
+   ],
+   "description": "language for communicating instructions to a machine",
+   "label": "programming language",
    "type": "item"
   },
   "Q927": {
+   "aliases": [],
+   "description": "Dutch writer (1927\u20132010)",
+   "label": "Harry Mulisch",
    "type": "item"
   },
   "Q937": {
+   "aliases": [],
+   "description": "German-born theoretical physicist (1879\u20131955)",
+   "label": "Albert Einstein",
    "type": "item"
   },
   "Q97": {
+   "aliases": [
+    "Atlantic",
+    "Atlantic Sea",
+    "Great Western Ocean",
+    "Oceanus",
+    "the Atlantic",
+    "Atlantick",
+    "Atlantick Ocean",
+    "Atlantick Sea",
+    "the Atlantick",
+    "the Atlantic Ocean"
+   ],
+   "description": "ocean between Europe, Africa and the Americas",
+   "label": "Atlantic Ocean",
    "type": "item"
   },
   "Q970555": {
+   "aliases": [
+    "Ventosa"
+   ],
+   "description": "commune in Charente, France",
+   "label": "Ventouse",
    "type": "item"
   },
   "Q99263261": {
+   "aliases": [
+    "No Known Copyright"
+   ],
+   "description": "copyright designation used by GLAM institutions, which means either that the copyright on this work has expired, or that they believe no copyright restrictions apply",
+   "label": "no known copyright restrictions",
    "type": "item"
   }
  },

@@ -147,7 +147,7 @@ LIMIT 20
 | Q2 | Earth | |
 | Q30 | United States of America | |
 | Q90 | Paris | |
-| Q727 | Titanic | |
+| Q25173 | Titanic | |
 | Q937 | Albert Einstein | |
 | Q33506 | museum | |
 | Q11424 | motion picture | Film |
@@ -182,7 +182,7 @@ LIMIT 20
 | P576 | dissolved, abolished or demolished date | Time | Date of dissolution |
 | P1082 | population | Quantity | Population number |
 | P856 | official website | URL | Website |
-| P1320 | OpenAlex ID | External ID | Linked open data |
+| P10283 | OpenAlex ID | External ID | Linked open data |
 | P214 | VIAF ID | External ID | Authority control |
 | P213 | ISNI | External ID | Authority control |
 | P244 | Library of Congress authority ID | External ID | Authority control |

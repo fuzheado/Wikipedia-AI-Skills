@@ -3,12 +3,15 @@
 Q/P ids cited in the skills.
 
 Every `Q…` (item) and `P…` (property) token in `.claude/skills/**/*.md` is
-recorded with whether it exists and what entity type it is, from batched
-`wbgetentities` calls (50 ids per request, the API maximum).
+recorded with whether it exists, its entity type, and its English/mul label,
+aliases and description, from batched `wbgetentities` calls (50 ids per
+request, the API maximum).
 
 `verify-wikidata-ids.py` re-extracts the ids from the docs and checks them
 against this snapshot offline, so a typo'd id — a digit off, or a property id
-cited where an item belongs — fails CI instead of shipping silently.
+cited where an item belongs — fails CI instead of shipping silently. The
+recorded labels/aliases let it also reject a **valid id with the wrong meaning**
+(e.g. `| Q12136 | mountain |` when Q12136 is "disease").
 
 Polite by construction: descriptive User-Agent, >=1.1s pacing between requests,
 maxlag, exponential backoff on 429/5xx. An id that is out of range makes the
@@ -78,9 +81,10 @@ def _get(params: dict) -> dict:
 
 
 def fetch_batch(ids: list[str], results: dict, depth: int = 0) -> None:
-    """Record {"type": ...} or {"missing": True} for each id (mutates results)."""
+    """Record type/label/aliases/description or missing for each id."""
     data = _get({
-        "action": "wbgetentities", "ids": "|".join(ids), "props": "info",
+        "action": "wbgetentities", "ids": "|".join(ids),
+        "props": "info|labels|aliases|descriptions", "languages": "en|mul",
         "format": "json", "formatversion": "2", "maxlag": "5"})
     err = data.get("error")
     if err:
@@ -100,8 +104,19 @@ def fetch_batch(ids: list[str], results: dict, depth: int = 0) -> None:
     for qid, ent in (data.get("entities") or {}).items():
         # wbgetentities signals absence with `"missing": ""` — an empty string,
         # which is falsy — so test for the key, not for truthiness.
-        results[qid] = {"missing": True} if "missing" in ent else {
-            "type": ent.get("type", "unknown")}
+        if "missing" in ent:
+            results[qid] = {"missing": True}
+            continue
+        labels = ent.get("labels") or {}
+        label = (labels.get("en") or labels.get("mul") or {}).get("value", "")
+        aliases = [a.get("value", "") for a in (ent.get("aliases") or {}).get("en", [])]
+        desc = ((ent.get("descriptions") or {}).get("en") or {}).get("value", "")
+        results[qid] = {
+            "type": ent.get("type", "unknown"),
+            "label": label,
+            "aliases": aliases,
+            "description": desc,
+        }
 
 
 def main(argv: list[str] | None = None) -> int:
