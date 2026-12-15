@@ -9,6 +9,7 @@ Every verifier must:
 import importlib.util
 import json
 import subprocess
+import datetime
 from pathlib import Path
 
 import pytest
@@ -210,6 +211,31 @@ def test_links_registry_freshness_skips_static_classifications():
         "checked_at": {},
     }
     assert links.registry_freshness_problems(registry, max_age_days=90) == []
+
+
+def test_links_default_max_age_covers_the_weekly_refresh_lag(tmp_path, capsys):
+    """verify-links' default window is the refresh's 90-day window plus its weekly
+    cadence (97). Without the slack, an entry that crosses 90 days just after a
+    refresh run made main red until the next run (2026-12-15: 26 entries at
+    91-96 days). Staleness must still fail once it is genuinely past the window."""
+    skills_dir = tmp_path / "skills"
+    (skills_dir / "test-skill").mkdir(parents=True)
+    (skills_dir / "test-skill" / "SKILL.md").write_text("---\nname: test-skill\n---\n")
+    now = datetime.datetime.now(datetime.timezone.utc)
+
+    def run(age_days):
+        ts = (now - datetime.timedelta(days=age_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        registry = tmp_path / f"registry-{age_days}.json"
+        registry.write_text(json.dumps({
+            "generated_at": ts,
+            "urls": {"https://lag.test/": 200},
+            "checked_at": {"https://lag.test/": ts},
+        }))
+        return links.main(["--skills-dir", str(skills_dir),
+                           "--url-registry", str(registry)])
+
+    assert run(96) == 0   # inside the weekly lag window
+    assert run(98) == 1   # past it: staleness still cannot accumulate
 
 
 

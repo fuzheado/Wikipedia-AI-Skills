@@ -19,7 +19,13 @@ All of the above is offline — no network is touched in CI. The registry is
 kept current by the incremental refresh (freshness rotation, see
 refresh-url-registry.py) and the scheduled url-registry-refresh workflow. If
 the registry or any live-checked URL is older than --max-registry-age-days
-(default 90), verification fails so staleness cannot accumulate silently.
+(default 97), verification fails so staleness cannot accumulate silently.
+
+The default is the refresh's own 90-day window plus its 7-day weekly cadence.
+An entry can sit at 89 days when a refresh run happens, be skipped, and only be
+re-checked a week later at 96; a 90-day verifier threshold therefore made main
+red for a few days every week (measured 2026-12-15: 26 entries at 91–96 days,
+while the 2026-12-08 run had re-checked only 5 URLs).
 
 Gitignored files are skipped: only shipped content is scanned, so a developer's
 ignored scratch output (e.g. `assessment-workspace/` eval artifacts) cannot make
@@ -250,9 +256,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--url-registry", type=Path, default=DEFAULT_URL_REGISTRY)
     ap.add_argument("--no-url-registry", action="store_true",
                     help="skip URL registry cross-check (structural checks only)")
-    ap.add_argument("--max-registry-age-days", type=int, default=90,
-                    help="warn if url-registry.json is older than this many days "
-                         "(default 90; informational, never a failure)")
+    ap.add_argument("--max-registry-age-days", type=int, default=97,
+                    help="fail if url-registry.json or a live-checked URL is older "
+                         "than this many days (default 97 = the refresh's 90-day "
+                         "window + its 7-day weekly cadence, so an entry that "
+                         "crosses 90 just after a run does not fail the next day)")
     args = ap.parse_args(argv)
 
     url_registry = None if args.no_url_registry else load_registry(args.url_registry)
