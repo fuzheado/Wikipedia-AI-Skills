@@ -94,8 +94,8 @@ BIND(URI(CONCAT("http://commons.wikimedia.org/entity/M", ?pageid)) AS ?file)
 |------|----------------------|----------|
 | Find files depicting a Wikidata item | `?file wdt:P180 wd:Q42 .` | Both |
 | Show images in a grid | `?file schema:url ?image .` + `#defaultView:ImageGrid` | Both |
-| Find files by copyright status | `?file wdt:P6216 wd:Q50402863 .` (public domain) | Both |
-| Find files by license | `?file wdt:P275 wd:Q50829104 .` (CC0) | Both |
+| Find files by copyright status | `?file wdt:P6216 wd:Q19652 .` (public domain) | Both |
+| Find files by license | `?file wdt:P275 wd:Q6938433 .` (CC0) | Both |
 | Get file dimensions | `?file schema:width ?w ; schema:height ?h .` | Both |
 | Find files by camera model | `?file wdt:P4082 wd:Q64955 .` (Canon EOS 5D) | Both |
 | Federated: file depicts + Wikidata label | `SERVICE <https://query.wikidata.org/sparql> { ... }` | Both |
@@ -118,11 +118,11 @@ These are the most commonly used properties for querying Commons structured data
 | `wdt:P170` | creator | Wikidata Q item or string | `?file wdt:P170 wd:Q5582 .` (files created by Van Gogh) |
 | `wdt:P571` | inception | Date literal | `FILTER(YEAR(?date) > 2020)` |
 | `wdt:P7482` | source of file | Wikidata Q item | `?file wdt:P7482 wd:Q74228490 .` (file available on the internet) |
-| `wdt:P6216` | copyright status | Wikidata Q item | `?file wdt:P6216 wd:Q50402863 .` (public domain) |
-| `wdt:P275` | copyright license | Wikidata Q item | `?file wdt:P275 wd:Q50829104 .` (CC0) |
+| `wdt:P6216` | copyright status | Wikidata Q item | `?file wdt:P6216 wd:Q19652 .` (public domain) |
+| `wdt:P275` | copyright license | Wikidata Q item | `?file wdt:P275 wd:Q6938433 .` (CC0) |
 | `wdt:P4082` | captured with | Wikidata Q item (camera) | `?file wdt:P4082 wd:Q64955 .` (Canon EOS 5D) |
 | `wdt:P1259` | coordinates of point of view | Coordinates literal | Works with `#defaultView:Map` |
-| `wdt:P2079` | fabrication method | Wikidata Q item | `?file wdt:P2079 wd:Q226881 .` (digital photography) |
+| `wdt:P2079` | fabrication method | Wikidata Q item | `?file wdt:P2079 wd:Q173095 .` (digital photography) |
 | `wdt:P973` | described at URL | URL literal | `?file wdt:P973 ?url .` |
 
 ### 🏷️ Schema.org Media Predicates
@@ -146,7 +146,7 @@ These are **not** Wikidata properties — they use the Schema.org vocabulary dir
 | `wdt:P180` | depicts | The most-used property on Commons. Links to a Wikidata Q item. Qualifiers can specify: `pq:P462` (color), `pq:P6022` (expression/gesture/body pose), `pq:P518` (applies to part) |
 | `wdt:P6243` | digital representation of | Stronger than depicts — the file *is* a digital version of the item (usually for artworks) |
 | `wdt:P170` | creator | Can be a Q item (known Wikidata person) or use a qualifier `pq:P2093` for a text string author name |
-| `wdt:P7482` | source of file | Common values: `Q74228490` (file available on the internet), `Q548662` (original creation by uploader) |
+| `wdt:P7482` | source of file | Common values: `Q74228490` (file available on the internet), `Q66458942` (original creation by uploader) |
 
 ---
 
@@ -425,7 +425,7 @@ ORDER BY DESC(?total)
 ```sparql
 # Files under CC0 license
 SELECT ?file ?image WHERE {
-  ?file wdt:P275 wd:Q50829104 ;   # copyright license = CC0
+  ?file wdt:P275 wd:Q6938433 ;   # copyright license = CC0
          schema:url ?image .
 }
 LIMIT 100
@@ -434,7 +434,7 @@ LIMIT 100
 ```sparql
 # Public domain files
 SELECT ?file ?image WHERE {
-  ?file wdt:P6216 wd:Q50402863 ;   # copyright status = public domain
+  ?file wdt:P6216 wd:Q19652 ;   # copyright status = public domain
          schema:url ?image .
 }
 LIMIT 100

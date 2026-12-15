@@ -22,6 +22,9 @@ Exit codes: 0 = clean, 1 = violations found.
 
 Residual gap: this proves an id exists and is the right kind of entity — not
 that it means what the prose claims it means. A valid-but-wrong QID passes.
+To check meaning, ask the data which values a property actually uses with a
+histogram query — see "Finding the legitimate values for a property" in
+.claude/skills/wikimedia-commons-sdc/references/sdc-properties.md.
 """
 import argparse
 import json

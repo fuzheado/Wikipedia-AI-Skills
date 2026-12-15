@@ -13,11 +13,11 @@
 | P170 | creator | `?file wdt:P170 wd:Q5582` | Wikidata item URI (or text via qualifier) |
 | P571 | inception | `?file wdt:P571 ?date . FILTER(YEAR(?date) > 2000)` | dateTime |
 | P7482 | source of file | `?file wdt:P7482 wd:Q74228490` | Wikidata item URI |
-| P6216 | copyright status | `?file wdt:P6216 wd:Q50402863` | Wikidata item URI |
-| P275 | copyright license | `?file wdt:P275 wd:Q50829104` | Wikidata item URI |
+| P6216 | copyright status | `?file wdt:P6216 wd:Q19652` | Wikidata item URI |
+| P275 | copyright license | `?file wdt:P275 wd:Q6938433` | Wikidata item URI |
 | P4082 | captured with | `?file wdt:P4082 wd:Q64955` | Wikidata item URI |
 | P1259 | coordinates of point of view | `?file wdt:P1259 ?coords` | WKT literal |
-| P2079 | fabrication method | `?file wdt:P2079 wd:Q226881` | Wikidata item URI |
+| P2079 | fabrication method | `?file wdt:P2079 wd:Q173095` | Wikidata item URI |
 | P973 | described at URL | `?file wdt:P973 ?url` | string/URI |
 | P180/P462 | depicts → color (qualifier) | `?file p:P180 [ ps:P180 wd:Q42 ; pq:P462 ?color ]` | Qualifier chain |
 | P180/P6022 | depicts → expression/gesture | `?file p:P180/pq:P6022 ?gesture` | Qualifier path |
@@ -26,23 +26,21 @@
 
 | Q ID | Label | Meaning for Commons |
 |------|-------|-------------------|
-| Q50402863 | public domain | File is in the public domain |
+| Q19652 | public domain | File is in the public domain |
 | Q50423863 | copyrighted | File is under copyright |
-| Q50829104 | Creative Commons CC0 1.0 Universal | CC0 (public domain dedication) |
+| Q24238356 | unknown | Copyright status has not been determined |
+| Q6938433 | Creative Commons CC0 1.0 Universal | CC0 (public domain dedication) |
 | Q18199165 | Creative Commons Attribution-ShareAlike 4.0 International | CC BY-SA 4.0 |
-| Q50824423 | Creative Commons Attribution 4.0 International | CC BY 4.0 |
+| Q20007257 | Creative Commons Attribution 4.0 International | CC BY 4.0 |
 | Q14946043 | Creative Commons Attribution-ShareAlike 3.0 Unported | CC BY-SA 3.0 |
-| Q19168217 | Creative Commons Attribution 2.0 Generic | CC BY 2.0 |
+| Q19125117 | Creative Commons Attribution 2.0 Generic | CC BY 2.0 |
 
 ### Common Values for Source of File (P7482)
 
 | Q ID | Label |
 |------|-------|
 | Q74228490 | file available on the internet |
-| Q548662 | original creation by uploader |
-| Q66458942 | file transferred from Flickr |
-| Q21951427 | file transferred from Wikimedia Commons |
-| Q21951635 | file donated by the copyright holder |
+| Q66458942 | original creation by uploader |
 
 ---
 
@@ -158,7 +156,7 @@ LIMIT 50
 
 ```sparql
 SELECT ?file ?date ?image WHERE {
-  ?file wdt:P6216 wd:Q50402863 ;   # public domain
+  ?file wdt:P6216 wd:Q19652 ;   # public domain
          schema:datePublished ?date ;
          schema:url ?image .
   FILTER(?date > "2025-01-01T00:00:00"^^xsd:date)   # date-only xsd:dateTime literals match on Blazegraph but silently return 0 rows on QLever
