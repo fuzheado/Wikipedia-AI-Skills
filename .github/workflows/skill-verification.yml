@@ -12,6 +12,7 @@ on:
       - 'scripts/api-surface.json'
       - 'scripts/url-registry.json'
       - 'scripts/wikidata-surface.json'
+      - 'scripts/wiki-vocabulary.json'
   workflow_dispatch:
 
 jobs:
@@ -31,6 +32,8 @@ jobs:
         run: python3 scripts/verify-rest-enums.py
       - name: Wikidata Q/P ids exist and are the right kind of entity
         run: python3 scripts/verify-wikidata-ids.py
+      - name: MediaWiki language codes and namespace ids exist
+        run: python3 scripts/verify-wiki-vocabulary.py
       - name: Links, depends_on, and URL registry status
         run: python3 scripts/verify-links.py
       - name: Code snippets are syntactically valid
