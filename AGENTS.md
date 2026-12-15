@@ -85,6 +85,14 @@ For new or changed skills (`.claude/skills/<name>/`):
   `tests/live_calls.py` — a skip there is CI throttling, not a failure
 - **Freshness:** bump `last_verified` in the frontmatter of any changed
   SKILL.md
+- **Never invent a property's "common values".** Ask the data with a histogram:
+  `python3 scripts/property-histogram.py --property P6216 --dataset commons`, or
+  the SPARQL in `wikidata/SKILL.md` → "Picking a value for a property". The
+  dataset matters: Commons SDC (MediaInfo) lives on the QLever
+  `wikimedia-commons` endpoint, not on `query.wikidata.org`, and a Wikidata
+  histogram holds no Commons files. A value that never appears in the histogram
+  is a guess — the wrong ids in the SDC licence tables came from exactly that
+  (measured 2026-12-15).
 - **Verify before pushing skill changes** (all offline, all must pass):
   `python3 scripts/verify-links.py && python3 scripts/verify-freshness.py \
   && python3 scripts/verify-snippets.py && python3 scripts/verify-commands.py \
