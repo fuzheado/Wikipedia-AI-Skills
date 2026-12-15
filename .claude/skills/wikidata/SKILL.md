@@ -89,7 +89,7 @@ Properties describe relationships between items or attach values to them. Each p
 | Check sitelinks (which Wikipedia languages have an article for this item) | Action API (`wbgetentities`) | `https://www.wikidata.org/w/api.php` | `action=wbgetentities&ids=Q937&props=sitelinks` → access `entities.Q937.sitelinks` |
 | Find Wikipedia articles missing in another language | **SPARQL** with `schema:isPartOf` | `https://query.wikidata.org/sparql` | See "Cross-Language Gap Analysis" query below |
 | Get the image (P18) for an item | Action API (`wbgetentities`) | `https://www.wikidata.org/w/api.php` | `action=wbgetentities&ids=Q937&props=claims` → access `claims.P18[].mainsnak.datavalue.value` (Commons filename) |
-| Batch-fetch data for 50+ items | Action API (batch 50 at a time) | `https://www.wikidata.org/w/api.php` | `action=wbgetentities&ids=Q1\|Q2\|...\|Q50&props=labels\|claims` |
+| Batch-fetch data for 50+ items | Action API (batch 50 at a time) | `https://www.wikidata.org/w/api.php` | `action=wbgetentities&ids=Q1\|Q2\|...\|Q42&props=labels\|claims` |
 | Get item edit history | Action API (`prop=revisions`) | `https://www.wikidata.org/w/api.php` | `action=query&prop=revisions&titles=Q937` |
 | Explore schema/properties visually | Browser | `https://www.wikidata.org/wiki/Q937` or `https://www.wikidata.org/wiki/Property:P31` | — |
 

@@ -15,7 +15,7 @@
 | P7482 | source of file | `?file wdt:P7482 wd:Q74228490` | Wikidata item URI |
 | P6216 | copyright status | `?file wdt:P6216 wd:Q50402863` | Wikidata item URI |
 | P275 | copyright license | `?file wdt:P275 wd:Q50829104` | Wikidata item URI |
-| P4082 | captured with | `?file wdt:P4082 wd:Q649631` | Wikidata item URI |
+| P4082 | captured with | `?file wdt:P4082 wd:Q64955` | Wikidata item URI |
 | P1259 | coordinates of point of view | `?file wdt:P1259 ?coords` | WKT literal |
 | P2079 | fabrication method | `?file wdt:P2079 wd:Q226881` | Wikidata item URI |
 | P973 | described at URL | `?file wdt:P973 ?url` | string/URI |
@@ -27,9 +27,9 @@
 | Q ID | Label | Meaning for Commons |
 |------|-------|-------------------|
 | Q50402863 | public domain | File is in the public domain |
-| Q50402878 | copyrighted | File is under copyright |
+| Q50423863 | copyrighted | File is under copyright |
 | Q50829104 | Creative Commons CC0 1.0 Universal | CC0 (public domain dedication) |
-| Q50824428 | Creative Commons Attribution-ShareAlike 4.0 International | CC BY-SA 4.0 |
+| Q18199165 | Creative Commons Attribution-ShareAlike 4.0 International | CC BY-SA 4.0 |
 | Q50824423 | Creative Commons Attribution 4.0 International | CC BY 4.0 |
 | Q14946043 | Creative Commons Attribution-ShareAlike 3.0 Unported | CC BY-SA 3.0 |
 | Q19168217 | Creative Commons Attribution 2.0 Generic | CC BY 2.0 |
@@ -148,7 +148,7 @@ LIMIT 100
 
 ```sparql
 SELECT ?file ?image WHERE {
-  ?file wdt:P4082 wd:Q649631 ;   # captured with Canon EOS 5D Mark IV
+  ?file wdt:P4082 wd:Q64955 ;   # captured with Canon EOS 5D Mark IV
          schema:url ?image .
 }
 LIMIT 50

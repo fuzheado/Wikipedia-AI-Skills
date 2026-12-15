@@ -1,0 +1,858 @@
+{
+ "generated_at": "2026-12-15T20:40:23Z",
+ "generator": "scripts/refresh-wikidata-surface.py",
+ "ids": {
+  "P10": {
+   "type": "property"
+  },
+  "P101": {
+   "type": "property"
+  },
+  "P10565": {
+   "type": "property"
+  },
+  "P106": {
+   "type": "property"
+  },
+  "P1071": {
+   "type": "property"
+  },
+  "P108": {
+   "type": "property"
+  },
+  "P1082": {
+   "type": "property"
+  },
+  "P1098": {
+   "type": "property"
+  },
+  "P123": {
+   "type": "property"
+  },
+  "P1234": {
+   "type": "property"
+  },
+  "P1259": {
+   "type": "property"
+  },
+  "P131": {
+   "type": "property"
+  },
+  "P1319": {
+   "type": "property"
+  },
+  "P1320": {
+   "type": "property"
+  },
+  "P1329": {
+   "type": "property"
+  },
+  "P136": {
+   "type": "property"
+  },
+  "P137": {
+   "type": "property"
+  },
+  "P1412": {
+   "type": "property"
+  },
+  "P143": {
+   "type": "property"
+  },
+  "P1476": {
+   "type": "property"
+  },
+  "P1545": {
+   "type": "property"
+  },
+  "P155": {
+   "type": "property"
+  },
+  "P1552": {
+   "type": "property"
+  },
+  "P156": {
+   "type": "property"
+  },
+  "P166": {
+   "type": "property"
+  },
+  "P17": {
+   "type": "property"
+  },
+  "P170": {
+   "type": "property"
+  },
+  "P1705": {
+   "type": "property"
+  },
+  "P179": {
+   "type": "property"
+  },
+  "P18": {
+   "type": "property"
+  },
+  "P180": {
+   "type": "property"
+  },
+  "P1813": {
+   "type": "property"
+  },
+  "P19": {
+   "type": "property"
+  },
+  "P1957": {
+   "type": "property"
+  },
+  "P20": {
+   "type": "property"
+  },
+  "P2044": {
+   "type": "property"
+  },
+  "P2046": {
+   "type": "property"
+  },
+  "P2079": {
+   "type": "property"
+  },
+  "P2093": {
+   "type": "property"
+  },
+  "P21": {
+   "type": "property"
+  },
+  "P213": {
+   "type": "property"
+  },
+  "P214": {
+   "type": "property"
+  },
+  "P220": {
+   "type": "property"
+  },
+  "P2241": {
+   "type": "property"
+  },
+  "P244": {
+   "type": "property"
+  },
+  "P248": {
+   "type": "property"
+  },
+  "P2677": {
+   "type": "property"
+  },
+  "P27": {
+   "type": "property"
+  },
+  "P275": {
+   "type": "property"
+  },
+  "P276": {
+   "type": "property"
+  },
+  "P279": {
+   "type": "property"
+  },
+  "P2795": {
+   "type": "property"
+  },
+  "P2900": {
+   "type": "property"
+  },
+  "P301": {
+   "type": "property"
+  },
+  "P3025": {
+   "type": "property"
+  },
+  "P3028": {
+   "type": "property"
+  },
+  "P31": {
+   "type": "property"
+  },
+  "P3150": {
+   "type": "property"
+  },
+  "P3267": {
+   "type": "property"
+  },
+  "P373": {
+   "type": "property"
+  },
+  "P3831": {
+   "type": "property"
+  },
+  "P393": {
+   "type": "property"
+  },
+  "P407": {
+   "type": "property"
+  },
+  "P4082": {
+   "type": "property"
+  },
+  "P4342": {
+   "type": "property"
+  },
+  "P462": {
+   "type": "property"
+  },
+  "P4656": {
+   "type": "property"
+  },
+  "P50": {
+   "type": "property"
+  },
+  "P509": {
+   "type": "property"
+  },
+  "P518": {
+   "type": "property"
+  },
+  "P527": {
+   "type": "property"
+  },
+  "P569": {
+   "type": "property"
+  },
+  "P570": {
+   "type": "property"
+  },
+  "P571": {
+   "type": "property"
+  },
+  "P576": {
+   "type": "property"
+  },
+  "P580": {
+   "type": "property"
+  },
+  "P582": {
+   "type": "property"
+  },
+  "P585": {
+   "type": "property"
+  },
+  "P6022": {
+   "type": "property"
+  },
+  "P6216": {
+   "type": "property"
+  },
+  "P6243": {
+   "type": "property"
+  },
+  "P625": {
+   "type": "property"
+  },
+  "P629": {
+   "type": "property"
+  },
+  "P6375": {
+   "type": "property"
+  },
+  "P69": {
+   "type": "property"
+  },
+  "P734": {
+   "type": "property"
+  },
+  "P735": {
+   "type": "property"
+  },
+  "P747": {
+   "type": "property"
+  },
+  "P7482": {
+   "type": "property"
+  },
+  "P800": {
+   "type": "property"
+  },
+  "P813": {
+   "type": "property"
+  },
+  "P854": {
+   "type": "property"
+  },
+  "P856": {
+   "type": "property"
+  },
+  "P8592": {
+   "type": "property"
+  },
+  "P910": {
+   "type": "property"
+  },
+  "P914": {
+   "type": "property"
+  },
+  "P921": {
+   "type": "property"
+  },
+  "P953": {
+   "type": "property"
+  },
+  "P968": {
+   "type": "property"
+  },
+  "P973": {
+   "type": "property"
+  },
+  "P996": {
+   "type": "property"
+  },
+  "Q1000123": {
+   "type": "item"
+  },
+  "Q1001": {
+   "type": "item"
+  },
+  "Q1003": {
+   "type": "item"
+  },
+  "Q101352": {
+   "type": "item"
+  },
+  "Q102231": {
+   "type": "item"
+  },
+  "Q103204": {
+   "type": "item"
+  },
+  "Q1042920": {
+   "type": "item"
+  },
+  "Q104526": {
+   "type": "item"
+  },
+  "Q10536300": {
+   "type": "item"
+  },
+  "Q108095628": {
+   "type": "item"
+  },
+  "Q1084": {
+   "type": "item"
+  },
+  "Q108474139": {
+   "type": "item"
+  },
+  "Q111": {
+   "type": "item"
+  },
+  "Q1141279": {
+   "type": "item"
+  },
+  "Q11424": {
+   "type": "item"
+  },
+  "Q115": {
+   "type": "item"
+  },
+  "Q12136": {
+   "type": "item"
+  },
+  "Q1214098": {
+   "type": "item"
+  },
+  "Q12280": {
+   "type": "item"
+  },
+  "Q123": {
+   "type": "item"
+  },
+  "Q12418": {
+   "type": "item"
+  },
+  "Q125191": {
+   "type": "item"
+  },
+  "Q13442814": {
+   "type": "item"
+  },
+  "Q140965123": {
+   "type": "item"
+  },
+  "Q140965125": {
+   "type": "item"
+  },
+  "Q140965327": {
+   "type": "item"
+  },
+  "Q143": {
+   "type": "item"
+  },
+  "Q144": {
+   "type": "item"
+  },
+  "Q145": {
+   "type": "item"
+  },
+  "Q146": {
+   "type": "item"
+  },
+  "Q14660": {
+   "type": "item"
+  },
+  "Q14790": {
+   "type": "item"
+  },
+  "Q14946043": {
+   "type": "item"
+  },
+  "Q152332": {
+   "type": "item"
+  },
+  "Q1642034": {
+   "type": "item"
+  },
+  "Q16521": {
+   "type": "item"
+  },
+  "Q1666554": {
+   "type": "item"
+  },
+  "Q169470": {
+   "type": "item"
+  },
+  "Q169514": {
+   "type": "item"
+  },
+  "Q17437796": {
+   "type": "item"
+  },
+  "Q17437798": {
+   "type": "item"
+  },
+  "Q1754": {
+   "type": "item"
+  },
+  "Q17559452": {
+   "type": "item"
+  },
+  "Q177220": {
+   "type": "item"
+  },
+  "Q1774": {
+   "type": "item"
+  },
+  "Q177773": {
+   "type": "item"
+  },
+  "Q179900": {
+   "type": "item"
+  },
+  "Q179903": {
+   "type": "item"
+  },
+  "Q181": {
+   "type": "item"
+  },
+  "Q18199165": {
+   "type": "item"
+  },
+  "Q185": {
+   "type": "item"
+  },
+  "Q1860": {
+   "type": "item"
+  },
+  "Q19026962": {
+   "type": "item"
+  },
+  "Q19168217": {
+   "type": "item"
+  },
+  "Q19169118": {
+   "type": "item"
+  },
+  "Q19597233": {
+   "type": "item"
+  },
+  "Q1985727": {
+   "type": "item"
+  },
+  "Q1985786": {
+   "type": "item"
+  },
+  "Q20748091": {
+   "type": "item"
+  },
+  "Q20748092": {
+   "type": "item"
+  },
+  "Q20748093": {
+   "type": "item"
+  },
+  "Q20748094": {
+   "type": "item"
+  },
+  "Q207694": {
+   "type": "item"
+  },
+  "Q21010874": {
+   "type": "item"
+  },
+  "Q214051": {
+   "type": "item"
+  },
+  "Q21441764": {
+   "type": "item"
+  },
+  "Q21951427": {
+   "type": "item"
+  },
+  "Q21951635": {
+   "type": "item"
+  },
+  "Q220505": {
+   "type": "item"
+  },
+  "Q22124656": {
+   "type": "item"
+  },
+  "Q226881": {
+   "type": "item"
+  },
+  "Q23444": {
+   "type": "item"
+  },
+  "Q23445": {
+   "type": "item"
+  },
+  "Q24255708": {
+   "type": "item"
+  },
+  "Q243": {
+   "type": "item"
+  },
+  "Q24731821": {
+   "type": "item"
+  },
+  "Q2513": {
+   "type": "item"
+  },
+  "Q2519376": {
+   "type": "item"
+  },
+  "Q2526255": {
+   "type": "item"
+  },
+  "Q261": {
+   "type": "item"
+  },
+  "Q27787439": {
+   "type": "item"
+  },
+  "Q287165": {
+   "type": "item"
+  },
+  "Q28840786": {
+   "type": "item"
+  },
+  "Q28865": {
+   "type": "item"
+  },
+  "Q30": {
+   "type": "item"
+  },
+  "Q3070609": {
+   "type": "item"
+  },
+  "Q3107329": {
+   "type": "item"
+  },
+  "Q3160150": {
+   "type": "item"
+  },
+  "Q3305213": {
+   "type": "item"
+  },
+  "Q331226": {
+   "type": "item"
+  },
+  "Q3331189": {
+   "type": "item"
+  },
+  "Q33506": {
+   "type": "item"
+  },
+  "Q33999": {
+   "type": "item"
+  },
+  "Q34": {
+   "type": "item"
+  },
+  "Q340122": {
+   "type": "item"
+  },
+  "Q34370": {
+   "type": "item"
+  },
+  "Q3450504": {
+   "type": "item"
+  },
+  "Q34687": {
+   "type": "item"
+  },
+  "Q348308": {
+   "type": "item"
+  },
+  "Q350": {
+   "type": "item"
+  },
+  "Q35120": {
+   "type": "item"
+  },
+  "Q3533063": {
+   "type": "item"
+  },
+  "Q3540992": {
+   "type": "item"
+  },
+  "Q36153": {
+   "type": "item"
+  },
+  "Q36180": {
+   "type": "item"
+  },
+  "Q3640160": {
+   "type": "item"
+  },
+  "Q3660410": {
+   "type": "item"
+  },
+  "Q3669835": {
+   "type": "item"
+  },
+  "Q380": {
+   "type": "item"
+  },
+  "Q380110": {
+   "type": "item"
+  },
+  "Q38104": {
+   "type": "item"
+  },
+  "Q38105": {
+   "type": "item"
+  },
+  "Q3918": {
+   "type": "item"
+  },
+  "Q395": {
+   "type": "item"
+  },
+  "Q40": {
+   "type": "item"
+  },
+  "Q40087": {
+   "type": "item"
+  },
+  "Q4022": {
+   "type": "item"
+  },
+  "Q40269": {
+   "type": "item"
+  },
+  "Q4115189": {
+   "type": "item"
+  },
+  "Q413": {
+   "type": "item"
+  },
+  "Q41329": {
+   "type": "item"
+  },
+  "Q41576278": {
+   "type": "item"
+  },
+  "Q41576483": {
+   "type": "item"
+  },
+  "Q41577083": {
+   "type": "item"
+  },
+  "Q41582469": {
+   "type": "item"
+  },
+  "Q4167410": {
+   "type": "item"
+  },
+  "Q4167836": {
+   "type": "item"
+  },
+  "Q42": {
+   "type": "item"
+  },
+  "Q43229": {
+   "type": "item"
+  },
+  "Q4502142": {
+   "type": "item"
+  },
+  "Q4659809": {
+   "type": "item"
+  },
+  "Q47461344": {
+   "type": "item"
+  },
+  "Q4830453": {
+   "type": "item"
+  },
+  "Q486972": {
+   "type": "item"
+  },
+  "Q487": {
+   "type": "item"
+  },
+  "Q50402863": {
+   "type": "item"
+  },
+  "Q50402887": {
+   "type": "item"
+  },
+  "Q50402894": {
+   "type": "item"
+  },
+  "Q50423863": {
+   "type": "item"
+  },
+  "Q50824423": {
+   "type": "item"
+  },
+  "Q50825122": {
+   "type": "item"
+  },
+  "Q50829104": {
+   "type": "item"
+  },
+  "Q515": {
+   "type": "item"
+  },
+  "Q53569537": {
+   "type": "item"
+  },
+  "Q548662": {
+   "type": "item"
+  },
+  "Q55": {
+   "type": "item"
+  },
+  "Q5582": {
+   "type": "item"
+  },
+  "Q570116": {
+   "type": "item"
+  },
+  "Q571": {
+   "type": "item"
+  },
+  "Q615498": {
+   "type": "item"
+  },
+  "Q61654036": {
+   "type": "item"
+  },
+  "Q625994": {
+   "type": "item"
+  },
+  "Q634": {
+   "type": "item"
+  },
+  "Q6454": {
+   "type": "item"
+  },
+  "Q64955": {
+   "type": "item"
+  },
+  "Q65057135": {
+   "type": "item"
+  },
+  "Q6534": {
+   "type": "item"
+  },
+  "Q6581072": {
+   "type": "item"
+  },
+  "Q6581097": {
+   "type": "item"
+  },
+  "Q66458942": {
+   "type": "item"
+  },
+  "Q682894": {
+   "type": "item"
+  },
+  "Q6999": {
+   "type": "item"
+  },
+  "Q7186": {
+   "type": "item"
+  },
+  "Q7257361": {
+   "type": "item"
+  },
+  "Q7263755": {
+   "type": "item"
+  },
+  "Q727": {
+   "type": "item"
+  },
+  "Q729": {
+   "type": "item"
+  },
+  "Q7363": {
+   "type": "item"
+  },
+  "Q7377": {
+   "type": "item"
+  },
+  "Q739484": {
+   "type": "item"
+  },
+  "Q74228490": {
+   "type": "item"
+  },
+  "Q75488338": {
+   "type": "item"
+  },
+  "Q7725639": {
+   "type": "item"
+  },
+  "Q7889": {
+   "type": "item"
+  },
+  "Q8023": {
+   "type": "item"
+  },
+  "Q8274129": {
+   "type": "item"
+  },
+  "Q90": {
+   "type": "item"
+  },
+  "Q9143": {
+   "type": "item"
+  },
+  "Q927": {
+   "type": "item"
+  },
+  "Q937": {
+   "type": "item"
+  },
+  "Q97": {
+   "type": "item"
+  },
+  "Q970555": {
+   "type": "item"
+  }
+ },
+ "note": "Ground truth for Q/P ids cited in .claude/skills. Regenerate with scripts/refresh-wikidata-surface.py; verify-wikidata-ids.py checks the docs against it offline.",
+ "source": "wikidata.org wbgetentities (props=info)",
+ "user_agent": "WikipediaSkill/1.0 (https://github.com/fuzheado/Wikipedia-AI-Skills; andrew.lih@gmail.com) ContentGapResearch"
+}

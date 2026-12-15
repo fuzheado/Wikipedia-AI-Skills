@@ -33,7 +33,7 @@
 | `price` | String | Price range or specific prices | Recommended |
 | `image` | String | Commons filename for map popup (e.g., `MeijiShrine.jpg`, no `File:` prefix) | Optional |
 | `wikipedia` | String | Wikipedia article title | Optional |
-| `wikidata` | QID | Wikidata item identifier (e.g., `Q378191`) | Recommended |
+| `wikidata` | QID | Wikidata item identifier (e.g., `Q287165`) | Recommended |
 | `lastedit` | Date | Last verified date in `yyyy-mm-dd` format. **Only from in-person verification** | Conditional |
 | `content` | String | Free-form prose description | Optional |
 | `counter` | Integer | Explicitly assign map marker number | Optional |
