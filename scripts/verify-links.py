@@ -5,7 +5,9 @@ Offline checks (safe in CI, no network):
   1. depends_on: every named skill exists as .claude/skills/<name>/SKILL.md
   2. cross-skill markdown links [x](../skill-name/SKILL.md) resolve to a file
   3. wikilinks [[skill-name]] resolve to a skill directory
-  4. relative references (references/, scripts/, assets/ files) exist
+  4. relative references (references/, scripts/, assets/ files) exist — checked
+     both as markdown links and as inline-code paths (`scripts/foo.sh`), since
+     the prose form is what agents copy and it used to slip past entirely
   5. URL structure: bare https?:// URLs are well-formed (host present, no
      spaces, no obvious truncation artifacts like trailing punctuation)
 
@@ -56,6 +58,12 @@ DEFAULT_URL_REGISTRY = SCRIPT_DIR / "url-registry.json"
 
 # Sub-skill file references that must resolve on disk.
 LOCAL_REF_RE = re.compile(r"\[[^\]]*\]\(((?:\.\./)?(?:[a-z0-9_-]+/)?(?:SKILL\.md|references/[^)#]+|scripts/[^)#]+|assets/[^)#]+))\)")
+# The same references written as inline code instead of a markdown link. Docs
+# cite shippable files this way (`scripts/foo.sh`), which reads as a path an
+# agent can open, so it must resolve too. Markdown links are covered above.
+INLINE_REF_RE = re.compile(
+    r"`((?:\.\./)*(?:[a-z0-9_-]+/)?(?:references|scripts|assets)/"
+    r"[A-Za-z0-9._/-]+\.(?:md|py|sh|json|txt|ya?ml|html))`")
 WIKILINK_RE = re.compile(r"\[\[([a-z0-9_-]+)\]\]")
 URL_RE = re.compile(r"https?://[^\s\)\]>'\"`]+")
 
@@ -143,6 +151,22 @@ def scan_file(path: Path, skills_dir: Path, url_registry: dict | None) -> list[s
             t = (path.parent / target).resolve()
             if not t.exists():
                 problems.append(f"{rel}: broken skill link -> {target}")
+
+    # --- inline-code local file references ---
+    # A token may resolve relative to the citing file, its skill directory,
+    # another skill (`.claude/skills/<skill>/...`) or the repo root (repo
+    # tooling such as scripts/verify-links.py). Anything else is a dangling
+    # pointer an agent will hit as file-not-found (issue #121).
+    body = re.sub(r"```.*?```", "", text, flags=re.S)   # ignore code samples
+    for m in INLINE_REF_RE.finditer(body):
+        target = m.group(1)
+        if any(ch in target for ch in "*<>"):
+            continue  # placeholder, not a literal path
+        candidates = [path.parent / target, skills_dir / target, REPO_ROOT / target]
+        if path.parent.parent != skills_dir.parent:
+            candidates.insert(1, path.parent.parent / target)
+        if not any(c.exists() for c in candidates):
+            problems.append(f"{rel}: broken local reference -> {target}")
 
     # --- wikilinks ---
     for m in WIKILINK_RE.finditer(text):

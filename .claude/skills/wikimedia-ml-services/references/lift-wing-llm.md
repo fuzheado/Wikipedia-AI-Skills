@@ -169,8 +169,9 @@ it as one WMCS client), so any per-user limits are Studio's own.
 
 ## Task benchmark — llm-qwen36-27b (2026-08-18)
 
-Reusable battery: `scripts/benchmark-llm.py` (8 wiki tasks, live enwiki data, JSON output).
-Run with `python3 benchmark-llm.py` (full, ~12 LLM calls) or `--quick` (smoke test).
+Reusable battery: an 8-task harness over live enwiki data with JSON output. The
+harness was run ad hoc and is **not shipped** in this repo — the task set below
+is the reproducible part (~12 LLM calls for a full pass, `--quick` for a smoke test).
 
 | Task | Latency | Result | Verdict |
 |---|---|---|---|
@@ -191,7 +192,7 @@ Run with `python3 benchmark-llm.py` (full, ~12 LLM calls) or `--quick` (smoke te
 
 ## Few-shot short-description generation (2026-08-18)
 
-Script: `scripts/fewshot-short-description.py` — use existing short descriptions from
+Method (harness not shipped) — use existing short descriptions from
 same-type articles as in-context examples. Type is detected via Wikidata (P106 occupation
 for people, P31 instance-of otherwise); same-type examples are pulled from the article's
 own enwiki categories (real `prop=description` values, not Wikidata descriptions, so the

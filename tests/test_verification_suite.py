@@ -90,6 +90,32 @@ def test_links_broken_local_ref(tmp_path):
     assert any("broken local reference" in p for p in problems)
 
 
+def test_links_broken_inline_code_reference(tmp_path):
+    """Issue #121: docs also cite shippable files as inline code (`scripts/foo.sh`),
+    which reads as a path an agent can open — so a missing one must fail even
+    though it is not a markdown link."""
+    d = make_skill(tmp_path, "Run `scripts/missing.sh` to check status.\n")
+    problems = links.scan_file(d / "SKILL.md", tmp_path / "skills", None)
+    assert any("broken local reference -> scripts/missing.sh" in p for p in problems)
+
+
+def test_links_inline_code_reference_resolves(tmp_path):
+    """A cited inline-code path passes when it resolves against the skill dir,
+    another skill (.claude/skills/<skill>/...), or the repo root."""
+    skills_dir = tmp_path / "skills"
+    d = skills_dir / "test-skill"
+    (d / "scripts").mkdir(parents=True)
+    (d / "scripts" / "real.sh").write_text("#!/bin/sh\n")
+    (skills_dir / "other-skill" / "references").mkdir(parents=True)
+    (skills_dir / "other-skill" / "references" / "doc.md").write_text("# doc\n")
+    (d / "SKILL.md").write_text(
+        "---\nname: test-skill\n---\n"
+        "Run `scripts/real.sh`, see `../other-skill/references/doc.md`\n"
+        "and the repo-root `scripts/verify-links.py`.\n")
+    problems = links.scan_file(d / "SKILL.md", skills_dir, None)
+    assert not any("broken local reference" in p for p in problems)
+
+
 def test_links_repo_is_clean():
     problems = []
     for f in sorted(SKILLS.rglob("*.md")):

@@ -8,7 +8,7 @@ skill_discovery_hints:
   - keywords: ["SPARQL", "Wikidata", "knowledge graph", "semantic query", "QID", "Q number", "P number", "entity"]
   - keywords: ["cross-wiki", "interlanguage", "sitelink", "language link", "gap analysis"]
   - keywords: ["image", "P18", "property lookup", "item type", "instance of", "P31"]
-last_verified: 2026-12-04
+last_verified: 2026-12-15
 ---
 
 > ⚠️ **User-Agent required:** All curl and code examples in this skill access Wikimedia APIs. Requests without a descriptive `User-Agent` header will be blocked with HTTP 403 or 429. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns. Before writing any code, load that skill for the required User-Agent boilerplate.
@@ -164,7 +164,7 @@ English *description*, no `en` label.
    chart axis "Q7186").
 5. The failure is **silent and looks like data** — a QID is a valid-looking cell, nothing errors, and the
    wrong value ships. Test for it: grep your label fetches and assert `mul` is present. (The same rule is
-   enforced in this repo by `scripts/verify-mul-labels.py`.)
+   enforced in this repo by the repo-root `scripts/verify-mul-labels.py`.)
 6. **Server-side alternative:** `languagefallback=1` resolves the default for you —
    `languages=en&languagefallback=1` returns the `mul` value *under the requested key* (verified
    2026-09-15, for `fr`/`de` as well). The Wikibase REST API behaves the same way:
