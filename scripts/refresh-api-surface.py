@@ -117,6 +117,26 @@ def action_prop_values(api: str, action: str) -> set[str]:
     return set()
 
 
+def param_names(api: str, modules: list[str]) -> set[str]:
+    """Allowed parameter names for paraminfo modules (prefix+name), incl. the
+    generator variants (`gpssearch` = g + ps + search) and global params."""
+    names: set[str] = set()
+    for i in range(0, len(modules), 20):
+        chunk = modules[i:i + 20]
+        try:
+            d = fetch_json(api, {"action": "paraminfo", "modules": "|".join(chunk),
+                                 "format": "json", "formatversion": "2"})
+        except Exception as e:
+            print(f"paraminfo params failed for chunk {i} on {api}: {e}", file=sys.stderr)
+            continue
+        for m in d.get("paraminfo", {}).get("modules", []):
+            pref = m.get("prefix") or ""
+            for p in m.get("parameters", []):
+                names.add(pref + p["name"])
+                names.add("g" + pref + p["name"])
+    return names
+
+
 def skill_api_tokens(skills_dir: Path) -> dict:
     """Which (action, prop/list/meta) tokens do the skills actually use?"""
     used = {"action": set(), "prop": set(), "list": set(), "meta": set()}
@@ -136,8 +156,9 @@ def skill_api_tokens(skills_dir: Path) -> dict:
                     continue
                 tokens = {x for x in params[kind].split("|")
                           if re.fullmatch(r"[a-z][a-z0-9_-]*", x)}
-                used[kind].update(tokens)
-                if kind == "prop" and action != "query":
+                if action == "query":
+                    used[kind].update(tokens)
+                elif kind == "prop":
                     nonquery_props.setdefault(action, set()).update(tokens)
             used["action"].add(action)
     used["nonquery_props"] = nonquery_props
@@ -178,6 +199,14 @@ def main() -> int:
         if vals:
             action_props[action] = sorted(vals)
 
+    # 4. parameter names: global (main), query + submodules (generator variants
+    #    included), and the actions used in the skills, across all wikis.
+    params: set[str] = {"formatversion"}
+    qmodules = ["main", "query"] + [f"query+{n}" for n in sorted(props | lists | metas)]
+    used_actions = sorted(set(used["action"]) | set(used["nonquery_props"]))
+    for api in APIS:
+        params |= param_names(api, qmodules + used_actions)
+
     surface = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "generator": "scripts/refresh-api-surface.py",
@@ -187,6 +216,7 @@ def main() -> int:
         "action": sorted(actions),
         "query": {"prop": sorted(props), "list": sorted(lists), "meta": sorted(metas)},
         "action_props": action_props,
+        "params": sorted(params),
     }
     OUT.write_text(json.dumps(surface, indent=1, sort_keys=True) + "\n")
 
@@ -194,6 +224,7 @@ def main() -> int:
     print(f"  {len(actions)} top-level action modules (3 wikis)", file=sys.stderr)
     print(f"  query: {len(props)} prop=, {len(lists)} list=, {len(metas)} meta=", file=sys.stderr)
     print(f"  action_props for: {sorted(action_props)}", file=sys.stderr)
+    print(f"  {len(params)} Action API parameter names", file=sys.stderr)
     missing = used["action"] - actions - {"query"}
     if missing:
         print(f"  WARNING: skill-used actions not in registry: {sorted(missing)}", file=sys.stderr)

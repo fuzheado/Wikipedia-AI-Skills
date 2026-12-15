@@ -7,6 +7,8 @@ look right but would not parse. Checks:
   - bash / sh / shell / console blocks -> bash -n
   - json blocks -> json.loads
   - javascript / js blocks -> node --check (when node is available)
+  - sparql blocks -> structural check: balanced () {} [], terminated strings,
+    and no SQL-style `--` comments (SPARQL comments are `#`)
 
 Fragments are skipped conservatively: blocks containing placeholder markers
 (${...}, <...>, "your-", "my-", "...", prompt prefixes like $ or >>>, or
@@ -43,6 +45,7 @@ LANG_ALIASES = {
     "python": "python", "python3": "python", "py": "python",
     "bash": "bash", "sh": "bash", "shell": "bash", "console": "bash", "zsh": "bash",
     "json": "json", "javascript": "js", "js": "js",
+    "sparql": "sparql",
 }
 
 
@@ -87,6 +90,10 @@ def is_complete(block: str, lang: str) -> bool:
             return False
         # truncated examples end mid-object
         if block.rstrip().endswith(("{", "[", ",", ":")):
+            return False
+    if lang == "sparql":
+        # templated IRI like <https://{lang}.wikisource.org/> is illustrative
+        if re.search(r"\{[a-z_]+\}", block):
             return False
     return True
 
@@ -140,7 +147,60 @@ def check_js(block: str) -> str | None:
     return None
 
 
-CHECKERS = {"python": check_python, "bash": check_bash, "json": check_json, "js": check_js}
+def _strip_sparql(src: str) -> tuple[str, str | None]:
+    """Drop SPARQL comments, string literals and IRIs; return (code, error)."""
+    out: list[str] = []
+    i, n = 0, len(src)
+    while i < n:
+        c = src[i]
+        if c == "#":
+            while i < n and src[i] != "\n":
+                i += 1
+        elif c in ('"', "'"):
+            q = src[i:i + 3] if src[i:i + 3] in ('"""', "'''") else c
+            j = src.find(q, i + len(q))
+            if j == -1:
+                return "", "sparql: unterminated string literal"
+            i = j + len(q)
+            out.append(" ")
+        elif c == "<":
+            j = src.find(">", i)
+            seg = src[i:j + 1] if j != -1 else ""
+            if j != -1 and not any(ch in seg for ch in " \t\n"):
+                i = j + 1
+                out.append(" ")      # IRI
+            else:
+                out.append(c)
+                i += 1
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out), None
+
+
+def check_sparql(block: str) -> str | None:
+    for ln in block.splitlines():
+        if ln.lstrip().startswith("--"):
+            return ("sparql: SQL-style comment (--); SPARQL comments are # — "
+                    f"{ln.strip()[:60]}")
+    code, err = _strip_sparql(block)
+    if err:
+        return err
+    pairs = {")": "(", "]": "[", "}": "{"}
+    stack: list[str] = []
+    for ch in code:
+        if ch in "([{":
+            stack.append(ch)
+        elif ch in ")]}":
+            if not stack or stack.pop() != pairs[ch]:
+                return f"sparql: unbalanced {ch!r}"
+    if stack:
+        return f"sparql: unclosed {stack[-1]!r}"
+    return None
+
+
+CHECKERS = {"python": check_python, "bash": check_bash, "json": check_json,
+            "js": check_js, "sparql": check_sparql}
 
 
 def scan_file(path: Path) -> list[dict]:

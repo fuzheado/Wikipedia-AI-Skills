@@ -47,7 +47,7 @@ def parse_api_call(url: str) -> dict:
         if "=" in kv:
             k, v = kv.split("=", 1)
             params[k] = v
-    out = {"action": params.get("action", "query")}
+    out = {"action": params.get("action", "query"), "keys": sorted(params)}
     for kind in ("prop", "list", "meta"):
         if kind in params:
             out[kind] = [t for t in params[kind].split("|") if TOKEN_RE.fullmatch(t)]
@@ -67,6 +67,17 @@ def scan_file(path: Path, surface: dict) -> list[str]:
 
         if action != "query" and action not in actions:
             problems.append(f"{rel}: unknown action={action} -> {m.group(0)[:90]}")
+
+        known_params = set(surface.get("params", []))
+        if known_params:
+            for key in call.get("keys", []):
+                if key in ("action", "prop", "list", "meta"):
+                    continue          # checked above
+                if not re.fullmatch(r"[a-z0-9_]+", key):
+                    continue          # templated/placeholder
+                if key not in known_params:
+                    problems.append(
+                        f"{rel}: unknown Action API parameter '{key}' -> {m.group(0)[:90]}")
 
         for kind in ("prop", "list", "meta"):
             tokens = call.get(kind, [])
