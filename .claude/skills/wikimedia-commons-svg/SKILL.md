@@ -389,7 +389,7 @@ For SVGs that are direct digital surrogates of a specific work or item:
 
 ```python
 # In the SDC editor (via wbcreateclaim):
-# entity=M12345, property=P6243, value={"id":"Q179900"}
+# entity=M12345, property=P6243, value={"id":"Q1768721"}
 ```
 
 This is especially common for:
