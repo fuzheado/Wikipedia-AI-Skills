@@ -26,9 +26,10 @@
 
 | Q ID | Label | Meaning for Commons |
 |------|-------|-------------------|
-| Q19652 | public domain | File is in the public domain |
 | Q50423863 | copyrighted | File is under copyright |
-| Q24238356 | unknown | Copyright status has not been determined |
+| Q19652 | public domain | File is in the public domain |
+| Q88088423 | copyrighted, dedicated to the public domain by copyright holder | Rights holder released it |
+| Q99263261 | no known copyright restrictions | Institution states no known restrictions |
 | Q6938433 | Creative Commons CC0 1.0 Universal | CC0 (public domain dedication) |
 | Q18199165 | Creative Commons Attribution-ShareAlike 4.0 International | CC BY-SA 4.0 |
 | Q20007257 | Creative Commons Attribution 4.0 International | CC BY 4.0 |

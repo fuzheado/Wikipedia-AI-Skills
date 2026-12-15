@@ -459,11 +459,12 @@ resp = SESSION.post(
 )
 ```
 
-**Common copyright status values** (the top three P6216 values by usage — see
+**Common copyright status values** (top P6216 values by usage on Commons — see
 "Finding the legitimate values for a property" in `references/sdc-properties.md`):
-- `Q19652` — public domain
 - `Q50423863` — copyrighted
-- `Q24238356` — unknown
+- `Q19652` — public domain
+- `Q88088423` — copyrighted, dedicated to the public domain by copyright holder
+- `Q99263261` — no known copyright restrictions
 
 ### 5. Adding License (`wbcreateclaim` with item value)
 
