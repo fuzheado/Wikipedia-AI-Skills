@@ -116,6 +116,62 @@ def test_links_inline_code_reference_resolves(tmp_path):
     assert not any("broken local reference" in p for p in problems)
 
 
+def test_links_markdown_link_shapes_resolve(tmp_path):
+    """./, sibling files, directories and #anchor targets are real link shapes
+    that the old pattern missed (it allowed one ../ and no fragment)."""
+    skills_dir = tmp_path / "skills"
+    d = skills_dir / "test-skill"
+    (d / "references").mkdir(parents=True)
+    (d / "references" / "doc.md").write_text("# Doc\n")
+    (d / "sibling.md").write_text("# s\n")
+    (skills_dir / "other").mkdir(parents=True)
+    (skills_dir / "other" / "SKILL.md").write_text("---\nname: other\n---\n")
+    (d / "SKILL.md").write_text(
+        "---\nname: test-skill\n---\n"
+        "See [a](./references/doc.md), [b](../other/SKILL.md), [c](sibling.md),\n"
+        "[d](references/) and [e](../other/SKILL.md#anchor).\n")
+    problems = links.scan_file(d / "SKILL.md", skills_dir, None)
+    assert not any("broken local reference" in p for p in problems)
+
+
+def test_links_markdown_link_shapes_broken(tmp_path):
+    skills_dir = tmp_path / "skills"
+    d = skills_dir / "test-skill"
+    (d / "references").mkdir(parents=True)
+    (d / "SKILL.md").write_text(
+        "---\nname: test-skill\n---\n"
+        "See [a](./references/missing.md) and [b](../nope/SKILL.md).\n")
+    problems = links.scan_file(d / "SKILL.md", skills_dir, None)
+    assert sum("broken local reference" in p for p in problems) == 2
+
+
+def test_links_inline_code_reference_any_extension(tmp_path):
+    """Inline paths are matched at any extension or none — the point is the
+    path, not the file type (sql/ps1/csv and extension-less dirs used to slip)."""
+    skills_dir = tmp_path / "skills"
+    d = skills_dir / "test-skill"
+    (d / "scripts").mkdir(parents=True)
+    (d / "scripts" / "ok.csv").write_text("a,b\n")
+    (d / "assets" / "templates").mkdir(parents=True)
+    (d / "SKILL.md").write_text(
+        "---\nname: test-skill\n---\n"
+        "Use `scripts/ok.csv`, `assets/templates/`, `scripts/missing.sql`\n"
+        "and `scripts/missing.ps1`.\n")
+    problems = links.scan_file(d / "SKILL.md", skills_dir, None)
+    assert any("scripts/missing.sql" in p for p in problems)
+    assert any("scripts/missing.ps1" in p for p in problems)
+    assert not any("scripts/ok.csv" in p for p in problems)
+    assert not any("assets/templates" in p for p in problems)
+
+
+def test_links_ignores_code_blocks(tmp_path):
+    """Fenced blocks are not link context: a Python regex like (\\w+) must not
+    be read as a markdown link."""
+    d = make_skill(tmp_path, "---\nname: test-skill\n---\n```python\nre.search(r'(\\w+)', s)\n```\n")
+    problems = links.scan_file(d / "SKILL.md", tmp_path / "skills", None)
+    assert not any("broken local reference" in p for p in problems)
+
+
 def test_links_repo_is_clean():
     problems = []
     for f in sorted(SKILLS.rglob("*.md")):
