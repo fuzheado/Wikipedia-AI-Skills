@@ -439,6 +439,27 @@ def test_api_accepts_real_calls(tmp_path, url):
     assert api.scan_file(d / "SKILL.md", SURFACE) == [], f"should accept: {url}"
 
 
+def test_api_flags_unknown_parameter_name(tmp_path):
+    url = "https://en.wikipedia.org/w/api.php?action=query&titles=Foo&rvprops=content&format=json"
+    d = make_skill(tmp_path, f"```bash\ncurl '{url}'\n```\n")
+    problems = api.scan_file(d / "SKILL.md", SURFACE)
+    assert any("unknown Action API parameter" in p for p in problems)
+
+
+def test_api_accepts_known_parameter_names(tmp_path):
+    url = ("https://en.wikipedia.org/w/api.php?action=query&titles=Foo"
+           "&rvprop=content&formatversion=2&format=json")
+    d = make_skill(tmp_path, f"```bash\ncurl '{url}'\n```\n")
+    assert api.scan_file(d / "SKILL.md", SURFACE) == []
+
+
+def test_api_accepts_generator_parameters(tmp_path):
+    url = ("https://en.wikipedia.org/w/api.php?action=query&generator=prefixsearch"
+           "&gpssearch=Albert&prop=info&format=json")
+    d = make_skill(tmp_path, f"```bash\ncurl '{url}'\n```\n")
+    assert api.scan_file(d / "SKILL.md", SURFACE) == []
+
+
 # ---------------------------------------------------------------------------
 # verify-snippets
 # ---------------------------------------------------------------------------
@@ -724,3 +745,26 @@ def test_sparql_v2_json_output(tmp_path, capsys):
     assert sparql_v2.main(["--skills-dir", str(skills), "--json"]) == 1
     out = capsys.readouterr().out
     assert '"rule": "wikibase:mwapi"' in out
+
+
+def test_snippets_flags_sql_style_comment_in_sparql(tmp_path):
+    d = make_skill(tmp_path, "```sparql\n-- not a SPARQL comment\nSELECT ?item WHERE { ?item wdt:P31 wd:Q5 }\n```\n")
+    problems = snippets.scan_file(d / "SKILL.md")
+    assert any("SQL-style comment" in p["error"] for p in problems)
+
+
+def test_snippets_flags_unclosed_sparql_brace(tmp_path):
+    d = make_skill(tmp_path, "```sparql\nSELECT ?item WHERE {\n  ?item wdt:P31 wd:Q5 .\n```\n")
+    problems = snippets.scan_file(d / "SKILL.md")
+    assert any("unclosed" in p["error"] for p in problems)
+
+
+def test_snippets_sparql_ignores_braces_in_strings_and_comments(tmp_path):
+    d = make_skill(tmp_path, '```sparql\n# a comment with } and {\nSELECT ?item WHERE {\n'
+                             '  ?item rdfs:label "x { y } # z"@en .\n}\n```\n')
+    assert snippets.scan_file(d / "SKILL.md") == []
+
+
+def test_snippets_skips_templated_sparql(tmp_path):
+    d = make_skill(tmp_path, "```sparql\nSELECT ?item WHERE { ?item schema:isPartOf <https://{lang}.wikisource.org/> }\n```\n")
+    assert snippets.scan_file(d / "SKILL.md") == []
