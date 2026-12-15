@@ -26,6 +26,15 @@ import sys
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+FLAG_RE = re.compile(r"--[a-z][a-z0-9-]+")
+WEBSERVICE_SRC = "/usr/lib/python3/dist-packages/toolsws/cli/webservice.py"
+
+
+def capture_flags(*texts: str) -> list[str]:
+    """Distinct `--flags` mentioned in help text (introspection for verify-commands)."""
+    # --help is added by argparse and never appears literally in --help output
+    return sorted({" --help".strip()} | set().union(*[set(FLAG_RE.findall(t)) for t in texts]))
+
 SCRIPT_DIR = Path(__file__).resolve().parent
 OUT = SCRIPT_DIR / "command-registry.json"
 
@@ -165,8 +174,14 @@ def main() -> int:
         return 1
 
     sub = {}
+    tf_help_pages = [tf_help]
     for sub_name in tf_commands:
-        sub[sub_name] = parse_commands(ssh(f"toolforge {sub_name} --help 2>&1"))
+        h = ssh(f"toolforge {sub_name} --help 2>&1")
+        tf_help_pages.append(h)
+        sub[sub_name] = parse_commands(h)
+        for kid in sub[sub_name]:
+            tf_help_pages.append(ssh(f"toolforge {sub_name} {kid} --help 2>&1"))
+    tf_flags = capture_flags(*tf_help_pages)
 
     pwb_scripts = get_pywikibot_scripts()
     print(f"  pywikibot: {len(pwb_scripts)} scripts from {PYWIKIBOT_DOCS}", file=sys.stderr)
@@ -184,6 +199,7 @@ def main() -> int:
                 "version": tf_version,
                 "subcommands": tf_commands,
                 "sub": sub,
+                "flags": tf_flags,
             },
             "pwb.py": {
                 "version": "pywikibot (script list from official docs)",
@@ -193,7 +209,19 @@ def main() -> int:
         },
     }
     for name in STANDALONE_BINARIES:
-        registry["binaries"][name] = {"version": get_version(name), "subcommands": []}
+        if name == "become":
+            # wrapper: it execs an arbitrary command, so its "flags" are that
+            # command's flags; not introspectable and not checkable
+            registry["binaries"][name] = {"version": get_version(name), "subcommands": []}
+            continue
+        if name == "webservice":
+            # `webservice --help` crashes on the bastion (it loads a k8s configmap
+            # first), so read the argparse definitions from the installed source.
+            flags = capture_flags(ssh(f"cat {WEBSERVICE_SRC} 2>&1"))
+        else:
+            flags = capture_flags(ssh(f"{name} --help 2>&1"))
+        registry["binaries"][name] = {
+            "version": get_version(name), "subcommands": [], "flags": flags}
 
     registry["binaries"].update(MANUAL_BINARIES)
 

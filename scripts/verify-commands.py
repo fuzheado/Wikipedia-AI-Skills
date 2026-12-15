@@ -15,8 +15,9 @@ Usage:
 
 Exit codes: 0 = clean, 1 = command violations found.
 
-Scope: verifies invocations of binaries listed in the registry (toolforge,
-webservice, sql, become). Prose that *documents* removed commands is skipped
+Scope: verifies invocations of binaries listed in the registry (mw, toolforge,
+webservice, sql, become, pwb.py) — subcommands AND the `--flags` each binary
+accepts (captured from its --help; `become` is a wrapper and is skipped).. Prose that *documents* removed commands is skipped
 when the surrounding line is a removal/error context (e.g. "the `toolforge
 tools` family was removed", "Error: No such command").
 """
@@ -41,6 +42,10 @@ DEFAULT_SKILLS_DIR = REPO_ROOT / ".claude" / "skills"
 BINARIES = ("mw", "toolforge", "webservice", "sql", "become", "pwb.py")
 
 BIN_RE = re.compile(r"\b(" + "|".join(BINARIES) + r")\s+([a-z][a-z0-9_-]*)")
+BIN_WORD_RE = re.compile(r"(?<![\w.-])(" + "|".join(re.escape(b) for b in BINARIES) + r")(?![\w-])")
+FLAG_RE = re.compile(r"--[a-z][a-z0-9-]+")
+SEGMENT_SPLIT = re.compile(r"\|\||&&|[|;]")
+QUOTED_RE = re.compile(r"'[^']*'|\"[^\"]*\"")
 
 # Lines in these contexts document *removals/failures*, not instructions.
 REMOVAL_CONTEXT = re.compile(
@@ -149,6 +154,36 @@ def check_invocation(text: str, path: Path, lineno: int,
             violations.append({"file": str(path), "line": lineno, "command": cmd,
                                "reason": f"unknown sub-subcommand of {binary} {t1} "
                                          f"(registry: {', '.join(sub_kids)})"})
+
+    check_flags(text, path, lineno, violations, registry)
+
+
+def check_flags(text: str, path: Path, lineno: int,
+                violations: list, registry: dict) -> None:
+    """Every --flag used in a known binary's invocation must exist in the registry."""
+    binaries = registry["binaries"]
+    for m in BIN_WORD_RE.finditer(text):
+        binary = m.group(1)
+        if binary == "become":
+            continue          # wrapper: flags after it belong to the inner command
+        prefix = text[:m.start()]
+        if binary == "toolforge" and re.search(r"(?<![\w.-])mw\s+$", prefix):
+            continue          # `mw toolforge shell` is an mw subcommand
+        bin_cfg = binaries.get(binary) or {}
+        known = set(bin_cfg.get("flags") or [])
+        if not known:
+            continue
+        if binary == "toolforge":
+            # `toolforge webservice …` passes straight through to webservice
+            known |= set((binaries.get("webservice") or {}).get("flags") or [])
+        seg = SEGMENT_SPLIT.split(text[m.end():])[0]
+        seg = QUOTED_RE.sub(" ", seg)   # flags inside quoted args are arguments
+        for fl in FLAG_RE.findall(seg):
+            if fl not in known:
+                violations.append({"file": str(path), "line": lineno,
+                                   "command": f"{binary} {fl}",
+                                   "reason": f"unknown flag of {binary} "
+                                             f"(not in command-registry)"})
 
 
 def main(argv: list[str] | None = None) -> int:
