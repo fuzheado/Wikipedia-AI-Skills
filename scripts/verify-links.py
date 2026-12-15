@@ -5,9 +5,12 @@ Offline checks (safe in CI, no network):
   1. depends_on: every named skill exists as .claude/skills/<name>/SKILL.md
   2. cross-skill markdown links [x](../skill-name/SKILL.md) resolve to a file
   3. wikilinks [[skill-name]] resolve to a skill directory
-  4. relative references (references/, scripts/, assets/ files) exist — checked
-     both as markdown links and as inline-code paths (`scripts/foo.sh`), since
-     the prose form is what agents copy and it used to slip past entirely
+  4. relative references exist — checked both as markdown links and as
+     inline-code paths (`scripts/foo.sh`), since the prose form is what agents
+     copy and it used to slip past entirely. Markdown links cover ./, ../,
+     ../../, sibling files, directories and #anchor targets (path validated,
+     fragment not); inline paths are matched at any extension or none. Fenced
+     code blocks are skipped so a regex like (\\w+) is not read as a link.
   5. URL structure: bare https?:// URLs are well-formed (host present, no
      spaces, no obvious truncation artifacts like trailing punctuation)
 
@@ -56,14 +59,18 @@ REPO_ROOT = SCRIPT_DIR.parent
 DEFAULT_SKILLS_DIR = REPO_ROOT / ".claude" / "skills"
 DEFAULT_URL_REGISTRY = SCRIPT_DIR / "url-registry.json"
 
-# Sub-skill file references that must resolve on disk.
-LOCAL_REF_RE = re.compile(r"\[[^\]]*\]\(((?:\.\./)?(?:[a-z0-9_-]+/)?(?:SKILL\.md|references/[^)#]+|scripts/[^)#]+|assets/[^)#]+))\)")
+# Relative markdown link targets that must resolve on disk. Matches any
+# non-external link destination so ./, ../, ../../, sibling files and
+# directories are all covered; a #anchor fragment is kept in the match but only
+# the path part is validated. Links inside fenced code blocks are ignored by
+# the caller (a Python regex like `(\w+)` is not a link).
+LOCAL_REF_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 # The same references written as inline code instead of a markdown link. Docs
-# cite shippable files this way (`scripts/foo.sh`), which reads as a path an
-# agent can open, so it must resolve too. Markdown links are covered above.
+# cite shippable files this way (`scripts/foo.sh`, `assets/`), which reads as a
+# path an agent can open, so it must resolve too. Any extension (or none) is
+# matched — the point is the path, not the file type.
 INLINE_REF_RE = re.compile(
-    r"`((?:\.\./)*(?:[a-z0-9_-]+/)?(?:references|scripts|assets)/"
-    r"[A-Za-z0-9._/-]+\.(?:md|py|sh|json|txt|ya?ml|html))`")
+    r"`((?:\./|(?:\.\./)+)?(?:[a-z0-9_-]+/)?(?:references|scripts|assets)/[A-Za-z0-9._/-]+)`")
 WIKILINK_RE = re.compile(r"\[\[([a-z0-9_-]+)\]\]")
 URL_RE = re.compile(r"https?://[^\s\)\]>'\"`]+")
 
@@ -137,34 +144,28 @@ def scan_file(path: Path, skills_dir: Path, url_registry: dict | None) -> list[s
                     problems.append(f"{rel}: depends_on references missing skill '{name}'")
 
     # --- markdown cross-skill / local references ---
-    for m in LOCAL_REF_RE.finditer(text):
+    # Any relative link destination must exist: ./x, ../x, ../../x, a sibling
+    # file, a directory, with or without a #anchor fragment. Fenced blocks are
+    # excluded so regexes like (\w+) are not mistaken for links.
+    body = re.sub(r"```.*?```", "", text, flags=re.S)
+    for m in LOCAL_REF_RE.finditer(body):
         target = m.group(1)
-        if target.startswith("../"):
-            t = (path.parent / target).resolve()
-            if not t.exists():
-                problems.append(f"{rel}: broken link -> {target}")
-        elif target.startswith("references/") or target.startswith("scripts/") or target.startswith("assets/"):
-            t = (path.parent / target).resolve()
-            if not t.exists():
-                problems.append(f"{rel}: broken local reference -> {target}")
-        elif target.endswith("SKILL.md"):
-            t = (path.parent / target).resolve()
-            if not t.exists():
-                problems.append(f"{rel}: broken skill link -> {target}")
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        if not (path.parent / target.split("#", 1)[0]).resolve().exists():
+            problems.append(f"{rel}: broken local reference -> {target}")
 
     # --- inline-code local file references ---
     # A token may resolve relative to the citing file, its skill directory,
     # another skill (`.claude/skills/<skill>/...`) or the repo root (repo
     # tooling such as scripts/verify-links.py). Anything else is a dangling
     # pointer an agent will hit as file-not-found (issue #121).
-    body = re.sub(r"```.*?```", "", text, flags=re.S)   # ignore code samples
     for m in INLINE_REF_RE.finditer(body):
         target = m.group(1)
         if any(ch in target for ch in "*<>"):
             continue  # placeholder, not a literal path
-        candidates = [path.parent / target, skills_dir / target, REPO_ROOT / target]
-        if path.parent.parent != skills_dir.parent:
-            candidates.insert(1, path.parent.parent / target)
+        candidates = [path.parent / target, path.parent.parent / target,
+                      skills_dir / target, REPO_ROOT / target]
         if not any(c.exists() for c in candidates):
             problems.append(f"{rel}: broken local reference -> {target}")
 
