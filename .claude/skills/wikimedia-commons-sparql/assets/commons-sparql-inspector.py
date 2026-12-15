@@ -109,31 +109,29 @@ def find_depicts(session, endpoint, q_id: str, limit: int = 20):
 
 
 def find_files_in_category(session, endpoint, category: str, limit: int = 50):
-    """Find all files in a Commons category."""
-    query = f"""
-    SELECT ?title ?pageid WHERE {{
-      SERVICE wikibase:mwapi {{
-        bd:serviceParam wikibase:endpoint "commons.wikimedia.org";
-                        wikibase:api "Generator";
-                        mwapi:generator "categorymembers";
-                        mwapi:gcmtype "file";
-                        mwapi:gcmtitle "Category:{category}";
-                        mwapi:gcmprop "title|pageid";
-                        mwapi:gcmlimit "max".
-        ?title wikibase:apiOutput mwapi:title .
-        ?pageid wikibase:apiOutput "@pageid" .
-      }}
-    }}
-    LIMIT {limit}
+    """Find all files in a Commons category.
+
+    Uses the Commons Action API rather than the Blazegraph-only `mwapi` SPARQL service:
+    `mwapi` is a Blazegraph extension that QLever-backed endpoints reject (WDQS v2
+    returns a parse error, the QLever Commons index answers the SERVICE with 404),
+    and the Action API returns the same title+pageid pairs without SPARQL at all.
+    `endpoint` is accepted for signature compatibility; no query is sent to it.
     """
-    data = run_query(session, endpoint, query)
-    results = []
-    for binding in data["results"]["bindings"]:
-        results.append({
-            "title": binding["title"]["value"],
-            "m_id": f"M{binding['pageid']['value']}",
-        })
-    return results
+    response = session.get(
+        "https://commons.wikimedia.org/w/api.php",
+        params={
+            "action": "query",
+            "list": "categorymembers",
+            "cmtitle": f"Category:{category}",
+            "cmtype": "file",
+            "cmlimit": str(max(1, min(limit, 500))),
+            "format": "json",
+        },
+        timeout=30,
+    )
+    response.raise_for_status()
+    members = response.json().get("query", {}).get("categorymembers", [])
+    return [{"title": m["title"], "m_id": f"M{m['pageid']}"} for m in members]
 
 
 def lookup_file_by_title(session, endpoint, title: str):

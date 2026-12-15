@@ -89,7 +89,16 @@ For new or changed skills (`.claude/skills/<name>/`):
   `python3 scripts/verify-links.py && python3 scripts/verify-freshness.py \
   && python3 scripts/verify-snippets.py && python3 scripts/verify-commands.py \
   && python3 scripts/verify-api.py && python3 scripts/verify-mul-labels.py \
-  && python3 scripts/verify-script-guards.py`
+  && python3 scripts/verify-sparql-v2.py && python3 scripts/verify-script-guards.py`
+
+  `verify-sparql-v2.py` matters when you touch SPARQL: the Wikidata Query Service is
+  moving from Blazegraph (v1) to QLever (v2). Both serve until June 2027 and v1 may
+  degrade from February 2027. `wikibase:mwapi`, `bd:*`, GAS and `wikibase:decodeURI()`
+  do not exist on v2, `hint:*` is ignored there, and a date-only
+  `"YYYY-MM-DD"^^xsd:dateTime` literal matches on v1 but returns **0 rows** on v2 — a
+  silent wrong answer, which is why the check exists rather than a note in a document.
+  A deliberately v1-only example keeps passing with a `sparql-v2-allow` marker in its
+  code block.
 
 ## API etiquette (summary)
 

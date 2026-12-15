@@ -7,7 +7,7 @@ depends_on: [wikimedia-api-access, wikidata]
 skill_discovery_hints:
   - keywords: ["Pywikibot", "bot", "automated editing", "page generator", "pwb.py", "MediaWiki bot"]
   - keywords: ["bulk edit", "category operations", "template harvesting", "archive bot", "replace.py"]
-last_verified: 2026-09-15
+last_verified: 2026-12-04
 ---
 
 > ⚠️ **User-Agent required:** Pywikibot sets `User-Agent` automatically based on your `user-config.py` settings, but any direct `curl`/`requests` calls in this skill still need a proper header. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for format and rate-limiting patterns. Before writing custom code alongside Pywikibot, load that skill for the required User-Agent boilerplate.
@@ -776,6 +776,14 @@ Scripts are only available in repository mode. Run from the `core/` directory. O
 - Bot passwords must match the format `Username@BotName`
 - Some wikis require OAuth — check wiki's bot policy
 - Run `python pwb.py login` explicitly to test authentication
+
+### Edits rejected with `badcaptcha`
+Since **1 December 2026** the API requires hCaptcha for edits by **non-autoconfirmed** users
+([rollout doc](https://www.mediawiki.org/wiki/Product_Safety_and_Integrity/hCaptcha), phab T430520).
+`badcaptcha` means the account making the edit lacks `skipcaptcha`:
+- Run the bot as an account with the **`bot`** right (exempt), or ask for the **`confirmed`** group while a
+  new bot is in trial — the WMF's own recommendation.
+- Never retry the same edit in a loop and never try to answer the challenge programmatically.
 
 ### ⚠️ MediaWiki API username quirk: spaces → underscores
 

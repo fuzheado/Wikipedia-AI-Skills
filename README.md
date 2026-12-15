@@ -343,6 +343,7 @@ cases must be either live-good or recorded as explicit, reviewable registry exce
 | Code snippet syntax (python/bash/json/js) | — (offline) | `scripts/verify-snippets.py` |
 | `last_verified` freshness | — (offline) | `scripts/verify-freshness.py` |
 | `mul` default values (label service, label readers, multi-language requests) | — (offline) | `scripts/verify-mul-labels.py` |
+| SPARQL that still runs on the WDQS v2 (QLever) backend | — (offline) | `scripts/verify-sparql-v2.py` |
 | Script zero-argument guards (each in-scope script executed bare; network blocked) | — (executed) | `scripts/verify-script-guards.py` |
 | SQL semantics against the live replicas (opt-in; needs Toolforge credentials) | — (local only) | `scripts/verify-sql-live.py` |
 
@@ -355,6 +356,7 @@ python3 scripts/verify-links.py
 python3 scripts/verify-snippets.py
 python3 scripts/verify-freshness.py
 python3 scripts/verify-mul-labels.py
+python3 scripts/verify-sparql-v2.py
 python3 scripts/verify-script-guards.py
 ```
 
