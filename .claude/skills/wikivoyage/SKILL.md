@@ -215,7 +215,7 @@ wikitext as a real example):
 | lat=35.6763976 | long=139.6993252
 | phone=+81 3379-5511
 | hours=Dawn to dusk | price=Free
-| wikidata=Q378191
+| wikidata=Q287165
 | lastedit=2024-03-15
 | content=Tokyo's most famous Shinto shrine...
 }}
@@ -327,7 +327,7 @@ Each section uses a wrapper template that delegates to `Template:Listing`:
 | checkout  = 11:00                     <!-- Sleep listing only -->
 | image     = MeijiShrine.jpg           <!-- Commons filename for map popup -->
 | wikipedia = Meiji Shrine              <!-- Wikipedia article title -->
-| wikidata  = Q378191                    <!-- Wikidata QID (recommended) -->
+| wikidata  = Q287165                    <!-- Wikidata QID (recommended) -->
 | lastedit  = 2024-03-15                <!-- Last verified date (yyyy-mm-dd) -->
 | content   = Tokyo's most famous...    <!-- Free-form description -->
 }}
@@ -491,7 +491,7 @@ inline listing numbers.
 ### `{{Marker}}` — Auto-Numbered POI Marker
 
 ```wikitext
-{{marker|type=see|name=Meiji Shrine|lat=35.676|long=139.699|wikidata=Q378191}}
+{{marker|type=see|name=Meiji Shrine|lat=35.676|long=139.699|wikidata=Q287165}}
 ```
 
 Renders a numbered circle (❶, ❷, etc.) that appears on the article's map.
@@ -677,7 +677,7 @@ Wikivoyage and Wikidata are closely integrated. Key integration points:
 
 ### Coordinate Auto-Fetch
 
-When a listing has `wikidata=Q378191` but no `lat`/`long`, `Module:Marker`
+When a listing has `wikidata=Q287165` but no `lat`/`long`, `Module:Marker`
 automatically queries Wikidata property **P625** (coordinate location):
 
 ```lua
@@ -718,7 +718,7 @@ geoshape/geoline data.
 |-------------------|:----------------:|-------|
 | `name` | Item label | — |
 | `alt` | P1705 (native label) | Alternative/local name |
-| `address` | P969 (street address) | City NOT included |
+| `address` | P6375 (street address) | City NOT included |
 | `directions` | P2795 (directions) | Brief directions |
 | `lat`/`long` | P625 (coordinate location) | Auto-fetched if missing |
 | `phone` | P1329 (phone number) | Toll-free: same + P1552 Q348308 |

@@ -9,7 +9,7 @@ skill_discovery_hints:
   - keywords: ["AC/DC", "ISA Tool", "OpenRefine Commons", "QuickStatements Commons", "Pattypan"]
   - keywords: ["wbcreateclaim", "wbeditentity", "wbsetclaim", "wbsetlabel", "GLAM Commons"]
   - keywords: ["Structured data editing", "batch SDC", "Commons API editing", "copyright statement", "license statement"]
-last_verified: 2026-12-04
+last_verified: 2026-12-15
 ---
 
 > ⚠️ **User-Agent and authentication required:** All write operations to Wikimedia Commons require authentication. You need a Commons account and either a bot password or OAuth authorization. See the **[wikimedia-auth-oauth](../wikimedia-auth-oauth/SKILL.md)** skill for setup. All HTTP requests need a descriptive `User-Agent` header — see the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill.
@@ -40,10 +40,10 @@ SDC uses the same **Wikibase** technology that powers Wikidata, but with its own
 | **Depicts** | File depicts Douglas Adams | `wdt:P180` → `wd:Q42` |
 | **Creator** | File created by Vincent van Gogh | `wdt:P170` → `wd:Q5582` |
 | **Copyright status** | File is public domain | `wdt:P6216` → `wd:Q50402863` |
-| **License** | File is CC BY-SA 4.0 | `wdt:P275` → `wd:Q50824428` |
+| **License** | File is CC BY-SA 4.0 | `wdt:P275` → `wd:Q18199165` |
 | **Inception date** | File created on 15 January 2023 | `wdt:P571` → date value |
 | **Source of file** | File available on the internet | `wdt:P7482` → `wd:Q74228490` |
-| **Camera** | Captured with Canon EOS 5D | `wdt:P4082` → `wd:Q649631` |
+| **Camera** | Captured with Canon EOS 5D | `wdt:P4082` → `wd:Q64955` |
 | **Coordinates** | Point of view coordinates | `wdt:P1259` → coordinate value |
 | **Location of creation** | Created in Paris | `wdt:P1071` → `wd:Q90` |
 | **Genre** | Documentary photography | `wdt:P136` → `wd:Q615498` |
@@ -119,7 +119,7 @@ A MediaInfo entity in JSON looks like this:
             "property": "P180",
             "datavalue": {
               "type": "wikibase-entityid",
-              "value": { "id": "Q10860964", "numeric-id": 10860964 }
+              "value": { "id": "Q1042920", "numeric-id": 1042920 }
             },
             "datatype": "wikibase-item"
           },
@@ -461,7 +461,7 @@ resp = SESSION.post(
 
 **Common copyright status values:**
 - `Q50402863` — public domain
-- `Q50402878` — copyrighted
+- `Q50423863` — copyrighted
 - `Q50402887` — copyrighted, not necessarily subject to a free license
 - `Q50402894` — copyright status not stated
 
@@ -484,7 +484,7 @@ resp = SESSION.post(
 
 **Common license values:**
 - `Q50829104` — CC0 1.0 Universal
-- `Q50824428` — CC BY-SA 4.0 International
+- `Q18199165` — CC BY-SA 4.0 International
 - `Q50824423` — CC BY 4.0 International
 - `Q14946043` — CC BY-SA 3.0 Unported
 - `Q19168217` — CC BY 2.0 Generic

@@ -9,7 +9,7 @@ skill_discovery_hints:
   - keywords: ["depicts", "P180", "schema:url", "schema:contentUrl", "image grid", "commons-query"]
   - keywords: ["federated query Commons", "Commons Wikidata federation", "cross-project SPARQL"]
   - keywords: ["file metadata", "copyright SPARQL", "license SPARQL", "media dimensions", "camera data"]
-last_verified: 2026-12-04
+last_verified: 2026-12-15
 ---
 
 > ⚠️ **User-Agent required:** All HTTP requests to Wikimedia endpoints need a descriptive `User-Agent` header. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns. Requests without a proper User-Agent will be blocked with HTTP 403.
@@ -97,7 +97,7 @@ BIND(URI(CONCAT("http://commons.wikimedia.org/entity/M", ?pageid)) AS ?file)
 | Find files by copyright status | `?file wdt:P6216 wd:Q50402863 .` (public domain) | Both |
 | Find files by license | `?file wdt:P275 wd:Q50829104 .` (CC0) | Both |
 | Get file dimensions | `?file schema:width ?w ; schema:height ?h .` | Both |
-| Find files by camera model | `?file wdt:P4082 wd:Q649631 .` (Canon EOS 5D) | Both |
+| Find files by camera model | `?file wdt:P4082 wd:Q64955 .` (Canon EOS 5D) | Both |
 | Federated: file depicts + Wikidata label | `SERVICE <https://query.wikidata.org/sparql> { ... }` | Both |
 | Files in a Commons category | Action API `list=categorymembers` → `VALUES ?file { <…/entity/M…> }` (or `SERVICE wikibase:mwapi`, **Blazegraph only**) | v1 / WCQS; **not on QLever** |
 | Count files by file type | `SELECT ?encoding (COUNT(*) AS ?total) { ?file schema:encodingFormat ?encoding . } GROUP BY ?encoding` | Both |
@@ -120,7 +120,7 @@ These are the most commonly used properties for querying Commons structured data
 | `wdt:P7482` | source of file | Wikidata Q item | `?file wdt:P7482 wd:Q74228490 .` (file available on the internet) |
 | `wdt:P6216` | copyright status | Wikidata Q item | `?file wdt:P6216 wd:Q50402863 .` (public domain) |
 | `wdt:P275` | copyright license | Wikidata Q item | `?file wdt:P275 wd:Q50829104 .` (CC0) |
-| `wdt:P4082` | captured with | Wikidata Q item (camera) | `?file wdt:P4082 wd:Q649631 .` (Canon EOS 5D) |
+| `wdt:P4082` | captured with | Wikidata Q item (camera) | `?file wdt:P4082 wd:Q64955 .` (Canon EOS 5D) |
 | `wdt:P1259` | coordinates of point of view | Coordinates literal | Works with `#defaultView:Map` |
 | `wdt:P2079` | fabrication method | Wikidata Q item | `?file wdt:P2079 wd:Q226881 .` (digital photography) |
 | `wdt:P973` | described at URL | URL literal | `?file wdt:P973 ?url .` |

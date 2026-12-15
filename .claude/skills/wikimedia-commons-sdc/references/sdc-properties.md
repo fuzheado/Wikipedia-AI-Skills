@@ -13,10 +13,10 @@ These properties link a Commons file to a Wikidata item.
 | P180 | depicts | `wikibase-item` | No | The most-used SDC property. Can have qualifiers: P462 (color), P6022 (expression/gesture), P518 (applies to part). |
 | P6243 | digital representation of | `wikibase-item` | **Yes** | A file should represent at most one Wikidata item. Use depicts (P180) for additional subjects. |
 | P170 | creator | `wikibase-item` | No | Use `somevalue` + qualifier P2093 (author name string) for unknown Wikidata creators. |
-| P6216 | copyright status | `wikibase-item` | No | Common values: Q50402863 (public domain), Q50402878 (copyrighted). |
-| P275 | copyright license | `wikibase-item` | No | Common values: Q50829104 (CC0), Q50824428 (CC BY-SA 4.0), Q50824423 (CC BY 4.0). |
+| P6216 | copyright status | `wikibase-item` | No | Common values: Q50402863 (public domain), Q50423863 (copyrighted). |
+| P275 | copyright license | `wikibase-item` | No | Common values: Q50829104 (CC0), Q18199165 (CC BY-SA 4.0), Q50824423 (CC BY 4.0). |
 | P7482 | source of file | `wikibase-item` | No | Common values: Q74228490 (file available on internet), Q548662 (original creation). |
-| P4082 | captured with | `wikibase-item` | No | Camera model as a Wikidata item (e.g., Q649631 for Canon EOS 5D). |
+| P4082 | captured with | `wikibase-item` | No | Camera model as a Wikidata item (e.g., Q64955 for Canon EOS 5D). |
 | P1071 | location of creation | `wikibase-item` | No | Place where the file was created (e.g., Q90 for Paris). |
 | P136 | genre | `wikibase-item` | No | Genre of the work (e.g., Q615498 for documentary photography). |
 | P921 | main subject | `wikibase-item` | No | Primary topic of the work. |
@@ -32,7 +32,7 @@ These properties link a Commons file to a Wikidata item.
 | Q ID | Label | When to Use |
 |------|-------|-------------|
 | Q50402863 | public domain | File is in the public domain (copyright expired, not copyrighted, or government work) |
-| Q50402878 | copyrighted | File is under copyright |
+| Q50423863 | copyrighted | File is under copyright |
 | Q50402887 | copyrighted, not necessarily subject to a free license | File is copyrighted but may not be freely reusable despite being on Commons |
 | Q50402894 | copyright status not stated | Copyright status is unknown |
 
@@ -41,14 +41,14 @@ These properties link a Commons file to a Wikidata item.
 | Q ID | Label | SPDX |
 |------|-------|------|
 | Q50829104 | Creative Commons CC0 1.0 Universal | CC0-1.0 |
-| Q50824428 | Creative Commons Attribution-ShareAlike 4.0 International | CC-BY-SA-4.0 |
+| Q18199165 | Creative Commons Attribution-ShareAlike 4.0 International | CC-BY-SA-4.0 |
 | Q50824423 | Creative Commons Attribution 4.0 International | CC-BY-4.0 |
 | Q14946043 | Creative Commons Attribution-ShareAlike 3.0 Unported | CC-BY-SA-3.0 |
 | Q19168217 | Creative Commons Attribution 2.0 Generic | CC-BY-2.0 |
 | Q50825122 | Creative Commons Attribution 2.0 UK | CC-BY-2.0-UK |
 | Q19169118 | Creative Commons Attribution-ShareAlike 2.0 Generic | CC-BY-SA-2.0 |
-| Q20007274 | Creative Commons CC0 1.0 Universal (FAL) | Special free license |
-| Q18199165 | Public Domain Mark 1.0 | PDM-1.0 (not a license, but a mark) |
+| Q152332 | Free Art License (FAL) | FAL-1.3 |
+| Q7257361 | Public Domain Mark 1.0 Universal | PDM-1.0 (not a license, but a mark) |
 
 ### Common Q IDs for Source of File (P7482)
 

@@ -3,7 +3,7 @@ name: wikidata-reconciliation
 description: Resolve unstructured labels to verified Wikidata QIDs — OpenRefine reconciliation protocol, wbsearchentities fallback, candidate scoring, and LLM QID grounding guardrails
 license: MIT
 compatibility: opencode
-last_verified: 2026-09-29
+last_verified: 2026-12-15
 depends_on: [wikimedia-api-access, wikidata]
 skill_discovery_hints:
   - keywords: ["reconcile", "reconciliation", "match QID", "resolve QID", "entity matching", "QID verification", "label to QID", "OpenRefine reconcile"]
@@ -186,7 +186,7 @@ If any check fails → **do not write**. Return the discrepancy.
 When an LLM produces a QID (or you're building a harness where a model proposes entities):
 
 1. **Collect all proposed QIDs** from the model output.
-2. **Batch-verify** them in one `wbgetentities` call (`ids=Q1|Q2|...|Q50`, `props=labels|descriptions|claims`).
+2. **Batch-verify** them in one `wbgetentities` call (`ids=Q1|Q2|...|Q42`, `props=labels|descriptions|claims`).
 3. **Drop or flag** any QID that: doesn't exist, has a mismatched label, or has a wrong P31.
 4. **Replace** dropped QIDs by re-running `wbsearchentities` on the original label (the model's label is usually right even when its QID is invented).
 5. **Threshold rule**: if >10% of a batch fails verification, halt and review the pipeline — that's a systemic hallucination rate, not noise.
