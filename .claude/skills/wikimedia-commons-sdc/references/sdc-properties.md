@@ -72,6 +72,9 @@ ORDER BY DESC (?count)
 LIMIT 100
 ```
 
+or run the helper, which picks the right endpoint and adds labels:
+`python3 scripts/property-histogram.py --property P6216 --dataset commons`.
+
 Run it against the **Commons SDC** dataset on QLever:
 <https://qlever.dev/api/wikimedia-commons> (web UI:
 <https://qlever.dev/wikimedia-commons>). Two endpoints to avoid:

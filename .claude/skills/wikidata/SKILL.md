@@ -73,6 +73,39 @@ Properties describe relationships between items or attach values to them. Each p
 
 > 💡 **You can explore any Q or P by visiting its page:** `https://www.wikidata.org/wiki/Q937` or `https://www.wikidata.org/wiki/Property:P31`. The page shows labels, descriptions, aliases, statements, and sitelinks (connections to Wikipedia articles).
 
+### **Picking a value for a property: ask the histogram, don't guess** (measured 2026-12-15)
+
+Never write "common values" for a property from memory. Ask the data which values
+the property actually takes:
+
+```sparql
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?q (COUNT(?q) AS ?count) WHERE {
+    ?item wdt:P106 ?q .
+}
+GROUP BY ?q
+ORDER BY DESC (?count)
+LIMIT 20
+```
+
+or run the helper:
+
+    python3 scripts/property-histogram.py --property P106 --dataset wikidata
+
+**The dataset matters — two different endpoints:**
+
+| Claims about | Endpoint |
+|---|---|
+| Wikidata items | `https://query-next.wikidata.org/sparql` (QLever; the legacy `query.wikidata.org` times out on this aggregation) |
+| Commons files (SDC: P180, P275, P6216, P7482 …) | `https://qlever.dev/api/wikimedia-commons` — a Wikidata histogram holds **no** Commons MediaInfo entities |
+
+A value that never appears in the histogram is a guess, not a value. Two
+measured examples of the failure this catches: an id cited as CC0 turned out to
+be **GNU FDL** (5.6M uses), and `Q24238356` "unknown" looks popular on Wikidata
+(86K) while having **0** uses on Commons. See also
+`wikimedia-commons-sdc/references/sdc-properties.md` → "Finding the legitimate
+values for a property".
+
 ---
 
 ## **Quick Reference: What Do You Want to Do?**
