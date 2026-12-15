@@ -50,7 +50,7 @@ SDC uses the same **Wikibase** technology that powers Wikidata, but with its own
 | **Main subject** | Primary topic of the work | `wdt:P921` → `wd:Q1003` |
 | **Instance of** | File is a photograph | `wdt:P31` → `wd:Q125191` |
 | **Fabrication method** | Digital photography | `wdt:P2079` → `wd:Q173095` |
-| **Digital representation of** | File represents a specific artwork | `wdt:P6243` → `wd:Q179900` |
+| **Digital representation of** | File represents a specific work (e.g. a scanned book) | `wdt:P6243` → `wd:Q1768721` |
 | **Described at URL** | Source URL for the file | `wdt:P973` → URL literal |
 | **Inception** | Date of creation | `wdt:P571` → date value |
 

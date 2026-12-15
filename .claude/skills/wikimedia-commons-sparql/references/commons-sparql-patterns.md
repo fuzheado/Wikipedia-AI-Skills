@@ -9,7 +9,7 @@
 | Property | Label | SPARQL Pattern | Value Type |
 |----------|-------|----------------|------------|
 | P180 | depicts | `?file wdt:P180 wd:Q42` | Wikidata item URI |
-| P6243 | digital representation of | `?file wdt:P6243 wd:Q179900` | Wikidata item URI |
+| P6243 | digital representation of | `?file wdt:P6243 wd:Q1768721` | Wikidata item URI |
 | P170 | creator | `?file wdt:P170 wd:Q5582` | Wikidata item URI (or text via qualifier) |
 | P571 | inception | `?file wdt:P571 ?date . FILTER(YEAR(?date) > 2000)` | dateTime |
 | P7482 | source of file | `?file wdt:P7482 wd:Q74228490` | Wikidata item URI |

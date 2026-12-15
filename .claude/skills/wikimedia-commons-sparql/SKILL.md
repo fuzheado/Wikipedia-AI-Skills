@@ -114,7 +114,7 @@ These are the most commonly used properties for querying Commons structured data
 | Property | Label | Type of Value | Example Use |
 |----------|-------|---------------|-------------|
 | `wdt:P180` | depicts | Wikidata Q item | `?file wdt:P180 wd:Q42 .` (files depicting Douglas Adams) |
-| `wdt:P6243` | digital representation of | Wikidata Q item | `?file wdt:P6243 wd:Q179900 .` (files that are digital surrogates of Michelangelo's David) |
+| `wdt:P6243` | digital representation of | Wikidata Q item | `?file wdt:P6243 wd:Q1768721 .` (files that are digital surrogates of the Gujin Tushu Jicheng encyclopedia) |
 | `wdt:P170` | creator | Wikidata Q item or string | `?file wdt:P170 wd:Q5582 .` (files created by Van Gogh) |
 | `wdt:P571` | inception | Date literal | `FILTER(YEAR(?date) > 2020)` |
 | `wdt:P7482` | source of file | Wikidata Q item | `?file wdt:P7482 wd:Q74228490 .` (file available on the internet) |
@@ -144,7 +144,7 @@ These are **not** Wikidata properties — they use the Schema.org vocabulary dir
 | Property | Label | Notes |
 |----------|-------|-------|
 | `wdt:P180` | depicts | The most-used property on Commons. Links to a Wikidata Q item. Qualifiers can specify: `pq:P462` (color), `pq:P6022` (expression/gesture/body pose), `pq:P518` (applies to part) |
-| `wdt:P6243` | digital representation of | Stronger than depicts — the file *is* a digital version of the item (usually for artworks) |
+| `wdt:P6243` | digital representation of | Stronger than depicts — the file *is* a digital version of the item (on Commons, most often a scanned book or gazette) |
 | `wdt:P170` | creator | Can be a Q item (known Wikidata person) or use a qualifier `pq:P2093` for a text string author name |
 | `wdt:P7482` | source of file | Common values: `Q74228490` (file available on the internet), `Q66458942` (original creation by uploader) |
 
