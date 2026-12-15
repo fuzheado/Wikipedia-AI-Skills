@@ -133,7 +133,7 @@ the bad ids above got in.
 | Property | Label | Globe | Notes |
 |----------|-------|:-----:|-------|
 | P1259 | coordinates of point of view | Earth (Q2) | Where the photographer/camera was positioned |
-| P914 | coordinates of depicted place | Earth (Q2) | Coordinates of the subject being photographed |
+| P9149 | coordinates of depicted place | Earth (Q2) | Coordinates of the subject being photographed |
 
 **Coordinate value format:**
 ```json

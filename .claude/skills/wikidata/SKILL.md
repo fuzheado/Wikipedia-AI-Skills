@@ -570,7 +570,7 @@ Each entity's P31 claims contain the Q ID of the class it belongs to. Common ent
 | Q11424 | film | Movie articles |
 | Q515 | city | Place/city articles |
 | Q4022 | river | Geographic features |
-| Q12136 | mountain | Geographic features |
+| Q8502 | mountain | Geographic features |
 | Q16521 | taxon | Species articles |
 | Q7889 | video game | Game articles |
 | Q571 | book | Book articles |

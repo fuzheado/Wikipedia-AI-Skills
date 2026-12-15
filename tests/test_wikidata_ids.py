@@ -88,7 +88,7 @@ def test_refresh_treats_empty_missing_string_as_absent(monkeypatch):
         "Q999999999": {"id": "Q999999999", "missing": ""}}})
     results = {}
     refresh.fetch_batch(["Q42", "Q999999999"], results)
-    assert results["Q42"] == {"type": "item"}
+    assert results["Q42"]["type"] == "item"
     assert results["Q999999999"] == {"missing": True}
 
 
@@ -109,6 +109,33 @@ def test_refresh_records_out_of_range_id_and_continues(monkeypatch):
     results = {}
     refresh.fetch_batch(["Q42", "Q999999999999", "P31"], results)
     assert results["Q999999999999"] == {"missing": True}
-    assert results["Q42"] == {"type": "item"}
-    assert results["P31"] == {"type": "property"}
+    assert results["Q42"]["type"] == "item"
+    assert results["P31"]["type"] == "property"
     assert len(calls) == 2
+
+
+def test_label_row_claims_are_extracted(tmp_path):
+    make_skill(tmp_path, "---\nname: test-skill\n---\n| Q12136 | mountain | Geographic features |\n")
+    claims = verify.collect_label_claims(tmp_path / "skills")
+    assert claims == [("Q12136", "mountain", "skills/test-skill/SKILL.md:4")]
+
+
+def test_placeholder_label_rows_are_skipped(tmp_path):
+    make_skill(tmp_path, "---\nname: test-skill\n---\n| P31 | `<type> edition` |\n| P373 | `{{evt}}` |\n")
+    assert verify.collect_label_claims(tmp_path / "skills") == []
+
+
+def test_label_mismatch_is_flagged(tmp_path):
+    make_skill(tmp_path, "---\nname: test-skill\n---\n| Q12136 | mountain | Geographic |\n")
+    surface = {"ids": {"Q12136": {"type": "item", "label": "disease",
+                                  "aliases": ["illness"],
+                                  "description": "abnormal biological process"}}}
+    problems = verify.check_labels(surface, verify.collect_label_claims(tmp_path / "skills"))
+    assert len(problems) == 1
+    assert "disease" in problems[0]["reason"]
+
+
+def test_label_alias_is_accepted():
+    entry = {"label": "film", "aliases": ["motion picture"], "description": ""}
+    assert verify.label_matches("motion picture", entry)
+    assert not verify.label_matches("mountain", entry)
