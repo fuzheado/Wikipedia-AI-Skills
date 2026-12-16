@@ -1,0 +1,104 @@
+{
+ "generated_at": "2026-12-16T14:08:50Z",
+ "generator": "scripts/refresh-liftwing-surface.py",
+ "models": {
+  "article-country": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  },
+  "article-descriptions": {
+   "chat": 404,
+   "exists": false,
+   "predict": 404
+  },
+  "articlequality": {
+   "chat": 404,
+   "exists": true,
+   "predict": 500
+  },
+  "enwiki-articlequality": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  },
+  "enwiki-damaging": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  },
+  "enwiki-goodfaith": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  },
+  "langid": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  },
+  "llm-clef-flash": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  },
+  "llm-gpt-oss-safeguard-20b": {
+   "chat": 405,
+   "exists": true,
+   "predict": 404
+  },
+  "llm-qwen3-14b": {
+   "chat": 405,
+   "exists": true,
+   "predict": 404
+  },
+  "llm-qwen36-27b": {
+   "chat": 405,
+   "exists": true,
+   "predict": 404
+  },
+  "llm-qwen38-27b": {
+   "chat": 405,
+   "exists": true,
+   "predict": 404
+  },
+  "outlink-topic-model": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  },
+  "readability": {
+   "chat": 404,
+   "exists": false,
+   "predict": 404
+  },
+  "reference-need": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  },
+  "reference-risk": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  },
+  "revertrisk-language-agnostic": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  },
+  "revertrisk-multilingual": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  },
+  "revertrisk-wikidata": {
+   "chat": 404,
+   "exists": true,
+   "predict": 400
+  }
+ },
+ "note": "Ground truth for LiftWing model ids cited in .claude/skills. Regenerate with scripts/refresh-liftwing-surface.py; verify-liftwing-models.py checks the docs against it offline.",
+ "source": "live probes: POST /models/<id>:predict {} and GET /models/<id>/openai/v1/chat/completions",
+ "user_agent": "WikipediaSkill/1.0 (https://github.com/fuzheado/Wikipedia-AI-Skills; andrew.lih@gmail.com) ContentGapResearch"
+}

@@ -73,13 +73,13 @@ Replace `{wiki}` with the wiki code (e.g., `enwiki`, `frwiki`, `arwiki`). Availa
 | `revertrisk-language-agnostic` | `{"rev_id": int, "lang": string}` | `output.prediction` (bool), `output.probabilities.{true, false}` (float) | **Anti-vandalism** — single score replacing goodfaith+damaging combined |
 | `revertrisk-multilingual` | `{"rev_id": int, "lang": string}` | `output.prediction` (bool), `output.probabilities.{true, false}` (float) | Anti-vandalism across 300+ languages |
 | `revertrisk-wikidata` | `{"rev_id": int}` | `output.prediction` (bool), `output.probabilities.{true, false}` (float) | Wikidata-specific revert risk |
-| `readability` | `{"rev_id": int, "lang": string}` | `output.score` (float 0–1), `output.fk_score_proxy` (grade level) | **Readability scoring** — complexity and grade level |
+| `readability` | `{"rev_id": int, "lang": string}` | `output.score` (float 0–1), `output.fk_score_proxy` (grade level) | **Readability scoring** — complexity and grade level. ⚠️ **404 since 2026-12-15** (LiftWing routes) — see note below |
 | `reference-need` | `{"rev_id": int, "lang": string}` | `reference_need_score` (float 0–1) | **Find unsourced claims** in an article |
 | `reference-risk` | `{"rev_id": int, "lang": string}` | `reference_risk_score` (float), `reference_count` (int), `survival_ratio` (dict) | **Reference quality risk** — are citations reliable? |
 | `outlink-topic-model` | `{"page_title": string, "lang": string}` | `prediction.results[]` — array of `{topic: string, score: float}` | **Topic classification** — replaces articletopic, link-based |
 | `articlequality` | `{"rev_id": int, "lang": string}` | `score` (float 0–1) | **Quality scoring** — continuous quality score (modern model, different from Revscoring grades) |
 | `article-country` | `{"title": string, "lang": string}` | `prediction.results[]` — array of `{country: string, score: float, source: {...}}` | Predict which country an article is about |
-| `article-descriptions` | `{"title": string, "lang": string, "num_beams": int}` | (generates Wikidata-style short description — heavy model, may be slow) | Generate a Wikidata-like short description |
+| `article-descriptions` | `{"title": string, "lang": string, "num_beams": int}` | (generates Wikidata-style short description — heavy model, may be slow) | Generate a Wikidata-like short description. ⚠️ **404 since 2026-12-15** (LiftWing routes) |
 | `langid` | `{"text": string}` | `wikicode` (string), `score` (float confidence) | **Language identification** of raw text |
 
 > 💡 **Prefer modern models.** The Revscoring models are frozen — no retraining, no new wikis. The modern models (especially `revertrisk-*`, `outlink-topic-model`) are trained on fresher data and cover more wikis.
@@ -574,6 +574,11 @@ Interpret scores by their top-level prefix for broad categorization, or drill in
 ---
 
 ## SOP: Readability Scoring
+
+> ⚠️ **Currently unavailable (probed 2026-12-15):** `readability:predict` and
+> `/openai/v1/chat/completions` on the model both answer **404** — LiftWing no longer
+> serves this model externally. Kept below for when it returns; verify with
+> `python3 scripts/refresh-liftwing-surface.py`.
 
 The `readability` model scores how readable an article's content is using standard metrics.
 
