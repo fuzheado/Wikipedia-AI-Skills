@@ -99,6 +99,7 @@ For new or changed skills (`.claude/skills/<name>/`):
   && python3 scripts/verify-api.py && python3 scripts/verify-mul-labels.py \
   && python3 scripts/verify-sparql-v2.py && python3 scripts/verify-wikidata-ids.py \
   && python3 scripts/verify-wiki-vocabulary.py && python3 scripts/verify-liftwing-models.py \
+  && python3 scripts/verify-python-syntax.py && python3 scripts/verify-markdown-structure.py \
   && python3 scripts/verify-script-guards.py`
 
   `verify-sparql-v2.py` matters when you touch SPARQL: the Wikidata Query Service is

@@ -24,7 +24,7 @@ task-specific (API, **not** in Studio), and internal (neither).
 |---|---|---|---|---|---|
 | `llm-qwen3-14b` | Qwen3-14B-FP8 | FP8 + FP8 KV | 16,384 | 1 | Default general-purpose chat model |
 | `llm-qwen36-27b` | Qwen3.6-27B-FP8 | FP8 + FP8 KV | 32,768 | 1 | Still served; text-only (multimodal disabled) |
-| `llm-qwen38-27b` | Qwen3.8-27B-FP8 | FP8 + FP8 KV | 32,768 | 1 | Newer 27B model; Wikitech says "same as qwen3.6"; live 200 on 2026-10-16 (32K ceiling re-confirmed by a 32,769-token prompt → `VLLMValidationError … maximum context length is 32768`) |
+| `llm-qwen38-27b` | Qwen3.8-27B-FP8 | FP8 + FP8 KV | **262,144** | 1 | Wikitech raised the context length to 262,144 on **2026-11-27** (ISarantopoulos-WMF). The 2026-10-16 measurement (`32,769`-token prompt → `VLLMValidationError … maximum context length is 32768`) described the earlier serving config and is superseded; this skill has not re-probed the larger window |
 | `llm-gpt-oss-safeguard-20b` | gpt-oss-safeguard-20b, ~20B MoE | MXFP4 | 16,384 | 2 (TP) | Public safeguard/policy-violation classifier. **Chat route 404s**, but `…:predict` with `{"messages": […]}` works (HTTP 200, 1.4–2.2 s, returns `{"reasoning": …, "verdict": …}`) — verified 2026-10-16 |
 
 ### Public — task-specific (API, NOT in Studio)
@@ -94,7 +94,7 @@ LiftWing Studio runs on Cloud VPS, so it rides the unlimited tier (the gateway s
 |---|---|
 | OpenAI-compatible chat & text completions | web search / browsing |
 | streaming (SSE) | RAG (server-side) — but DIY by stuffing context into prompt |
-| up to 32K context (public models) | vision / multimodal |
+| up to 32K context (`llm-qwen36-27b`); 262,144 claimed for `llm-qwen38-27b` (Wikitech 2026-11-27, unprobed here) | vision / multimodal |
 | tool / function calling for general-purpose public models | |
 | multilingual input | |
 | horizontal scaling of single-GPU models | multi-GPU (tensor parallel) for public Qwen models |
