@@ -86,7 +86,14 @@ is the 400 above.
   (2026-10-16); an earlier 2-vs-5-question comparison gave 0.923 vs 0.9274 (2026-10-12).
   **Only compare runs that used an identical schema**, and version the schema with your results.
 - **Images are downscaled to 640 px wide server-side** before the encoder, and capped at 8 MiB
-  base64 per image — sending larger files costs upload bandwidth for no gain.
+  base64 per image — sending larger files costs upload bandwidth for no gain. Source: the
+  serving code sets `DEFAULT_MAX_IMAGE_WIDTH = 640` (downscale-only, LANCZOS; the
+  `MAX_IMAGE_WIDTH` env var can override it) —
+  [`clef/model.py`](https://github.com/wikimedia/machinelearning-liftwing-inference-services/blob/main/src/models/decision_models/clef/model.py).
+  Confirmed against the live service 2026-12-15: `usage.input_tokens` rises with width
+  (320→215, 480→295, 600→373) then plateaus at **405** for every width from 630 up to 4000
+  (630 / 640 / 700 / 800 / 960 / 1280 / 1600 / 2400 / 4000 all 405) — the server is resizing;
+  the vision tiling quantizes the exact threshold, so the 640 comes from the source, not the tokens.
 - **Token cost is set by aspect ratio, not file size:** every 3:2 file billed 905 input tokens
   whether the original was 5472×3648 or 12000×8000; every 2:3 file 1245 (2026-10-12).
 - **Rate limiting on `:predict` is real, and `Retry-After` is authoritative.** There is no
