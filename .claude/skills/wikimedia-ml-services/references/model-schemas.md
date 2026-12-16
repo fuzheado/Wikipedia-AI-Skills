@@ -138,6 +138,9 @@ Note: No `lang` parameter — Wikidata-specific features only.
 
 ## 3. Readability
 
+> ⚠️ **404 since 2026-12-15** — probed with a real payload; both LiftWing routes answer 404.
+> Kept for when the model returns.
+
 ### `readability`
 
 ```
@@ -392,6 +395,8 @@ Response:
 ```
 
 ## 10. Article Descriptions
+
+> ⚠️ **404 since 2026-12-15** — probed with a real payload; both LiftWing routes answer 404.
 
 ### `article-descriptions`
 

@@ -72,6 +72,10 @@ confirmed accuracy.
 | [`article-country`](https://api.wikimedia.org/wiki/Lift_Wing_API/Reference/Get_article_country) | ✅ `lang`, `title` | ✅ Full JSON | ✅ curl, Python, JS |
 | [`content-translation`](https://api.wikimedia.org/wiki/Lift_Wing_API/Reference/Get_content_translation_recommendation) | ✅ `source`, `target`, `count`, `seed`, `topic`, `include_pageviews`, `search_algorithm`, `rank_method` | ✅ | ✅ curl, Python, JS |
 
+> ⚠️ **2026-12-15 addendum:** two of the 11 — `readability` and `article-descriptions` — now
+> answer 404 on both LiftWing routes (see `liftwing-surface.json`). The table above reflects
+> the June 2026 audit.
+
 **All 11 models have correct, usable documentation.** The individual sub-pages
 are the authoritative source; the main Reference page is a TOC/index.
 
