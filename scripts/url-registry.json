@@ -210,6 +210,7 @@
   "https://en.wikipedia.org/w/api.php?action=query&meta=tokens&type=login": "2026-11-10T15:22:45Z",
   "https://en.wikipedia.org/w/api.php?action=query&prop=categories&titles=Albert_Einstein&format=json": "2026-11-10T15:22:46Z",
   "https://en.wikipedia.org/w/api.php?action=query&titles=$TITLE&redirects=1&format=json": "2026-11-10T15:22:47Z",
+  "https://en.wikipedia.org/w/api.php?action=query&titles=Wikipedia:WikiProject_Physics/Assessment&format=json&prop=info": "2026-12-16T14:56:21Z",
   "https://en.wikipedia.org/w/api.php?action=sitematrix": "2026-11-10T15:22:48Z",
   "https://en.wikipedia.org/w/index.php?title=Albert_Einstein&action=raw": "2026-11-10T15:22:49Z",
   "https://en.wikipedia.org/w/index.php?title=Chess&mobileformat=1": "2026-11-10T15:22:51Z",
@@ -317,6 +318,7 @@
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Olympics/Popular_pages": "2026-11-10T15:24:43Z",
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Parapsychology/Resources": "2026-11-10T15:24:44Z",
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Physics": "2026-11-10T15:24:45Z",
+  "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Physics/Assessment": "2026-12-16T14:56:22Z",
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Physics/Popular_pages": "2026-11-10T15:24:47Z",
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Politics/Assessment": "2026-11-10T15:24:48Z",
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Politics/Popular_pages": "2026-11-10T15:24:49Z",
@@ -393,6 +395,7 @@
   "https://github.com/thumbor/thumbor": "2026-10-03T13:52:04Z",
   "https://github.com/wikimedia/WhoWroteThat": "2026-11-16T17:44:35Z",
   "https://github.com/wikimedia/design-codex": "2026-11-10T15:25:44Z",
+  "https://github.com/wikimedia/machinelearning-liftwing-inference-services/blob/main/src/models/decision_models/clef/model.py": "2026-12-16T14:56:29Z",
   "https://github.com/wikimedia/mediawiki-extensions-TemplateStyles": "2026-11-10T15:25:46Z",
   "https://github.com/wikimedia/popularpages": "2026-09-20T19:50:25Z",
   "https://github.com/wikimedia/pywikibot": "2026-11-10T15:25:48Z",
@@ -1779,7 +1782,7 @@
    "classification": "unicode_domain_example"
   }
  },
- "generated_at": "2026-12-16T02:43:59Z",
+ "generated_at": "2026-12-16T14:56:20Z",
  "generator": "scripts/refresh-url-registry.py",
  "skip": {
   "example": "illustrative placeholder URLs",
@@ -1996,6 +1999,7 @@
   "https://en.wikipedia.org/w/api.php?action=query&meta=tokens&type=login": 200,
   "https://en.wikipedia.org/w/api.php?action=query&prop=categories&titles=Albert_Einstein&format=json": 200,
   "https://en.wikipedia.org/w/api.php?action=query&titles=$TITLE&redirects=1&format=json": 200,
+  "https://en.wikipedia.org/w/api.php?action=query&titles=Wikipedia:WikiProject_Physics/Assessment&format=json&prop=info": 200,
   "https://en.wikipedia.org/w/api.php?action=sitematrix": 200,
   "https://en.wikipedia.org/w/index.php?title=Albert_Einstein&action=raw": 200,
   "https://en.wikipedia.org/w/index.php?title=Chess&mobileformat=1": 200,
@@ -2103,6 +2107,7 @@
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Olympics/Popular_pages": 200,
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Parapsychology/Resources": 200,
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Physics": 200,
+  "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Physics/Assessment": 404,
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Physics/Popular_pages": 200,
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Politics/Assessment": 200,
   "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Politics/Popular_pages": 200,
@@ -2179,6 +2184,7 @@
   "https://github.com/thumbor/thumbor": 200,
   "https://github.com/wikimedia/WhoWroteThat": 200,
   "https://github.com/wikimedia/design-codex": 200,
+  "https://github.com/wikimedia/machinelearning-liftwing-inference-services/blob/main/src/models/decision_models/clef/model.py": 200,
   "https://github.com/wikimedia/mediawiki-extensions-TemplateStyles": 200,
   "https://github.com/wikimedia/popularpages": 200,
   "https://github.com/wikimedia/pywikibot": 200,
@@ -2655,5 +2661,5 @@
   "https://your-tool.toolforge.org": -1,
   "https://\u0440\u0443.wikipedia.org": 0
  },
- "user_agent": "wikipedia-ai-skills-url-registry/1.0 (scheduled GitHub Action; https://github.com/fuzheado/Wikipedia-AI-Skills)"
+ "user_agent": "WikipediaSkill/1.0 (https://github.com/fuzheado/Wikipedia-AI-Skills; andrew.lih@gmail.com) ContentGapResearch"
 }
