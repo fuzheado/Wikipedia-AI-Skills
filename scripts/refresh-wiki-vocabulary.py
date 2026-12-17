@@ -2,14 +2,19 @@
 """refresh-wiki-vocabulary.py — Capture MediaWiki vocabulary the skills rely on
 into scripts/wiki-vocabulary.json (ground truth for verify-wiki-vocabulary.py).
 
-Sources: `action=query&meta=siteinfo&siprop=languages|namespaces` on enwiki
-(languages and namespace ids are project-wide, not enwiki-specific).
+Sources: `action=query&meta=siteinfo&siprop=languages|namespaces` on several wikis.
+
+Namespace **ids are not project-wide**: Wikisource puts Page in 104 and Index in 106,
+while en.wikipedia reserves 104 for nothing (`en.wikipedia` only). Capturing enwiki
+alone made the verifier call Wikisource's own namespace id invalid, so the snapshot
+unions the namespaces of every wiki the skills write for and records which wiki each
+id came from. Language codes are unioned the same way (plus `mul`).
 
 Recorded:
-  languages   — every language code the MediaWiki site supports (for
+  languages   — every language code the captured wikis support (for
                 `wikibase:language "…"` lists in SPARQL)
-  namespaces  — namespace id -> name (for `page_namespace = 14` style queries
-                and prose)
+  namespaces  — namespace id -> name, unioned across the captured wikis
+  wikis       — the source wikis, with each wiki's own namespaces (for reference)
 
 Usage:
     python3 scripts/refresh-wiki-vocabulary.py
@@ -29,14 +34,18 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 OUT = SCRIPT_DIR / "wiki-vocabulary.json"
 API = "https://en.wikipedia.org/w/api.php"
+WIKIS = (
+    "en.wikipedia.org", "commons.wikimedia.org", "www.wikidata.org",
+    "en.wikisource.org", "en.wiktionary.org", "en.wikivoyage.org", "meta.wikimedia.org",
+)
 
 UA = os.environ.get("WIKIMEDIA_USER_AGENT") or (
     "Wikipedia-AI-Skills/1.0 (https://github.com/fuzheado/Wikipedia-AI-Skills) "
     "refresh-wiki-vocabulary")
 
 
-def _get(params: dict) -> dict:
-    url = API + "?" + urllib.parse.urlencode(params)
+def _get(params: dict, api: str = API) -> dict:
+    url = api + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     last: Exception | None = None
     for attempt in range(4):
@@ -62,14 +71,28 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--api", default=API, help="siteinfo source wiki (default enwiki)")
     args = ap.parse_args(argv)
 
-    data = _get({"action": "query", "meta": "siteinfo",
-                 "siprop": "languages|namespaces",
-                 "format": "json", "formatversion": "2"})
-    query = data.get("query", {})
-    # siteinfo lists MediaWiki site languages; `mul` is the Wikibase
-    # multilingual code used in wikibase:language lists (see verify-mul-labels.py)
-    languages = sorted({l["code"] for l in query.get("languages", [])} | {"mul"})
-    namespaces = {str(v["id"]): v["name"] for v in (query.get("namespaces") or {}).values()}
+    wikis: dict[str, dict] = {}
+    languages: set[str] = {"mul"}
+    namespaces: dict[str, str] = {}
+    hosts = [args.api.split("/w/api.php")[0].replace("https://", "")] if args.api != API else list(WIKIS)
+    for host in hosts:
+        api = f"https://{host}/w/api.php"
+        data = _get({"action": "query", "meta": "siteinfo",
+                     "siprop": "languages|namespaces", "format": "json",
+                     "formatversion": "2"}, api=api)
+        query = data.get("query", {})
+        langs = sorted(l["code"] for l in query.get("languages", []))
+        ns = {str(v["id"]): v["name"] for v in (query.get("namespaces") or {}).values()}
+        if not ns:
+            print(f" WARN: {host} returned no namespaces — skipped", file=sys.stderr)
+            continue
+        wikis[host] = {"namespaces": ns}
+        languages.update(langs)
+        for k, v in ns.items():
+            namespaces.setdefault(k, v)
+        time.sleep(0.3)
+    languages = sorted(languages)
+
     if not languages or not namespaces:
         print("ERROR: empty siteinfo response — not writing", file=sys.stderr)
         return 1
@@ -77,17 +100,18 @@ def main(argv: list[str] | None = None) -> int:
     snapshot = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "generator": "scripts/refresh-wiki-vocabulary.py",
-        "source": f"{args.api} (action=query&meta=siteinfo&siprop=languages|namespaces)",
+        "source": "action=query&meta=siteinfo&siprop=languages|namespaces on " + ", ".join(sorted(wikis) or ["(none)"]),
         "user_agent": UA,
         "note": ("Ground truth for MediaWiki language codes and namespace ids cited "
                  "in .claude/skills. Regenerate with scripts/refresh-wiki-vocabulary.py; "
                  "verify-wiki-vocabulary.py checks the docs against it offline."),
         "languages": languages,
         "namespaces": namespaces,
+        "wikis": wikis,
     }
     OUT.write_text(json.dumps(snapshot, indent=1, sort_keys=True) + "\n")
     print(f"Registry written to {OUT}", file=sys.stderr)
-    print(f" {len(languages)} languages, {len(namespaces)} namespaces", file=sys.stderr)
+    print(f" {len(languages)} languages, {len(namespaces)} namespaces from {len(wikis)} wiki(s)", file=sys.stderr)
     return 0
 
 
