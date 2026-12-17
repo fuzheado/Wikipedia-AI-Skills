@@ -268,7 +268,7 @@ class HttpClient:
         return self.get(url, params=p)
 
     def wikidata_entity(self, qid: str, props: str = "labels|descriptions|claims") -> dict:
-        """Fetch a Wikidata entity by QID."""
+        """Fetch a Wikidata entity by QID (no languages filter, so `mul` defaults are included)."""
         data = self.get(
             "https://www.wikidata.org/w/api.php",
             params={"action": "wbgetentities", "ids": qid, "props": props, "format": "json"},
@@ -303,10 +303,11 @@ class HttpClient:
         from datetime import datetime, timezone, timedelta
         end = datetime.now(timezone.utc)
         start = end - timedelta(days=days)
+        start_s = start.strftime('%Y%m%d')
+        end_s = end.strftime('%Y%m%d')
         url = (
-            f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
-            f"{project}/all-access/all-agents/{article}/daily/"
-            f"{start.strftime('%Y%m%d')}/{end.strftime('%Y%m%d')}"
+            f"https://wikimedia.org/api/rest_v1/metrics/pageviews/"
+            f"per-article/{project}/all-access/all-agents/{article}/daily/{start_s}/{end_s}"
         )
         data = self.get(url)
         return data.get("items", [])

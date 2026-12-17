@@ -11,7 +11,7 @@ Usage:
     python3 wikidata-entity-fetcher.py Q937 --verbose
     python3 wikidata-entity-fetcher.py --search Einstein
     python3 wikidata-entity-fetcher.py P31
-    python3 wikidata-entity-fetcher.py --sparql "SELECT ?item ?itemLabel WHERE { wd:Q937 wdt:P106 ?item. SERVICE wikibase:label { bd:serviceParam wikibase:language 'en'. } }"
+    python3 wikidata-entity-fetcher.py --sparql "SELECT ?item ?itemLabel WHERE { wd:Q937 wdt:P106 ?item. SERVICE wikibase:label { bd:serviceParam wikibase:language '[AUTO_LANGUAGE],mul,en'. } }"
 """
 
 import json
@@ -133,7 +133,7 @@ def display_entity(entity, verbose=False):
                                 qdv = q.get("datavalue", {})
                                 qval = qdv.get("value", {})
                                 qdt = q.get("datatype", "")
-                                qparts.append(f"{qlabel}: {format_value(qval, qdt)}")
+                                q_parts.append(f"{qlabel}: {format_value(qval, qdt)}")
                         if q_parts:
                             vals[-1] += f" [{', '.join(q_parts)}]"
 

@@ -39,7 +39,7 @@ while [ $# -gt 0 ]; do
         --ns|--namespace)
             NAMESPACE="$2"; shift 2 ;;
         --near)
-            SRWHAT="near_match"; shift ;;
+            SRWHAT="nearmatch"; shift ;;
         --prefix)
             SRWHAT="title"; shift ;;
         --limit)

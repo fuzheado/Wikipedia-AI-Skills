@@ -15,49 +15,10 @@ usage() {
     exit 0
 }
 
-if [ $# -eq 0 ]; then
-    usage
-fi
-
-# Lookup function: looks up the fallback chain for a language code
-# Data is stored as "code:chain" pairs in the script data section below
-lookup_fallback() {
-    local lang="$1"
-    grep "^$lang:" "$0" | tail -1 | cut -d: -f2-
-}
-
-case "$1" in
-    --help|-h) usage ;;
-    --list|-l)
-        echo "Language Fallback Chains"
-        echo "========================"
-        grep -v '^#' "$0" | grep '^[a-z]' | sort | while IFS=: read -r lang chain; do
-            if [ -n "$lang" ] && [ -n "$chain" ]; then
-                echo "  $lang → $chain"
-            fi
-        done
-        exit 0
-        ;;
-    *)
-        LANG="$1"
-        CHAIN=$(lookup_fallback "$LANG")
-        if [ -z "$CHAIN" ]; then
-            if [ "$LANG" = "en" ]; then
-                echo "en: (no fallback — English is the ultimate fallback)"
-            else
-                echo "Warning: No fallback chain known for '$LANG'. Defaulting to 'en'."
-                echo "$LANG → en"
-            fi
-        else
-            echo "$LANG → $CHAIN"
-        fi
-        exit 0
-        ;;
-esac
-
 # Language fallback data — format: language_code:fallback1,fallback2,...
 # This section acts as a lookup table (no associative arrays needed)
 # Data sourced from MediaWiki i18n fallback chains
+FALLBACK_DATA=$(cat <<'DATA'
 # Romance
 fr:en
 es:en
@@ -217,3 +178,45 @@ bjn:id,en
 sg:fr,en
 ln:fr,en
 lg:en
+DATA
+)
+
+if [ $# -eq 0 ]; then
+    usage
+fi
+
+# Lookup function: looks up the fallback chain for a language code
+# Data lives in the FALLBACK_DATA table above the lookup helpers
+lookup_fallback() {
+    local lang="$1"
+    printf '%s\n' "$FALLBACK_DATA" | grep "^$lang:" | tail -1 | cut -d: -f2- || true
+}
+
+case "$1" in
+    --help|-h) usage ;;
+    --list|-l)
+        echo "Language Fallback Chains"
+        echo "========================"
+        printf '%s\n' "$FALLBACK_DATA" | grep '^[a-z]' | sort | while IFS=: read -r lang chain; do
+            if [ -n "$lang" ] && [ -n "$chain" ]; then
+                echo "  $lang → $chain"
+            fi
+        done
+        exit 0
+        ;;
+    *)
+        LANG="$1"
+        CHAIN=$(lookup_fallback "$LANG")
+        if [ -z "$CHAIN" ]; then
+            if [ "$LANG" = "en" ]; then
+                echo "en: (no fallback — English is the ultimate fallback)"
+            else
+                echo "Warning: No fallback chain known for '$LANG'. Defaulting to 'en'."
+                echo "$LANG → en"
+            fi
+        else
+            echo "$LANG → $CHAIN"
+        fi
+        exit 0
+        ;;
+esac

@@ -8,7 +8,7 @@ skill_discovery_hints:
   - keywords: ["pageviews", "traffic", "popularity", "article views", "views per article"]
   - keywords: ["top pages", "pageview API", "daily views", "analytics"]
   - keywords: ["media views", "mediarequests", "file views", "image views", "media requests"]
-last_verified: 2026-11-17
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** The REST API examples below require a descriptive `User-Agent` header. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns.
@@ -69,7 +69,7 @@ If the task requires specific dates, trends, or "total views last month," the ag
 > `--output graph` give other shapes, and `--agent user` restricts to human traffic. This skill
 > stays the no-extra-install path. Surface verified against CLI v0.36.0, 2026-11-17.
 
-* **Endpoint:** `[https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/](https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/)`
+* **Endpoint:** `[https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{project}/{access}/{agent}/{article}/{granularity}/{start}/{end}](https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{project}/{access}/{agent}/{article}/{granularity}/{start}/{end})`
 * **Access Pattern:** `project / access / agent / article / granularity / start / end`
 * **Implementation Pattern (Python):**
 
@@ -95,8 +95,8 @@ If the task requires finding the most-viewed pages across a project (e.g.,
 "Top 100 most read articles on English Wikipedia"), use the Top Pages REST
 endpoint. This is much faster than querying per-article for thousands of pages.
 
-* **Endpoint:** `https://wikimedia.org/api/rest_v1/metrics/pageviews/top/{project}/all-access/{date}`
-* **Date Format:** `YYYY/MM/DD` with slashes (⚠️ different from the per-article
+* **Endpoint:** `https://wikimedia.org/api/rest_v1/metrics/pageviews/top/{project}/all-access/{year}/{month}/{day}`
+* **Date Format:** path segments `YYYY/MM/DD` with slashes (⚠️ different from the per-article
   endpoint which uses compact `YYYYMMDD`)
 * **Data Lag:** ~48 hours (use a date at least 2 days ago)
 * **Title Format:** Returns titles **with underscores** (e.g., `Donald_Trump`)
@@ -107,9 +107,9 @@ from datetime import datetime, timedelta
 
 headers = {'User-Agent': 'MyBot/1.0 (me@example.com) ContentGapResearch'}
 end = datetime.utcnow() - timedelta(days=3)
-date_str = end.strftime('%Y/%m/%d')  # Slashes: 2026/05/25
+year, month, day = end.strftime('%Y'), end.strftime('%m'), end.strftime('%d')  # e.g. 2026, 05, 25
 
-url = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{date_str}"
+url = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{year}/{month}/{day}"
 resp = requests.get(url, headers=headers, timeout=30)
 data = resp.json()
 for article in data['items'][0]['articles'][:10]:

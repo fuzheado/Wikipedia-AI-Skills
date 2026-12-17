@@ -8,7 +8,7 @@ skill_discovery_hints:
   - keywords: ["SPARQL", "Wikidata", "knowledge graph", "semantic query", "QID", "Q number", "P number", "entity"]
   - keywords: ["cross-wiki", "interlanguage", "sitelink", "language link", "gap analysis"]
   - keywords: ["image", "P18", "property lookup", "item type", "instance of", "P31"]
-last_verified: 2026-12-15
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** All curl and code examples in this skill access Wikimedia APIs. Requests without a descriptive `User-Agent` header will be blocked with HTTP 403 or 429. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns. Before writing any code, load that skill for the required User-Agent boilerplate.
@@ -175,7 +175,7 @@ English *description*, no `en` label.
 
 | request | result |
 |---|---|
-| `wbgetentities&props=labels&languages=en` | *(no label)* → callers render `Q7186` |
+| `wbgetentities&props=labels&languages=en` | *(no label)* → callers render `Q7186` | <!-- verify-mul-labels: allow (negative example; the next rows show the correct forms) -->
 | `wbgetentities&props=labels&languages=en\|mul` | `Marie Curie` |
 | `wbgetentities&props=labels&languages=en&languagefallback=1` | `Marie Curie` (returned under `en`, sourced `mul`) |
 | WDQS `SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }` | `Q7186` | <!-- verify-mul-labels: allow (negative example; the next row is the correct form) -->
@@ -213,7 +213,7 @@ Wikidata's most powerful query interface is the **SPARQL endpoint** at `https://
 >
 > - ✅ **`SERVICE wikibase:label` works unchanged on v2** — no rewrite needed. Named subqueries work too.
 > - ❌ **Not available on v2:** `wikibase:mwapi` (call the Action API, then pass the ids in with `VALUES`), `wikibase:decodeURI()`, `bd:slice`, `bd:sample`, and GAS. `hint:*` directives are *accepted but ignored*, so a hint-tuned query silently gets slower rather than failing.
-> - ⚠️ **Silent wrong answers, not errors:** a non-SPARQL-1.1 date literal such as `"1952-03-11"^^xsd:dateTime` returns **1 row on v1 and 0 rows on v2**. Write `"1952-03-11T00:00:00"^^xsd:date`, and use `xsd:dayTimeDuration` rather than `xsd:duration`.
+> - ⚠️ **Silent wrong answers, not errors:** a non-SPARQL-1.1 date literal such as `"1952-03-11"^^xsd:dateTime` returns **1 row on v1 and 0 rows on v2**. Write `"1952-03-11T00:00:00"^^xsd:date`, and use `xsd:dayTimeDuration` rather than `xsd:duration`. <!-- sparql-v2-allow (documents the v1 trap; the v2 rewrite is in the same sentence) -->
 > - ⚠️ Asking for `application/x-binary-rdf-results-table` returns **HTTP 500** on v2 — it looks like an outage rather than an unsupported format.
 >
 > `scripts/sparql-query.sh` reads `WDQS_ENDPOINT`, so you can point it at v2 without editing the script.

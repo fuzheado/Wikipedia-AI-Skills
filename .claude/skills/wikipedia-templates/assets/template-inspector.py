@@ -88,7 +88,9 @@ def fetch_source(title, wiki=DEFAULT_WIKI):
             return None
         revs = pdata.get("revisions", [])
         if revs:
-            return revs[0].get("content", "")
+            # No rvslots/formatversion=2 here, so the API returns wikitext in the
+            # legacy shape: `content` is absent and the text is under "*".
+            return revs[0].get("content") or revs[0].get("*") or ""
     return None
 
 
@@ -269,7 +271,7 @@ def format_plain(result):
         lines.append("")
 
     # Module dependencies
-    modules = [t for t in templates if t.get("ns") == 828]
+    modules = [t for t in templates_list if t.get("ns") == 828]
     if modules:
         lines.append(f"📚 Lua Module Dependencies: {len(modules)}")
         for m in modules:

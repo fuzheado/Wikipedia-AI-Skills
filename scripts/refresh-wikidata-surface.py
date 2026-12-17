@@ -2,10 +2,12 @@
 """refresh-wikidata-surface.py — Build the ground-truth surface for Wikidata
 Q/P ids cited in the skills.
 
-Every `Q…` (item) and `P…` (property) token in `.claude/skills/**/*.md` is
-recorded with whether it exists, its entity type, and its English/mul label,
+Every `Q…` (item) and `P…` (property) token in `.claude/skills/**/*.{md,py,sh,json}`
+is recorded with whether it exists, its entity type, and its English/mul label,
 aliases and description, from batched `wbgetentities` calls (50 ids per
-request, the API maximum).
+request, the API maximum). Scripts and data files are scanned as well as docs:
+a wrong id in a shipped script is the same defect as one in prose. Single-digit
+ids (Q5 "human", P31 "instance of") are the most-cited ones and count too.
 
 `verify-wikidata-ids.py` re-extracts the ids from the docs and checks them
 against this snapshot offline, so a typo'd id — a digit off, or a property id
@@ -42,19 +44,31 @@ OUT = SCRIPT_DIR / "wikidata-surface.json"
 
 API = "https://www.wikidata.org/w/api.php"
 BATCH = 50
-# Two digits minimum: single-letter-plus-one-digit tokens (Q1, P2) are almost
-# always prose or code, not entity ids.
-ID_RE = re.compile(r"\b([QP]\d{2,})\b")
+# Single-digit ids count: Q5 (human) and P31 (instance of) are the most-cited
+# entities in the skills, and a `\d{2,}` pattern silently skips them.
+ID_RE = re.compile(r"\b([QP]\d+)\b")
+SCAN_SUFFIXES = {".md", ".py", ".sh", ".json"}
+SKIP_DIR_NAMES = {"__pycache__", ".git", "node_modules"}
 
 UA = os.environ.get("WIKIMEDIA_USER_AGENT") or (
     "Wikipedia-AI-Skills/1.0 (https://github.com/fuzheado/Wikipedia-AI-Skills) "
     "refresh-wikidata-surface")
 
 
+def iter_files(skills_dir: Path):
+    """Every scannable skill file: docs and shipped code/data alike."""
+    for path in sorted(skills_dir.rglob("*")):
+        if not path.is_file() or path.suffix not in SCAN_SUFFIXES:
+            continue
+        if any(part in SKIP_DIR_NAMES for part in path.parts):
+            continue
+        yield path
+
+
 def collect_ids(skills_dir: Path) -> list[str]:
     ids: set[str] = set()
-    for md in sorted(skills_dir.rglob("*.md")):
-        ids.update(ID_RE.findall(md.read_text()))
+    for path in iter_files(skills_dir):
+        ids.update(ID_RE.findall(path.read_text(encoding="utf-8", errors="replace")))
     return sorted(ids)
 
 

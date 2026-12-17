@@ -50,6 +50,8 @@ jobs:
         # literals silently return 0 rows there while matching on v1. Deliberate
         # v1-only examples carry a `sparql-v2-allow` marker.
         run: python3 scripts/verify-sparql-v2.py
+      - name: Documented script flags and env vars exist in the scripts
+        run: python3 scripts/verify-doc-vs-script.py
       - name: Install skill-asset dependencies
         # The guard step below executes every skill script with no arguments.
         # Without these deps (same set the tests job installs) 22 of 142 scripts
@@ -57,10 +59,23 @@ jobs:
         # exercised" instead of actually being checked. pywikibot is not in
         # requirements.txt (it belongs to the pywikibot skill) but one guarded
         # script imports it.
-        run: python3 -m pip install -r requirements.txt pywikibot
+        # pyflakes is needed by verify-python-lint.py (F821/F601); shellcheck-py lets
+        # verify-shell-lint.py report ShellCheck findings instead of only bash -n.
+        # The rest are skill-asset deps the verify job installs so verify-script-smoke
+        # and verify-script-guards actually exercise these scripts instead of skipping
+        # them: two --help defects (flask-oauth2-app.py, app-template.py) only showed
+        # up once flask was importable.
+        run: python3 -m pip install -r requirements.txt pywikibot pyflakes shellcheck-py \
+          flask aiohttp python-dotenv beautifulsoup4 pandas
       - name: Every skill .py compiles
         run: python3 scripts/verify-python-syntax.py
       - name: Markdown structure (duplicated blocks, unclosed fences, dead anchors)
         run: python3 scripts/verify-markdown-structure.py
+      - name: Skill python lints clean (undefined names, duplicate dict keys)
+        run: python3 scripts/verify-python-lint.py
+      - name: Skill shell parses (bash -n, plus ShellCheck when installed)
+        run: python3 scripts/verify-shell-lint.py
+      - name: Skill scripts survive --help
+        run: python3 scripts/verify-script-smoke.py
       - name: Skill scripts refuse to do work when invoked with no arguments
         run: python3 scripts/verify-script-guards.py

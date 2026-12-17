@@ -7,7 +7,7 @@ depends_on: [wikimedia-api-access, wikipedia-page-anatomy, wikimedia-wikitext, w
 skill_discovery_hints:
   - keywords: ["article audit", "audit", "NPOV check", "factual verification", "taskgraph"]
   - keywords: ["article diagnosis", "structural audit", "sentence verification", "DAG"]
-last_verified: 2026-06-10
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **Read-only policy: This skill audits only. It never edits live Wikipedia articles.**
@@ -138,12 +138,11 @@ skill for the correct format.
 
 ### Environment variables
 
-| Variable | Required for | Default |
-|---|---|---|
-| `WIKIPEDIA_USER_AGENT` | All API calls | None (must be set) |
-| `TOOLFORGE_USER` | Database queries (optional) | — |
-| `TOOLFORGE_SQL_USER` | Database queries (optional) | — |
-| `TOOLFORGE_SQL_PASSWORD` | Database queries (optional) | — |
+None required. The bundled scripts set their own descriptive User-Agent header
+(`WikipediaArticleAudit/1.0`) and read no environment variables. If you run
+database queries yourself outside these scripts, set the `TOOLFORGE_*`
+variables documented in the **[wikimedia-database](../wikimedia-database/SKILL.md)**
+skill.
 
 ---
 
@@ -770,9 +769,11 @@ Runs Phase 1 end-to-end for a given article title.
 
 ```bash
 ./scripts/01-diagnose.sh "Pyrrhus Concer"
-./scripts/01-diagnose.sh "Albert Einstein" --include-db  # with database assessment lookup
-./scripts/01-diagnose.sh "Python (programming language)" --format compact
+./scripts/01-diagnose.sh "Albert Einstein" --project-dir /tmp/einstein-audit
 ```
+
+The script takes only the article title and the optional `--project-dir`
+(default: current directory).
 
 Produces: `diagnosis.json`, `sentences.jsonl`, `sources/`
 
@@ -797,7 +798,7 @@ Validates a taskgraph against the schema and checks the DAG.
 
 ```bash
 python3 validate.py taskgraph.json
-python3 validate.py path/to/taskgraph.json --verbose
+python3 validate.py path/to/taskgraph.json
 ```
 
 Reports:

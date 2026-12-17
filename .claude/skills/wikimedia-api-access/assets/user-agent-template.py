@@ -257,6 +257,15 @@ class WikimediaClient:
 
 def main():
     """Run a quick demo to verify the client works."""
+    import argparse
+
+    # The demo takes no options, but it lives, so --help must be answered
+    # locally instead of being taken as a request to start calling the API.
+    parser = argparse.ArgumentParser(
+        description="Demo: exercise WikimediaApiClient against live Wikimedia "
+                    "APIs (search, page summary, SPARQL, pageviews).")
+    parser.parse_args()
+
     print(f"⚡ Wikimedia API Client Demo")
     print(f"   User-Agent: {USER_AGENT}")
     print()

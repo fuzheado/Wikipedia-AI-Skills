@@ -27,6 +27,14 @@ Setup:
   5. Open http://localhost:5000 in your browser.
 """
 
+import sys
+
+if __name__ == "__main__" and ("-h" in sys.argv or "--help" in sys.argv):
+    # --help must be a read-only, offline operation: print the module docstring and
+    # exit before importing the web framework or reading config/network resources.
+    print(__doc__)
+    raise SystemExit(0)
+
 import os
 import secrets
 import time

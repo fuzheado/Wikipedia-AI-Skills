@@ -45,11 +45,13 @@ P31_HUMAN = 'Q5'
 P31_FILM = 'Q11424'
 P31_CITY = 'Q515'
 P31_RIVER = 'Q4022'
-P31_MOUNTAIN = 'Q12136'
+P31_MOUNTAIN = 'Q8502'  # Q8502 = mountain (Q12136 is disease)
 P31_TAXON = 'Q16521'
 P31_VIDEO_GAME = 'Q7889'
 P31_BOOK = 'Q571'
-P31_COMPANY = 'Q4830453'
+# Q4830453's label is "business" (the P31 used for company/enterprise
+# articles); the constant keeps the colloquial name.
+P31_COMPANY = 'Q4830453'  # verify-wikidata-ids: allow
 P31_ORGANIZATION = 'Q43229'
 P31_UNIVERSITY = 'Q3918'
 
@@ -81,11 +83,9 @@ def get_top_titles(limit=50):
     Uses the top-pages endpoint (date format: YYYY/MM/DD with slashes).
     Returns list of (title_with_underscores, view_count) tuples.
     """
-    date = (datetime.now(timezone.utc) - timedelta(days=3)).strftime('%Y/%m/%d')
-    url = (
-        f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/"
-        f"en.wikipedia/all-access/{date}"
-    )
+    now = datetime.now(timezone.utc) - timedelta(days=3)
+    year, month, day = now.strftime('%Y'), now.strftime('%m'), now.strftime('%d')
+    url = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{year}/{month}/{day}"
     resp = SESSION.get(url)
     if resp.status_code != 200:
         print(f"Error fetching top pages (HTTP {resp.status_code}): {resp.text[:200]}")

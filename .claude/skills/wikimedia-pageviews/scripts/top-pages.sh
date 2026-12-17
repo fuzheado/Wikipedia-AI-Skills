@@ -20,7 +20,8 @@ echo -e "   Project: ${PROJECT}"
 echo -e "   Date:    ${DATE}"
 echo ""
 
-URL="https://wikimedia.org/api/rest_v1/metrics/pageviews/top/${PROJECT}/all-access/${DATE}"
+IFS='/' read -r YEAR MONTH DAY <<< "$DATE"
+URL="https://wikimedia.org/api/rest_v1/metrics/pageviews/top/${PROJECT}/all-access/${YEAR}/${MONTH}/${DAY}"
 TMPFILE=$(mktemp /tmp/pageviews_top.XXXXXX)
 trap 'rm -f "$TMPFILE"' EXIT
 

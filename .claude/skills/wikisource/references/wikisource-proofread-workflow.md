@@ -11,7 +11,7 @@ Index:     Metadata about the publication
   │
   ├──→ Page:  One per scanned image
   │            Image + text layer
-  │            Quality level: 0-3
+  │            Quality level: 0-4
   │
   └──→ Main:  Compiled text
                Transcludes Page: pages
@@ -71,35 +71,53 @@ the `<pages>` tag.
 | Level | Code | Color | Meaning | Requirements |
 |-------|------|-------|---------|-------------|
 | 0 | Without text | ⬜ | Raw image only | OCR or manual transcription needed |
-| 1 | Problematic | 🟡 | Text entered but has issues | Needs human review; may have OCR errors |
-| 2 | Proofread | 🟢 | Read by one person | Second reader should validate |
-| 3 | Validated | 🔵 | Read by two people | Complete; pages are usually protected |
+| 1 | Not proofread | ⚪ | Text entered, unchecked | Still needs a proofreader |
+| 2 | Problematic | 🟡 | Text entered but has issues | Needs human review; may have OCR errors |
+| 3 | Proofread | 🟢 | Read by one person | Second reader should validate |
+| 4 | Validated | 🔵 | Read by two people | Complete; pages are usually protected |
 
-### Setting Quality via API
+Labels are wiki-configurable: `action=query&meta=proofreadinfo&prpiprop=qualitylevels`
+returns the authoritative list (id → category) for the wiki you are querying.
+
+### Reading and Setting Quality
+
+Quality is a property of each `Page:` page. Read it with `prop=proofread`
+(`proofread.quality`) or as the page property
+`prop=pageprops&ppprop=proofread_page_quality_level`:
 
 ```python
 import requests
 
-def set_page_quality(wiki: str, page_title: str, quality: int,
-                     token: str, access_token: str) -> dict:
-    """Set the proofread quality level for a Page: page.
-    
-    Requires proofread or validate rights. Quality values: 0-3.
+def get_page_quality(wiki: str, page_title: str, token: str) -> dict:
+    """Read the proofread quality of a Page: page.
+
+    Returns {"quality": 0-4, "quality_text": "Proofread" | ...}.
     """
     api_url = f"https://{wiki}.wikisource.org/w/api.php"
-    resp = requests.post(api_url, data={
-        "action": "proofread",
-        "page": page_title,
-        "quality": quality,
-        "token": token,
+    resp = requests.get(api_url, params={
+        "action": "query",
+        "titles": page_title,
+        "prop": "proofread",
         "format": "json",
     }, headers={
-        "Authorization": f"Bearer {access_token}",
+        "Authorization": f"Bearer {token}",
         "User-Agent": "WskTool/1.0 (user@example.com)",
     })
     resp.raise_for_status()
-    return resp.json()
+    pages = resp.json().get("query", {}).get("pages", {})
+    for page in pages.values():
+        return page.get("proofread", {"quality": None, "quality_text": None})
+    return {"quality": None, "quality_text": None}
 ```
+
+There is **no write module**: `action=proofread` does not exist — live paraminfo
+lists only `prop=proofread` and `meta=proofreadinfo`, and
+`api.php?action=proofread` is rejected with `badvalue: Unrecognized value for
+parameter "action": proofread`. ProofreadPage sets the quality level when a
+`Page:` page is saved through its proofreading edit form (which updates the
+`proofread_page_quality_level` page property). Do not invent an
+`action=proofread` call; automated quality changes have to go through the same
+page edit path the UI uses.
 
 ---
 
@@ -130,14 +148,14 @@ def set_page_quality(wiki: str, page_title: str, quality: int,
     ┌─────────────────────────┐
     │ Proofreader corrects    │
     │ text against scan       │
-    │ Quality → 2 (Proofread) │
+    │ Quality → 3 (Proofread) │
     └─────────────────────────┘
                  │
                  ▼
     ┌─────────────────────────┐
     │ Validator re-reads text │
     │ against scan            │
-    │ Quality → 3 (Validated) │
+    │ Quality → 4 (Validated) │
     └─────────────────────────┘
                  │
                  ▼
@@ -174,20 +192,37 @@ def set_page_quality(wiki: str, page_title: str, quality: int,
 ```
 GET https://en.wikisource.org/w/api.php
   ?action=query
-  &titles=Index:Pride_and_Prejudice.djvu
-  &prop=proofreadinfo
-  &piprop=quality
+  &meta=proofreadinfo
+  &prpiprop=namespaces
+  &format=json
+
+GET https://en.wikisource.org/w/api.php
+  ?action=query
+  &generator=allpages
+  &gapnamespace=104
+  &gapprefix=Pride_and_Prejudice.djvu/
+  &gaplimit=max
+  &prop=proofread
   &format=json
 ```
 
+Each page in the response carries `proofread: {"quality": N, "quality_text": "..."}`;
+count them client-side (following `continue.gapcontinue`).
+
 ### Get All Pages of a Specific Quality
+
+There is no `list=proofreadpages` module. Use the generator query above and keep
+only pages whose `proofread.quality` matches the level you want (for example `3`
+= Proofread):
 
 ```
 GET https://en.wikisource.org/w/api.php
   ?action=query
-  &list=proofreadpages
-  &pipqual=2
-  &pipindex=Index:Pride_and_Prejudice.djvu
+  &generator=allpages
+  &gapnamespace=104
+  &gapprefix=Pride_and_Prejudice.djvu/
+  &gaplimit=max
+  &prop=proofread
   &format=json
 ```
 
