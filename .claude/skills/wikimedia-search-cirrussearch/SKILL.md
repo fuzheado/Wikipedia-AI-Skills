@@ -50,7 +50,7 @@ CirrusSearch is the Elasticsearch-based search engine powering all Wikimedia wik
 | Index | Update Frequency | Used By |
 |-------|-----------------|---------|
 | Full-text search (Special:Search) | Near real-time (minutes, up to ~30 min) | `list=search`, `srwhat=text`, REST `/search/page` |
-| Fuzzy title autocomplete (search suggestions) | Once daily | Search box suggestions, `srwhat=near_match` |
+| Fuzzy title autocomplete (search suggestions) | Once daily | Search box suggestions, `srwhat=nearmatch` |
 
 **Consequence:** A new page may take up to two days to appear in autocomplete suggestions but only minutes in full-text search. For important queries, always use `srwhat=text` or the REST API `/search/page` endpoint.
 
@@ -74,14 +74,14 @@ curl -s -H 'User-Agent: MyBot/1.0 (contact) ContentGapResearch' \
   'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=quantum+mechanics&srwhat=text&format=json&srlimit=10'
 ```
 
-### 2. Title / Near-Match Search (`srwhat=near_match`)
+### 2. Title / Near-Match Search (`srwhat=nearmatch`)
 
 The "Go" feature. If a query nearly perfectly matches a page title, it redirects to that page. Otherwise returns title-similar results. Used by the search box's "go" behavior and autocomplete.
 
 ```bash
 # Near-match title search
 curl -s -H 'User-Agent: MyBot/1.0 (contact) ContentGapResearch' \
-  'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Albert+Einstein&srwhat=near_match&format=json'
+  'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Albert+Einstein&srwhat=nearmatch&format=json'
 ```
 
 ### 3. Title Prefix Search
@@ -103,7 +103,7 @@ curl -s -H 'User-Agent: MyBot/1.0 (contact) ContentGapResearch' \
 | Task | Use |
 |------|-----|
 | Find articles by keyword | Full-text (`srwhat=text`) or REST `/search/page` |
-| Jump to a known article title | Near-match (`srwhat=near_match`) |
+| Jump to a known article title | Near-match (`srwhat=nearmatch`) |
 | Find subpages or project pages by name | Prefix search (`srsearch=prefix:Project:Name`) |
 | Batch-complete partial titles | `generator=prefixsearch` |
 | Get structured results with metadata | Action API full-text + `srprop=size|wordcount|timestamp|snippet` |
@@ -226,7 +226,7 @@ When using the Action API (`action=query&list=search`), these parameters control
 | `srlimit` | 1–500 | Number of results (default 10, max 50 for unprivileged, 500 for bots) |
 | `sroffset` | integer | Pagination offset |
 | `srnamespace` | 0–15+ | Namespace IDs separated by `\|` |
-| `srwhat` | `text`, `title`, `near_match` | Search mode (see entry points above) |
+| `srwhat` | `text`, `title`, `nearmatch` | Search mode (see entry points above) |
 | `srprop` | `size\|wordcount\|timestamp\|snippet\|redirecttitle\|...` | What metadata to return |
 | `srbackend` | `CirrusSearch`, `MediaSearch` | Search backend (MediaSearch is Commons-specific) |
 | `srsort` | `relevance`, `last_edit_desc`, `create_timestamp_desc`, `incoming_links_desc`, `random`, etc. | Sort order |

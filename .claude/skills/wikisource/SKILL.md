@@ -54,29 +54,35 @@ multilingual/old Wikisource).
 
 | Module | Purpose |
 |--------|---------|
-| `prop=proofread` | quality level of a single `Page:` page |
-| `prop=proofreadinfo` | per-page quality for an `Index:` page |
-| `list=proofreadpages` | list pages in an Index filtered by quality |
+| `prop=proofread` | quality level of a single `Page:` page (`proofread.quality`) |
+| `prop=pageprops&ppprop=proofread_page_quality_level` | the same level as a page property |
+| `meta=proofreadinfo` | Page/Index namespace IDs + quality-level labels (`prpiprop=namespaces\|qualitylevels`) |
+| `generator=allpages&prop=proofread` | enumerate an Index's `Page:` pages with their quality |
 | `prop=pageprops` | Index-level properties (authors, publisher, year) |
 | `meta=siteinfo&siprop=namespaces` | **resolve the Page/Index namespace IDs** (SOP 0) |
 | `meta=siteinfo&siprop=statistics` | per-wiki scale (pages, active users) |
 | `list=search` | full-text search; use the resolved numeric namespace for scope |
 
+> There is no `prop=proofreadinfo` (it is a **meta** module, not a prop) and no
+> `list=proofreadpages`: ProofreadPage exposes only `prop=proofread` and
+> `meta=proofreadinfo`. Enumerate an Index's pages with `generator=allpages`
+> scoped by the Index dbkey prefix, then filter locally.
+
 Docs: `MediaWiki:Extension:ProofreadPage` · `Wikisource:ProofreadPage` ·
 `Help:Proofread` (en.wikisource).
 
-**Quality levels** (ProofreadPage's `pagequality`):
+**Quality levels** (from `meta=proofreadinfo&prpiprop=qualitylevels`; configurable per wiki):
 
 | Code | Label | Meaning |
 |-----:|-------|---------|
 | 0 | Without text | image only — needs OCR or typing |
-| 1 | Problematic | text present but flagged |
-| 2 | Proofread | read once |
-| 3 | Validated | read twice |
-| 4 | **Without text (blank page)** | intentionally empty — exclude from progress maths |
+| 1 | Not proofread | text present, nobody has checked it |
+| 2 | Problematic | text present but flagged by a proofreader |
+| 3 | Proofread | read once |
+| 4 | Validated | read twice, verified against the scan |
 
-> ⚠️ Level **4** is easy to miss: a blank leaf is not unfinished work. Counting it as
-> "not done" understates progress.
+> ⚠️ The labels are wiki-configurable — fetch `meta=proofreadinfo&prpiprop=qualitylevels`
+> instead of hard-coding them. Levels 3 and 4 are the finished ones.
 
 ---
 
@@ -89,7 +95,7 @@ UA="MyTool/1.0 (https://example.org/me; me@example.org)"
 curl -s -H "User-Agent: $UA" \
   "https://en.wikisource.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json"
 
-# Quality of one page (returns pagequality)
+# Quality of one page (returns proofread.quality)
 curl -s -H "User-Agent: $UA" \
   "https://en.wikisource.org/w/api.php?action=query&titles=Page:Example/1&prop=proofread&format=json"
 
@@ -168,21 +174,32 @@ python3 assets/ws_namespace_resolver.py de pl it sv ta   # or --all-sampled, --j
 def work_stats(lang: str, index_title: str) -> dict:
     """Quality distribution for an Index: page.
 
-    Returns {"total","without_text","problematic","proofread","validated",
-             "blank","percent_done"}.
+    Returns {"total","without_text","not_proofread","problematic","proofread",
+             "validated","percent_done"}.
     """
-    data = _api(lang, {"action": "query", "titles": index_title,
-                       "prop": "proofreadinfo", "piprop": "quality"})
-    stats = {"without_text": 0, "problematic": 0, "proofread": 0,
-             "validated": 0, "blank": 0, "total": 0}
-    for pid, page in data.get("query", {}).get("pages", {}).items():
-        if pid == "-1":
-            continue
-        q = page.get("pagequality", 0)
-        stats[{0: "without_text", 1: "problematic", 2: "proofread",
-               3: "validated", 4: "blank"}.get(q, "without_text")] += 1
-        if q != 4:                      # blank leaves are not work in progress
+    # Page namespace is not portable — resolve it (SOP 0)
+    ns = _api(lang, {"action": "query", "meta": "proofreadinfo",
+                     "prpiprop": "namespaces"})
+    page_ns = ns["query"]["proofreadnamespaces"]["page"]["id"]
+    prefix = index_title.split(":", 1)[1].replace(" ", "_") + "/"
+    labels = {0: "without_text", 1: "not_proofread", 2: "problematic",
+              3: "proofread", 4: "validated"}
+    stats = {v: 0 for v in labels.values()}
+    stats["total"] = 0
+    cont = {}
+    while True:
+        data = _api(lang, dict({
+            "action": "query", "generator": "allpages",
+            "gapnamespace": str(page_ns), "gapprefix": prefix,
+            "gaplimit": "max", "prop": "proofread"}, **cont))
+        for page in data.get("query", {}).get("pages", {}).values():
+            q = int(page.get("proofread", {}).get("quality", 0))
+            stats[labels.get(q, "without_text")] += 1
             stats["total"] += 1
+        cont = data.get("continue") or {}
+        if not cont.get("gapcontinue"):
+            break
+        cont = {k: v for k, v in cont.items() if k in ("gapcontinue", "continue")}
     if stats["total"]:
         done = stats["proofread"] + stats["validated"]
         stats["percent_done"] = round(done / stats["total"] * 100, 1)
@@ -378,7 +395,7 @@ lacks access control, a **review step**, and progress reporting.
    offset lands on Portal namespaces on fr/bn/pt/ml.
 2. ❌ **Never filter by a localised namespace name alone.** fr calls its Index namespace
    `Livre`; pt calls it `Galeria`.
-3. ❌ **Don't treat quality level 4 (blank) as unfinished.**
+3. ❌ **Don't treat a blank leaf (no text layer) as unfinished work** — a page with nothing to transcribe is not a progress gap.
 4. ❌ **Don't count a text layer as content when it's empty or `{{blank}}`.**
 5. ❌ **Don't present badge-derived catalogues as complete completion statistics** —
    see SOP 5's adoption table.

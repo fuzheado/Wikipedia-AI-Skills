@@ -145,7 +145,7 @@ class TestCirrusClient:
         results = client.search_near("Albert Einstein")
 
         call_params = mock_get.call_args[1]["params"]
-        assert call_params["srwhat"] == "near_match"
+        assert call_params["srwhat"] == "nearmatch"
 
     @patch("search_client.requests.Session.get")
     def test_search_prefix(self, mock_get):

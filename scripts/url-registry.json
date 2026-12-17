@@ -203,7 +203,7 @@
   "https://en.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Physics&format=json": "2026-11-10T15:22:36Z",
   "https://en.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Physics&format=json&cmlimit=50": "2026-11-10T15:22:37Z",
   "https://en.wikipedia.org/w/api.php?action=query&list=search&": "2026-11-10T15:22:39Z",
-  "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Albert+Einstein&srwhat=near_match&format=json": "2026-11-10T15:22:40Z",
+  "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Albert+Einstein&srwhat=nearmatch&format=json": "2026-12-17T02:01:29Z",
   "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=prefix:Albert_E&format=json": "2026-11-10T15:22:41Z",
   "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=quantum+mechanics&srwhat=text&format=json&srlimit=10": "2026-11-10T15:22:42Z",
   "https://en.wikipedia.org/w/api.php?action=query&meta=tokens&type=csrf": "2026-11-10T15:22:44Z",
@@ -1782,7 +1782,7 @@
    "classification": "unicode_domain_example"
   }
  },
- "generated_at": "2026-12-16T14:56:20Z",
+ "generated_at": "2026-12-17T02:01:28Z",
  "generator": "scripts/refresh-url-registry.py",
  "skip": {
   "example": "illustrative placeholder URLs",
@@ -1992,7 +1992,7 @@
   "https://en.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Physics&format=json": 200,
   "https://en.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Physics&format=json&cmlimit=50": 200,
   "https://en.wikipedia.org/w/api.php?action=query&list=search&": 200,
-  "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Albert+Einstein&srwhat=near_match&format=json": 200,
+  "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Albert+Einstein&srwhat=nearmatch&format=json": 200,
   "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=prefix:Albert_E&format=json": 200,
   "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=quantum+mechanics&srwhat=text&format=json&srlimit=10": 200,
   "https://en.wikipedia.org/w/api.php?action=query&meta=tokens&type=csrf": 200,
