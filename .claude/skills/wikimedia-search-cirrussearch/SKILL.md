@@ -8,7 +8,7 @@ skill_discovery_hints:
   - keywords: ["maintenance query", "search API", "prefix search", "full-text search", "title search"]
   - keywords: ["PetScan", "search results", "ranking", "search filter", "cross-wiki search"]
   - keywords: ["escape quotes", "quoting", "special characters in search", "zero results", "empty search results", "search returns nothing"]
-last_verified: 2026-12-15
+last_verified: 2026-12-17
 depends_on: [wikimedia-api-access, wikipedia-categories]
 ---
 
@@ -352,7 +352,7 @@ Works on **any wiki with WikiBase structured data** — primarily Commons (file 
 haswbstatement:P180=Q5
 
 # Commons: files depicting a human but NOT a beard
-haswbstatement:P180=Q5 -haswbstatement:P180=Q115
+haswbstatement:P180=Q5 -haswbstatement:P180=Q42804
 
 # Commons: files by a specific creator
 haswbstatement:P170=Q42

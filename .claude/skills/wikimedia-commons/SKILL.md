@@ -15,7 +15,7 @@ skill_discovery_hints:
   - keywords: ["Commons namespaces", "gallery", "gallery pages", "{{Gallery page}}", "Creator namespace"]
   - keywords: ["CORS", "cross-origin", "upload.wikimedia.org", "browser app", "Canvas", "WebGL"]
   - keywords: ["Commons Impact Metrics", "CIM", "category analytics", "Views from category", "impact metrics"]
-last_verified: 2026-10-04
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** All curl and code examples in this skill access Wikimedia APIs. Requests without a descriptive `User-Agent` header will be blocked with HTTP 403 or 429. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns.
@@ -134,7 +134,7 @@ where  `<property>` is a Wikidata property ID (e.g., `P180` for "depicts", `P170
 | `haswbstatement:P180=Q30` | All files that "depict → United States" |
 | `haswbstatement:P170=Q42` | All files whose "creator → [some artist/item Q42]" |
 | `haswbstatement:P180=Q5 Eiffel Tower` | All files depicting a human **and** matching the text "Eiffel Tower" |
-| `haswbstatement:P180=Q5 -haswbstatement:P180=Q115` | All files depicting a human **but not** depicting a beard (`Q115`) |
+| `haswbstatement:P180=Q5 -haswbstatement:P180=Q42804` | All files depicting a human **but not** depicting a beard (`Q42804`) |
 
 **Why use this instead of SPARQL?**
 

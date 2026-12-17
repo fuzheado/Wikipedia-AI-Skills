@@ -45,11 +45,13 @@ P31_HUMAN = 'Q5'
 P31_FILM = 'Q11424'
 P31_CITY = 'Q515'
 P31_RIVER = 'Q4022'
-P31_MOUNTAIN = 'Q12136'
+P31_MOUNTAIN = 'Q8502'  # Q8502 = mountain (Q12136 is disease)
 P31_TAXON = 'Q16521'
 P31_VIDEO_GAME = 'Q7889'
 P31_BOOK = 'Q571'
-P31_COMPANY = 'Q4830453'
+# Q4830453's label is "business" (the P31 used for company/enterprise
+# articles); the constant keeps the colloquial name.
+P31_COMPANY = 'Q4830453'  # verify-wikidata-ids: allow
 P31_ORGANIZATION = 'Q43229'
 P31_UNIVERSITY = 'Q3918'
 

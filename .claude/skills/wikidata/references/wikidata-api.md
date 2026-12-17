@@ -133,7 +133,7 @@ LIMIT 20
 | Q28865 | Python (programming language) | |
 | Q3305213 | painting | |
 | Q4167410 | Wikimedia disambiguation page | For disambiguation items |
-| Q13442814 | Wikimedia list article | For list articles |
+| Q13406463 | Wikimedia list article | For list articles |
 
 ### Frequently used P IDs (properties)
 | P ID | Label | Data Type | When to Use |
