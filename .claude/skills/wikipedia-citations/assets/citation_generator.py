@@ -140,10 +140,16 @@ def main():
 
     args = parser.parse_args()
 
-    if args.type:
-        kwargs = {k: v for k, v in vars(args).items() if v is not None and k != "type"}
-        tmpl_name, generator = GENERATORS[args.type]
-        print(generator(**kwargs))
+    # The generators look fields up by their CS1 names ("access-date",
+    # "archive-url"), but argparse stores hyphenated flags under underscored
+    # dests (`access_date`), so the kwargs keys are normalised back to hyphens.
+    # Any field other than --type means non-interactive mode: the documented
+    # `--url ... --title ...` form never passes --type and must not prompt.
+    fields = {k.replace("_", "-"): v for k, v in vars(args).items()
+              if v is not None and k != "type"}
+    if args.type or fields:
+        tmpl_name, generator = GENERATORS[args.type or "web"]
+        print(generator(**fields))
     else:
         interactive()
 

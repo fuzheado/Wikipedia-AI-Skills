@@ -133,7 +133,7 @@ def display_entity(entity, verbose=False):
                                 qdv = q.get("datavalue", {})
                                 qval = qdv.get("value", {})
                                 qdt = q.get("datatype", "")
-                                qparts.append(f"{qlabel}: {format_value(qval, qdt)}")
+                                q_parts.append(f"{qlabel}: {format_value(qval, qdt)}")
                         if q_parts:
                             vals[-1] += f" [{', '.join(q_parts)}]"
 

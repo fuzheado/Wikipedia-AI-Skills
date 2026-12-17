@@ -253,11 +253,10 @@ def main():
         print(f"║  Template: {args.template}")
         print(f"╚═════════════════════════════════════════════════════")
         
+        r = result  # shorthand
         if "error" in r:
             print(f"\n  ❌ Error: {r['error']}")
             return
-        
-        r = result  # shorthand
         
         print(f"\n─── Overview ───")
         print(f"  Size: {r['wikitext_size']} chars")

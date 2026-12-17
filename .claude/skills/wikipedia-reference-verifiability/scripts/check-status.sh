@@ -22,7 +22,7 @@ for t in "$@"; do
     sep="|"
 done
 
-echo "Checking status for: $@" >&2
+echo "Checking status for: $*" >&2
 
 curl -s "${API}" \
   --data-urlencode "action=query" \
