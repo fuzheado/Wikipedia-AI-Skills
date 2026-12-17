@@ -57,7 +57,7 @@ Right-aligned summary tables that present key facts. Usually the first template 
 | `{{Infobox book}}` | No | `author`, `genre`, `publisher`, `pub_date`, `isbn` |
 | `{{Infobox comic strip}}` | No | `author`, `syndicate`, `status`, `first` |
 | `{{Infobox magazine}}` | No | `editor`, `category`, `frequency`, `circulation` |
-| `{{Infobox radio program}}` | No | `runtime`, `country`, `language`, `home_station`, `starring` |
+| `{{Infobox radio show}}` | No | `runtime`, `country`, `language`, `home_station`, `starring` |
 | `{{Infobox play}}` | No | `writer`, `chorus`, `characters`, `setting`, `premiere` |
 | `{{Infobox video game}}` | **Yes** | `developer`, `publisher`, `platform`, `released`, `genre`, `modes` |
 | `{{Infobox software}}` | No | `developer`, `latest_release_version`, `operating_system`, `license` |
@@ -135,7 +135,6 @@ Collapsible navigation at the bottom of articles, above categories.
 | `{{Navbox}}` | **Yes** | Standard collapsible navigation |
 | `{{Navbox with collapsible groups}}` | **Yes** | Multi-section navbox |
 | `{{Navbox musical artist}}` | **Yes** | Artist discography navbox |
-| `{{Navbox years}}` | No | Year-by-year chronology |
 | `{{Navbox subgroup}}` | No | Nested navigation groups |
 
 ### Sidebars
@@ -151,7 +150,6 @@ Right-aligned navigation columns (replaced navboxes in some contexts).
 
 | Template | Lua? | Description |
 |----------|------|-------------|
-| `{{Series sidebar}}` | No | Sequential topic navigation |
 | `{{Subject bar}}` | No | Portal and sister project links |
 | `{{Portal bar}}` | No | Related portal links |
 | `{{Authority control}}` | **Yes** | Library catalog identifiers |
@@ -274,7 +272,7 @@ Organize page layout and content flow.
 | `{{Clear}}` | Clear floating elements |
 | `{{-}}` | Shortcut for {{clear}} |
 | `{{Stack|...}}` | Stack floated elements |
-| `{{Column-start}}` / `{{Column-end}}` | Multi-column layout |
+| `{{Columns-start}}` / `{{Columns-end}}` | Multi-column layout |
 | `{{Columns-list}}` | Multiple columns |
 | `{{Div col}}` | CSS column layout |
 | `{{Ordered list}}` vs. `{{Unordered list}}` | HTML list rendering |
@@ -380,4 +378,4 @@ Organize page layout and content flow.
 | `{{Annual report}}` | WikiProject annual assessment |
 | `{{Peer review}}` | Article peer review status |
 | `{{GA nominee}}` | Good article nomination |
-| `{{DYK nom}}` | Did You Know nomination |
+| `{{DYK talk}}` | Did You Know notice (article appeared on the Main Page) |

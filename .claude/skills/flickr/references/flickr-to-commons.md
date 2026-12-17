@@ -65,8 +65,8 @@ The `Date` field may use any template from Commons'
 - Generic: `{{Taken on|...}}`, `{{Other date|ca|YYYY}}`, `{{ISOdate|...}}`, `{{Date|...}}`,
   `{{Circa}}`, `{{Wrong date}}`, `{{Expiry}}`, `{{Unknown|date}}`.
 - Event/location-specific photo date templates (location + capture date):
-  - `{{Tokyophoto|YYYY-MM-DD HH:MM}}`, `{{Kyotophoto}}`, `{{Japanphoto}}`, `{{TKYphoto}}`, `{{KYOphoto}}`
-  - `{{Osakaphoto}}`/`{{OSAphoto}}`, `{{Nagoyaphoto}}`/`{{NGYphoto}}`, `{{Yokohamaphoto}}`/`{{YKMphoto}}`
+  - `{{Tokyophoto|YYYY-MM-DD HH:MM}}`, `{{Kyotophoto}}`, `{{Japanphoto}}`, `{{TKYphoto}}`
+  - `{{Osakaphoto}}`/`{{OSAphoto}}`, `{{NGYphoto}}`, `{{Yokohamaphoto}}`/`{{YKMphoto}}`
   - `{{Melbournephoto}}`/`{{MELphoto}}`, `{{Sydneyphoto}}`/`{{SYDphoto}}`, `{{Brisbanephoto}}`/`{{BNEphoto}}`
   - `{{Austriaphoto}}`/`{{AUTphoto}}`, `{{Canadaphoto}}`/`{{CANphoto}}`, `{{USphoto}}`/`{{USAphoto}}`,
     `{{UKphoto}}`/`{{UnitedKingdomphoto}}`, `{{Australiaphoto}}`/`{{AUSphoto}}`

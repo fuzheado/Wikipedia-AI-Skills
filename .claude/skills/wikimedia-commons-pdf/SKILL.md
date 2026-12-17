@@ -11,7 +11,7 @@ skill_discovery_hints:
   - keywords: ["PDF metadata", "pdf_version", "pdf_encrypted", "DjVu metadata", "document rendering"]
   - keywords: ["Commons document", "Commons PDF", "Commons DjVu", "upload PDF", "upload DjVu"]
   - keywords: ["iiurlparam", "page selector", "page dimension"]
-last_verified: 2026-09-15
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** All curl and code examples in this skill access Wikimedia APIs. Requests without a descriptive `User-Agent` header will be blocked with HTTP 403 or 429. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns.
@@ -412,7 +412,6 @@ Commons runs **automatic OCR** on uploaded PDF and DjVu files using **Tesseract*
 OCR status is not directly exposed by the Commons API. To check if OCR has been run:
 
 - Check the file's Wikisource Page: namespace entries — if they contain text, OCR ran
-- Manual validation: the `{{PDFOCR}}` template on the file page indicates OCR was applied
 
 ### When OCR May Fail
 
@@ -439,8 +438,7 @@ If the automatic OCR is insufficient, you can upload a PDF or DjVu that already 
 | `{{PDF}}` | Marks file as a PDF, adds to `Category:PDF files` |
 | `{{DjVu}}` | Marks file as a DjVu, adds to `Category:DjVu files` |
 | `{{Book}}` | Descriptive template for multi-page documents with title, author, year, pages, source, and other bibliographic fields |
-| `{{Proofread}}` | Links to the corresponding Wikisource work |
-| `{{PDFOCR}}` | Indicates OCR text has been extracted |
+| `{{Wikisource}}` | Links to the corresponding Wikisource work |
 | `{{Scanned}}` | Marks as a scanned document (as opposed to born-digital PDF) |
 
 ### Category Hierarchy

@@ -11,7 +11,7 @@ skill_discovery_hints:
   - keywords: ["animated SVG", "SVG flag", "SVG map", "SVG logo", "SVG category", "SVG diagram"]
   - keywords: ["SVG versioning", "SVG diff", "SVG edit", "re-upload SVG", "SVG upload"]
   - keywords: ["Commons SVG", "Wikimedia SVG", "Wikipedia SVG", "vector file Commons"]
-last_verified: 2026-12-15
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** All curl and code examples in this skill access Wikimedia APIs. Requests without a descriptive `User-Agent` header will be blocked with HTTP 403 or 429. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns.
@@ -147,7 +147,7 @@ Common validation categories:
 | **Adobe Illustrator** | `{{Created with Adobe Illustrator}}` | Proprietary. Export as plain SVG. May add illustrator-specific XML |
 | **Text Editor** | `{{Created with Text Editor}}` | For hand-coded SVGs. Minimal, clean SVG |
 | **[SVG-edit](https://github.com/SVG-Edit/svgedit)** | `{{Created with SVG-edit}}` | Browser-based, lightweight |
-| **[Draw.io / diagrams.net](https://app.diagrams.net)** | `{{Created with draw.io}}` | For diagrams and flowcharts |
+| **[Draw.io / diagrams.net](https://app.diagrams.net)** | `{{Created with diagrams.net}}` | For diagrams and flowcharts |
 
 > 💡 **Always use "Plain SVG" or equivalent.** Inkscape adds Inkscape-specific namespace declarations and metadata (`inkscape:version`, `sodipodi:namedview`) that are unnecessary on Commons. Use `File → Save As → Plain SVG` (`inkscape --export-plain-svg`) to strip them.
 
@@ -325,7 +325,6 @@ The `{{Information}}` template on SVG file pages has the same fields as for rast
 | `{{Created with Inkscape}}` | + `Category:Valid SVG created with Inkscape` |
 | `{{Created with Adobe Illustrator}}` | + `Category:Valid SVG created with Adobe Illustrator` |
 | `{{Path text SVG}}` | The SVG uses paths for text (text-to-path) |
-| `{{Uses SVG}}` | Places the SVG in `Category:Uses SVG` (for non-SVG pages that describe/reference SVG files) |
 
 ### Category Hierarchy for SVGs
 
