@@ -173,16 +173,17 @@ curl "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikiped
 ### Top 100 for today (minus 3 days for data lag)
 
 ```bash
-DATE=$(date -v-3d +%Y/%m/%d)
-curl "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/${DATE}"
+YEAR=$(date -v-3d +%Y)
+MONTH=$(date -v-3d +%m)
+DAY=$(date -v-3d +%d)
+curl "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/${YEAR}/${MONTH}/${DAY}"
 ```
 
 ### Compare desktop vs mobile for an article
 
 ```bash
-URL="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia"
 for access in desktop mobile-web mobile-app; do
-  curl -s "${URL}/${access}/all-agents/Albert_Einstein/daily/20260501/20260520" | \
+  curl -s "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/${access}/all-agents/Albert_Einstein/daily/20260501/20260520" | \
     python3 -c "import json,sys; items=json.load(sys.stdin).get('items',[]); print(f'${access}: {sum(i[\"views\"] for i in items)}')"
 done
 ```

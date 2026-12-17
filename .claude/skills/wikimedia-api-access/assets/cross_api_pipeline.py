@@ -81,11 +81,9 @@ def get_top_titles(limit=50):
     Uses the top-pages endpoint (date format: YYYY/MM/DD with slashes).
     Returns list of (title_with_underscores, view_count) tuples.
     """
-    date = (datetime.now(timezone.utc) - timedelta(days=3)).strftime('%Y/%m/%d')
-    url = (
-        f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/"
-        f"en.wikipedia/all-access/{date}"
-    )
+    now = datetime.now(timezone.utc) - timedelta(days=3)
+    year, month, day = now.strftime('%Y'), now.strftime('%m'), now.strftime('%d')
+    url = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{year}/{month}/{day}"
     resp = SESSION.get(url)
     if resp.status_code != 200:
         print(f"Error fetching top pages (HTTP {resp.status_code}): {resp.text[:200]}")

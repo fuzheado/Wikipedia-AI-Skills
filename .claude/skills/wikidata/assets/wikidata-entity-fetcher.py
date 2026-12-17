@@ -11,7 +11,7 @@ Usage:
     python3 wikidata-entity-fetcher.py Q937 --verbose
     python3 wikidata-entity-fetcher.py --search Einstein
     python3 wikidata-entity-fetcher.py P31
-    python3 wikidata-entity-fetcher.py --sparql "SELECT ?item ?itemLabel WHERE { wd:Q937 wdt:P106 ?item. SERVICE wikibase:label { bd:serviceParam wikibase:language 'en'. } }"
+    python3 wikidata-entity-fetcher.py --sparql "SELECT ?item ?itemLabel WHERE { wd:Q937 wdt:P106 ?item. SERVICE wikibase:label { bd:serviceParam wikibase:language '[AUTO_LANGUAGE],mul,en'. } }"
 """
 
 import json
