@@ -88,7 +88,7 @@ is the 400 above.
 - **Images are downscaled to 640 px wide server-side** before the encoder, and capped at 8 MiB
   base64 per image — sending larger files costs upload bandwidth for no gain. Source: the
   serving code sets `DEFAULT_MAX_IMAGE_WIDTH = 640` (downscale-only, LANCZOS; the
-  `MAX_IMAGE_WIDTH` env var can override it) —
+  `MAX_IMAGE_WIDTH` env var can override it) — <!-- doc-vs-script: allow (LiftWing serving env var, not read by this skill's scripts) -->
   [`clef/model.py`](https://github.com/wikimedia/machinelearning-liftwing-inference-services/blob/main/src/models/decision_models/clef/model.py).
   Confirmed against the live service 2026-12-15: `usage.input_tokens` rises with width
   (320→215, 480→295, 600→373) then plateaus at **405** for every width from 630 up to 4000

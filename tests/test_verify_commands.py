@@ -181,3 +181,91 @@ def test_quoted_flags_and_wrappers_are_not_misread(tmp_path):
         "```\n")
     assert verify_commands.scan_file(skill / "SKILL.md",
                                      verify_commands.load_registry(REGISTRY)) == []
+
+
+# ---------------------------------------------------------------------------
+# Hardening: invocation shapes that used to escape the matcher
+# ---------------------------------------------------------------------------
+
+def test_flags_4space_indented_code_block(tmp_path):
+    """An indented code block (no fences, no backticks) is still an instruction."""
+    skill = make_skill(tmp_path, "Prose paragraph.\n\n    toolforge env set MY_VAR value\n")
+    violations = verify_commands.scan_file(skill / "SKILL.md",
+                                           verify_commands.load_registry(REGISTRY))
+    assert violations, "indented code block escaped the command check"
+
+
+def test_global_flag_before_subcommand(tmp_path):
+    """`toolforge --debug env set` must still resolve and reject the subcommand."""
+    content = "```bash\ntoolforge --debug env set FOO bar\n```\n"
+    skill = make_skill(tmp_path, content)
+    violations = verify_commands.scan_file(skill / "SKILL.md",
+                                           verify_commands.load_registry(REGISTRY))
+    assert any("unknown subcommand" in v["reason"] for v in violations), violations
+
+
+def test_global_flag_before_valid_subcommand_passes(tmp_path):
+    content = "```bash\ntoolforge --debug jobs list\n```\n"
+    skill = make_skill(tmp_path, content)
+    assert verify_commands.scan_file(skill / "SKILL.md",
+                                     verify_commands.load_registry(REGISTRY)) == []
+
+
+def test_backslash_continued_command_is_checked(tmp_path):
+    content = (
+        "```bash\n"
+        "toolforge jobs run \\\n"
+        "  --image foo \\\n"
+        "  --nope 1\n"
+        "```\n"
+    )
+    skill = make_skill(tmp_path, content)
+    violations = verify_commands.scan_file(skill / "SKILL.md",
+                                           verify_commands.load_registry(REGISTRY))
+    assert any(v["command"] == "toolforge --nope" for v in violations), violations
+    # the reported line is the physical line carrying the flag, not the command start
+    assert violations[0]["line"] == 4
+
+
+def test_clean_continuation_passes(tmp_path):
+    content = (
+        "```bash\n"
+        "toolforge jobs run \\\n"
+        "  --image foo \\\n"
+        "  --wait\n"
+        "```\n"
+    )
+    skill = make_skill(tmp_path, content)
+    assert verify_commands.scan_file(skill / "SKILL.md",
+                                     verify_commands.load_registry(REGISTRY)) == []
+
+
+def test_registry_flags_null_warns_loudly(tmp_path, capsys):
+    """A binary with `flags: null` cannot be flag-checked — it must be warned about."""
+    reg = verify_commands.load_registry(REGISTRY)
+    unchecked = verify_commands.unchecked_flag_binaries(reg)
+    assert "mw" in unchecked and "pwb.py" in unchecked
+    assert "become" not in unchecked          # wrapper: flags are the inner command's
+
+    skill = make_skill(tmp_path, "```bash\nmw wiki page get \"Albert Einstein\"\n```\n")
+    rc = verify_commands.main(["--skills-dir", str(skill),
+                               "--max-age-days", "0"])
+    err = capsys.readouterr().err
+    assert rc == 0
+    assert "flag coverage missing" in err and "mw" in err
+
+
+def test_per_subcommand_flags_when_registry_provides_them(tmp_path):
+    """`sub_flags` (from a future registry refresh) is checked per subcommand."""
+    reg = verify_commands.load_registry(REGISTRY)
+    reg["binaries"]["toolforge"]["flags"] = ["--debug", "--help"]
+    reg["binaries"]["toolforge"]["sub_flags"] = {
+        "jobs": ["--image", "--wait"],
+        "build": ["--ref"],
+    }
+    good = make_skill(tmp_path / "a", "```bash\ntoolforge --debug jobs run --image x\n```\n")
+    assert verify_commands.scan_file(good / "SKILL.md", reg) == []
+
+    bad = make_skill(tmp_path / "b", "```bash\ntoolforge build start --image x\n```\n")
+    violations = verify_commands.scan_file(bad / "SKILL.md", reg)
+    assert any(v["command"] == "toolforge --image" for v in violations), violations

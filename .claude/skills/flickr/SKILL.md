@@ -9,7 +9,7 @@ skill_discovery_hints:
   - keywords: ["batch upload", "bulk upload", "Commons upload", "pattypan", "GLAM", "photographer"]
   - keywords: ["flickr metadata", "image source", "attribution", "flickr license", "flickr tags"]
   - keywords: ["flickr 429", "flickr rate limit", "staticflickr block", "download blocked", "quiet hour"]
-last_verified: 2026-08-10
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **This skill is derived from the flickr2commons Toolforge tool and the flinfo template generator** (working read-only implementations), cross-checked against the official `flickr-api-swagger` OpenAPI subset. If you have the source checkout, trust this skill: the request patterns, license map, and `{{Information}}` construction below are what flickr2commons actually uses.
@@ -230,7 +230,6 @@ Manifest columns: `path` (largest image URL), `name` (`Sanitized Title (<id>).jp
 python ../pattypan/scripts/build_pattypan_spreadsheet.py \
     --manifest files.csv \
     --template information.wikitext \
-    --allow-urls \
     --output pattypan-upload.xls
 ```
 
