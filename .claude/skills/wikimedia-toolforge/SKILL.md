@@ -8,7 +8,7 @@ skill_discovery_hints:
   - keywords: ["Toolforge", "tool hosting", "Kubernetes", "web service", "cron job", "deploy"]
   - keywords: ["toolsadmin", "become", "webservice", "toolforge jobs"]
   - keywords: ["CDN", "cdnjs", "tools-static", "privacy-preserving CDN", "content delivery", "third-party script", "external CDN tracking"]
-last_verified: 2026-12-15
+last_verified: 2026-12-17
 ---
 
 Toolforge (formerly Wikimedia Tool Labs) is a cloud hosting platform for community-developed tools that interact with Wikimedia wikis and data. This skill covers account setup, service management, deployment, and debugging.
@@ -510,7 +510,7 @@ toolforge webservice buildservice shell
 
 **Note on NFS mounts:** By default, `--mount=none` is recommended. If your tool needs
 to read/write files in `/data/project/`, use `--mount=all` and reference the path via
-the `$TOOL_DATA_DIR` environment variable instead of relying on `$HOME`.
+the `$TOOL_DATA_DIR` environment variable instead of relying on `$HOME`. <!-- doc-vs-script: allow (Toolforge runtime env var, not a script input) -->
 
 With `--mount=none` there is **no persistent storage**: the container starts with an
 empty cache and anything written inside its filesystem is lost on restart. That is the
@@ -665,7 +665,7 @@ https://packages.ubuntu.com/noble/.
 
 10. **Build Service: Git repo required** — The Build Service requires a **public** Git repository. Private repos are not supported. The `Procfile` must be at the repository root and named exactly `Procfile` (no extension). A build does not deploy anything by itself: `toolforge build start` only produces an image, so you must `stop` the running service and `start` it against the new digest (§8.8). `restart` alone keeps serving the old image.
 
-11. **Build Service: NFS and $HOME** — Build Service containers do not have NFS mounted by default. Use `--mount=all` to mount it. Inside the container, `$HOME` does not point to `/data/project/<tool>/` — use the `$TOOL_DATA_DIR` environment variable instead for tool home directory paths.
+11. **Build Service: NFS and $HOME** — Build Service containers do not have NFS mounted by default. Use `--mount=all` to mount it. Inside the container, `$HOME` does not point to `/data/project/<tool>/` — use the `$TOOL_DATA_DIR` environment variable instead for tool home directory paths. <!-- doc-vs-script: allow (Toolforge runtime env var, not a script input) -->
 
 12. **`become` needs a fresh login, not a wait.** A newly created tool's group membership is only in groups you picked up *at login*, so the usual symptom is `become` saying *"You were added to the group tools.X after you started this login session. You need to log out and in again"*. Reconnect (a new SSH session) rather than waiting; `sudo -niu tools.<tool> <cmd>` has the same constraint.
 

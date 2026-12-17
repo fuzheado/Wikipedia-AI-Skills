@@ -7,7 +7,7 @@ depends_on: [wikimedia-api-access]
 skill_discovery_hints:
   - keywords: ["diff", "compare revisions", "edit comparison", "action=compare", "diffsize"]
   - keywords: ["visual diff", "rendered comparison", "change detection", "byte change"]
-last_verified: 2026-06-10
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** The diff examples below use the Action API and REST API. All requests must include a descriptive `User-Agent` header or they will be blocked. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format.
@@ -331,9 +331,6 @@ Fetch a diff between two revisions or the latest change to a page.
 
 # Latest edit to a page
 ./scripts/fetch-diff.sh --page "Python (programming language)"
-
-# Diff with statistics
-./scripts/fetch-diff.sh --page "Albert Einstein" --stats
 
 # Output as JSON
 ./scripts/fetch-diff.sh --page "Marie Curie" --json

@@ -175,13 +175,24 @@ def main() -> int:
 
     sub = {}
     tf_help_pages = [tf_help]
+    sub_help = {}
     for sub_name in tf_commands:
         h = ssh(f"toolforge {sub_name} --help 2>&1")
         tf_help_pages.append(h)
         sub[sub_name] = parse_commands(h)
+        pages = [h]
         for kid in sub[sub_name]:
-            tf_help_pages.append(ssh(f"toolforge {sub_name} {kid} --help 2>&1"))
-    tf_flags = capture_flags(*tf_help_pages)
+            kh = ssh(f"toolforge {sub_name} {kid} --help 2>&1")
+            pages.append(kh)
+            tf_help_pages.append(kh)
+        sub_help[sub_name] = pages
+    # `flags` is the binary-wide (global) surface from the top-level help;
+    # `sub_flags` is per subcommand, so verify-commands.py can check a flag
+    # against the subcommand it is actually attached to instead of the union
+    # of every subcommand's flags (which let an invented flag pass whenever
+    # some unrelated subcommand happened to have one).
+    tf_flags = capture_flags(tf_help)
+    tf_sub_flags = {name: capture_flags(*pages) for name, pages in sub_help.items()}
 
     pwb_scripts = get_pywikibot_scripts()
     print(f"  pywikibot: {len(pwb_scripts)} scripts from {PYWIKIBOT_DOCS}", file=sys.stderr)
@@ -200,6 +211,7 @@ def main() -> int:
                 "subcommands": tf_commands,
                 "sub": sub,
                 "flags": tf_flags,
+                "sub_flags": tf_sub_flags,
             },
             "pwb.py": {
                 "version": "pywikibot (script list from official docs)",

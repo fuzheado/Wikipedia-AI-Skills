@@ -20,7 +20,7 @@ Usage:
 Then, per the flickr SKILL.md SOP:
   python ../pattypan/scripts/build_pattypan_spreadsheet.py \
       --manifest files.csv --template information.wikitext \
-      --allow-urls --output pattypan-upload.xls
+      --output pattypan-upload.xls
 """
 
 from __future__ import annotations
