@@ -1,0 +1,3442 @@
+{
+ "generated_at": "2026-12-17T02:33:22Z",
+ "generator": "scripts/refresh-template-snapshot.py",
+ "note": "Ground truth for wikitext templates documented in .claude/skills. A template exists when it resolves (directly or via redirect) on at least one listed wiki; found_on records which. Regenerate with scripts/refresh-template-snapshot.py; verify-wikitext-templates.py checks the docs against this snapshot offline.",
+ "source": "MediaWiki Action API action=query&titles=Template:<name>&redirects=1 on en.wikipedia.org, commons.wikimedia.org, en.wiktionary.org, en.wikisource.org, en.wikivoyage.org, meta.wikimedia.org, www.mediawiki.org",
+ "templates": {
+  "ASSESSMENT": {
+   "existing": false,
+   "found_on": []
+  },
+  "AUSphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "AUTphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Abbr": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "About": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "Age": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Anchor": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Annual report": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Archives": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "ArticleHistory": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Artwork": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "As of": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Australiaphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Austriaphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Authority control": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Automatic category TOC": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "AvoinGLAM/Main navigation": {
+   "existing": true,
+   "found_on": [
+    "meta.wikimedia.org"
+   ]
+  },
+  "BNEphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Birth date": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Birth date and age": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Block indent": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "BlogCard": {
+   "existing": false,
+   "found_on": []
+  },
+  "Book": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Bool": {
+   "existing": false,
+   "found_on": []
+  },
+  "Box": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Brisbanephoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "CANphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "CC-BY-SA-4.0": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "CSS image crop": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Canadaphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Card": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Category TOC": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Category main article": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Category redirect": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Category see also": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Cc-by-2.0": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Cc-by-4.0": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Cc-by-sa-2.0": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Cc-by-sa-4.0": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Cc-zero": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Century": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "Circa": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Cite book": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Cite web": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Clear": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Columns-end": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Columns-list": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Columns-start": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Commons category": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Convert": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "Created with Adobe Illustrator": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Created with Inkscape": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Created with SVG-edit": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Created with Text Editor": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Created with diagrams.net": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Creator": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Crossreference": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "DYK talk": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Date": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Day": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Dead link": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Death date": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Death date and age": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Decade years navbox": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Deepest": {
+   "existing": false,
+   "found_on": []
+  },
+  "Derived from": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Disappeared date and age": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Distinguish": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Div col": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "DjVu": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Documentation": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Documentation subpage": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Draft": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "End date": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Expiry": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "External media": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Extracted from": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "FeaturedCard": {
+   "existing": false,
+   "found_on": []
+  },
+  "Flag": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Flickr": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "Flickr Tags": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Flickr user category": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Flickr-no known copyright restrictions": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Flickr-public domain mark": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "FlickreviewR": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Flickrreview": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "For": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "For2": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Format price": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Further": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "GA nominee": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "GBP": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "Gallery page": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Geo": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "Germany-scientist-stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Gregorian serial date": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Guidecity": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Guidecountry": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Guidetopic": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Hidden category": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Hiddencat": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Huawei": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "IPA": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "ISOdate": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "ISOyear": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Image label": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Infobox": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Infobox AM": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox Chinese": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox aircraft type": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox album": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox ambassador": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox artist": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox automobile": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox body of water": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox book": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox building": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox civil conflict": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox comic strip": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox company": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Infobox country": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Infobox criminal": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox disease": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox drug": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox election": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox event": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Infobox film": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox galaxy": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox generic": {
+   "existing": false,
+   "found_on": []
+  },
+  "Infobox governor": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox historical era": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox hospital": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox library": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox locomotive": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox magazine": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox medical condition": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox military conflict": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox military person": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox mountain": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox museum": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox musical artist": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Infobox officeholder": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox person": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Infobox planet": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox play": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox podcast": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox political party": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox protected area": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox public transit": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox radio show": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox rail line": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox river": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox road": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox royalty": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox school": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox scientist": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox settlement": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Infobox ship": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox software": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox song": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox species": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox sportsperson": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox star": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox television": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox television episode": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox television season": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox trade union": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox university": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox video game": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Infobox website": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Infobox writer": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Information": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Information field": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "Inner": {
+   "existing": false,
+   "found_on": []
+  },
+  "InvalidSVG": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "IsPartOf": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Itinerary skeleton": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Japanaviationphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Japanphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Japanrailphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Japanrailphoto/Tokyo": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Kyotophoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Lang": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Lang-xx": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Langswitch": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Large category TOC": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "Listen": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Listing": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Location dec": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "MELphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "MONTHNUMBER": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Main article": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Main other": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Mapframe": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Maplink": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Mapshape": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "Mapshapes": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Marker": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "MedalCompetition": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "MedalCountry": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "MedalGold": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "MedalSport": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Melbournephoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Millennium": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Multiple image": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "NGYphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Navbox": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Navbox musical artist": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Navbox subgroup": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Navbox with collapsible groups": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "No": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Not a typo": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "OSAphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Ordered list": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Ordinal": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Orphan": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "Osakaphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Other date": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Other uses": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "Outer": {
+   "existing": false,
+   "found_on": []
+  },
+  "Outlinecity": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Outlinecountry": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Outlinetopic": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "PD-US": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "PD-USGov": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "PD-old": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "PD-self": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "PDF": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "POV": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "POV section": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Pagebanner": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Para": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Parameter names example": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "PartOfItinerary": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "PartOfTopic": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Path text SVG": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Peer review": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "PermissionTicket": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Photomontage": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Phrasebook skeleton": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Ping": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Portal bar": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Project/Box": {
+   "existing": false,
+   "found_on": []
+  },
+  "Project/Labels": {
+   "existing": false,
+   "found_on": []
+  },
+  "Project/Navigation": {
+   "existing": false,
+   "found_on": []
+  },
+  "ProofreadPage": {
+   "existing": true,
+   "found_on": [
+    "www.mediawiki.org"
+   ]
+  },
+  "Quickbar": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Redirect": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Redirect-distinguish": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Reflist": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Regionlist": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Reply to": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Rfc": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "SVG": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "SYDphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Sandbox other": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Scanned": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "See also": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Set category": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Sic": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "Sidebar": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Sidebar with collapsible lists": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Sister project links": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "Source category": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Stack": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Starcity": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Starcountry": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Start date": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Subject bar": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Superimpose": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Sydneyphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "TKYphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "TOC left": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "TOC limit": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "TOC right": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Taken on": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Talk header": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Talkquote": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Taxobox": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Template display": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "Template shortcut": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "TemplateData header": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Time": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Tokyophoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "UKphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "USAphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "USD": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "USphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "UnitedKingdomphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Unordered list": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Unreferenced": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "Unreferenced category": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "UnsavedWikitext": {
+   "existing": false,
+   "found_on": []
+  },
+  "Usablecity": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Usablecountry": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "Uw-AIV": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Uw-test1": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Uw-vandalism1": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Uw-vandalism4im": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "ValidSVG": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Video": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "Views from category": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Welcome": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Wiki Loves Living Heritage/Box": {
+   "existing": true,
+   "found_on": [
+    "meta.wikimedia.org"
+   ]
+  },
+  "WikiProject Biography": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "WikiProject Chemistry": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "WikiProject Cities": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "WikiProject Companies": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "WikiProject Film": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "WikiProject Military history": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "WikiProject Physics": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "Wikidata Infobox": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Wikiquote": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Wikisource": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Wiktionary": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "Wrong date": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "YKMphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "Years or months ago": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Yes": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Ymd": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "Yokohamaphoto": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "according to whom": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "also": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "audio": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "bare URL": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "bare URL inline": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "better source": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "better source needed": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "blank": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "cc-by-2.0": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "cc-by-sa-2.0": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "chem-stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "citation": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "citation needed": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "citation style": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "cite AV media": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "cite act": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "cite arXiv": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "cite bioRxiv": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "cite book": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "cite conference": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "cite court": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "cite encyclopedia": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "cite episode": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "cite interview": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "cite journal": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "cite magazine": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "cite map": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "cite news": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "cite patent": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "cite podcast": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "cite press release": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "cite report": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "cite sign": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "cite speech": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "cite tech report": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "cite thesis": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "cite web": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "cite wikisource": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "clarify": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "cleanup": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "cleanup bare URLs": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "clear": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "commonscat": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "comp-sci-stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "coord": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "coordinate terms": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "dead link": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "deprecated source": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "disambiguation": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "disputed": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "done": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "drink": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "dubious": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "empty section": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "etyl": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "expand section": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "failed verification": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "film-stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "flag": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "flatlist": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "flickr user": {
+   "existing": true,
+   "found_on": [
+    "commons.wikimedia.org"
+   ]
+  },
+  "full citation needed": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "gallery": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "geodis": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "guidecity": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "harvnb": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "harvsp": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "history-stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "hlist": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "hndis": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "holo": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "homophones": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "hyper": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wiktionary.org"
+   ]
+  },
+  "hyphenation": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "hypo": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "in use": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "larger": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org"
+   ]
+  },
+  "lead missing": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "lead too short": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "linkrot": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "listing": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "maplink": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "marker": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "marriage": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "math-stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "medical citation needed": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "mero": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "missing image": {
+   "existing": true,
+   "found_on": [
+    "en.wikisource.org"
+   ]
+  },
+  "more citations needed": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "more footnotes": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "music-stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "no footnotes": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "not done": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "notability": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "notelist": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "nowrap": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "numberdis": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "one source": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "one source section": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "original research": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org"
+   ]
+  },
+  "original research inline": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "outdent": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "page needed": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "pagebanner": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "physics-stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "ping": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "plainlist": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "politics-stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "primary source inline": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "primary sources": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "printDistricts": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "promotion inline": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "qualifier": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "quickbar": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "quote without source": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "raw image": {
+   "existing": true,
+   "found_on": [
+    "en.wikisource.org"
+   ]
+  },
+  "refimprove": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "refimprove section": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "reflist": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "resolved": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "rhyme": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "routebox": {
+   "existing": true,
+   "found_on": [
+    "en.wikivoyage.org"
+   ]
+  },
+  "running header": {
+   "existing": true,
+   "found_on": [
+    "en.wikisource.org"
+   ]
+  },
+  "schooldis": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "self": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "self-published source": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "sense": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "sfnp": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "short description": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "sleep": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wikivoyage.org"
+   ]
+  },
+  "smaller": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "sources section": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "sport-stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "stub": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org"
+   ]
+  },
+  "t+": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "third-party": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "third-party inline": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "tone": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "trans-bottom": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "trans-mid": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "trans-top": {
+   "existing": true,
+   "found_on": [
+    "en.wiktionary.org"
+   ]
+  },
+  "under construction": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "unreferenced section": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "unreliable source?": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "unsigned": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "en.wikivoyage.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "unsigned2": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "en.wiktionary.org",
+    "en.wikisource.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "update": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "verification needed": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "verify source": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "weasel inline": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org"
+   ]
+  },
+  "when": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "meta.wikimedia.org",
+    "www.mediawiki.org"
+   ]
+  },
+  "where": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org"
+   ]
+  },
+  "withdrawn": {
+   "existing": true,
+   "found_on": [
+    "en.wikipedia.org",
+    "commons.wikimedia.org",
+    "meta.wikimedia.org"
+   ]
+  }
+ },
+ "user_agent": "HermesAgent/1.0 (https://en.wikipedia.org/wiki/User:Fuzheado) wais-audit/1.0",
+ "wikis": [
+  "en.wikipedia.org",
+  "commons.wikimedia.org",
+  "en.wiktionary.org",
+  "en.wikisource.org",
+  "en.wikivoyage.org",
+  "meta.wikimedia.org",
+  "www.mediawiki.org"
+ ]
+}

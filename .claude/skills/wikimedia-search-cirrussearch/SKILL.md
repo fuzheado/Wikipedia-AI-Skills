@@ -707,8 +707,8 @@ Don't search for common words alone — they'll be ignored. Combine with more sp
 ### 7. Search API Rate Limits
 
 Search is one of the most heavily used API endpoints. Respect these limits:
-- **Unauthenticated:** ~5 requests/second
-- **Bot/user-agent with contact:** ~50–100 requests/second (varies by wiki)
+- **Unauthenticated (compliant User-Agent):** 200 requests/minute gateway class (~3.3 req/s) — verified live 2026-12-17
+- **Authenticated (established account):** up to 2000 requests/minute gateway class; bot-flagged accounts and WMCS are exempt
 - **429 handling:** Implement exponential backoff using `Retry-After` header
 
 See **[wikipedia-error-handling](../wikipedia-error-handling/SKILL.md)** for complete rate limiting guidance.

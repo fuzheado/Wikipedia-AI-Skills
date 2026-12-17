@@ -1,0 +1,11 @@
+{
+ "generated_at": "2026-12-17T00:00:00Z",
+ "generator": "fixture",
+ "note": "mutation fixture",
+ "source": "fixture",
+ "user_agent": "fixture",
+ "wikis": [
+  "en.wikipedia.org"
+ ],
+ "templates": {}
+}

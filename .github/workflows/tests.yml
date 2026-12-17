@@ -32,7 +32,9 @@ jobs:
       - name: Install dependencies
         # requirements.txt = skill-asset deps; pytest/pyyaml/xlrd are test-only
         # (xlrd lets tests/test_pattypan.py read back the generated .xls)
-        run: python3 -m pip install -r requirements.txt pytest pyyaml xlrd
+        # pyflakes is needed by scripts/verify-python-lint.py, which the
+        # tests/test_verifier_integrity.py meta-test runs against the real repo.
+        run: python3 -m pip install -r requirements.txt pytest pyyaml xlrd pyflakes
 
       - name: Run test suite
         run: python3 -m pytest tests/ -q

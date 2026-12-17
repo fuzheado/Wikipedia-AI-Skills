@@ -8,7 +8,7 @@ skill_discovery_hints:
   - keywords: ["page structure", "article anatomy", "lead section", "first paragraph", "infobox", "categories", "navbox", "references", "templates"]
   - keywords: ["disambiguation", "disambiguation page", "DAB page", "ambiguous title", "disambig", "page type", "redirect"]
   - keywords: ["protection level", "page status", "edit protection", "semi-protected", "fully protected"]
-last_verified: 2026-06-10
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** The search examples below use the Action API. All requests must include a descriptive `User-Agent` header or they will be blocked with HTTP 403 or 429. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format.
@@ -302,7 +302,7 @@ Wikipedia uses padlock icons to indicate protection:
 | Icon | Level | Who Can Edit | Typical Reason |
 |------|-------|-------------|----------------|
 | None | Open | All users | Default |
-| 🛡️ Grey | Semi-protected | Autoconfirmed (4 days, 500 edits) | Persistent vandalism |
+| 🛡️ Grey | Semi-protected | Autoconfirmed (4 days, 10 edits) | Persistent vandalism |
 | 🔵 Blue | Extended confirmed | 30 days, 500 edits | Disputes, BLP concerns |
 | 🔴 Red | Full | Administrators only | Legal, edit wars |
 

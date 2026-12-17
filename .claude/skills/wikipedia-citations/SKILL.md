@@ -7,7 +7,7 @@ compatibility: opencode
 skill_discovery_hints:
   - keywords: ["citation", "reference", "cite web", "cite book", "CS1", "Wayback Machine"]
   - keywords: ["dead link", "archive URL", "bare URL", "Citoid", "DOI", "ISBN"]
-last_verified: 2026-11-16
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** API calls below need a descriptive `User-Agent` header.
@@ -50,8 +50,8 @@ English Wikipedia. Every template has required, recommended, and optional parame
 | `{{cite speech}}` | Speeches | `url`, `title`, `event`, `location`, `date`, `speaker` |
 | `{{cite tech report}}` | Technical reports | `url`, `title`, `institution`, `number`, `date` |
 | `{{cite court}}` | Court cases | `litigants`, `vol`, `reporter`, `opinion`, `court`, `date` |
-| `{{cite legislation}}` | Laws | `title`, `legislature`, `date` |
-| `{{cite web source}}` | Wikisource | `url`, `title`, `wslink` |
+| `{{cite act}}` | Laws | `title`, `legislature`, `date` |
+| `{{cite wikisource}}` | Wikisource | `url`, `title`, `wslink` |
 
 ### Common Parameters (Across All CS1 Templates)
 

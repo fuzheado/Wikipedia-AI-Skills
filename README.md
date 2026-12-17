@@ -353,6 +353,15 @@ cases must be either live-good or recorded as explicit, reviewable registry exce
 | Skill python lints clean — undefined names (F821), duplicate dict keys (F601) | pyflakes | `scripts/verify-python-lint.py` |
 | Skill shell parses — `bash -n`, plus ShellCheck errors when available | — (offline) | `scripts/verify-shell-lint.py` |
 | Skill scripts survive `--help` (no traceback on import/arg parsing) | — (executed) | `scripts/verify-script-smoke.py` |
+| Numeric claims (rate limits, caps, thresholds) match a sourced ledger | — (offline) | `scripts/verify-claims.py` |
+| The same constant is stated consistently across files | — (offline) | `scripts/verify-cross-file-consistency.py` |
+| `last_verified` dates are in the past and not older than the claims they cite | — (offline) | `scripts/verify-provenance.py` |
+| Phabricator task ids cited in the skills exist | snapshot | `scripts/verify-phabricator-ids.py` |
+| Wikitext template names cited in the skills exist | snapshot | `scripts/verify-wikitext-templates.py` |
+| Code reads JSON fields the API actually returns | snapshot | `scripts/verify-response-shapes.py` |
+| Tool versions cited are attributable and agree | — (offline) | `scripts/verify-version-claims.py` |
+| SQL names real replica tables and columns | snapshot | `scripts/verify-sql-schema.py` |
+| Snapshots and `last_verified` dates are not stale (hard failure) | — (offline) | `scripts/verify-governance.py` |
 | Script zero-argument guards (each in-scope script executed bare; network blocked) | — (executed) | `scripts/verify-script-guards.py` |
 | SQL semantics against the live replicas (opt-in; needs Toolforge credentials) | — (local only) | `scripts/verify-sql-live.py` |
 
@@ -372,6 +381,15 @@ python3 scripts/verify-doc-vs-script.py
 python3 scripts/verify-python-lint.py
 python3 scripts/verify-shell-lint.py
 python3 scripts/verify-script-smoke.py
+python3 scripts/verify-claims.py
+python3 scripts/verify-cross-file-consistency.py
+python3 scripts/verify-provenance.py
+python3 scripts/verify-phabricator-ids.py
+python3 scripts/verify-wikitext-templates.py
+python3 scripts/verify-response-shapes.py
+python3 scripts/verify-version-claims.py
+python3 scripts/verify-sql-schema.py
+python3 scripts/verify-governance.py
 python3 scripts/verify-script-guards.py
 ```
 

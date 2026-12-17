@@ -7,7 +7,7 @@ depends_on: [wikimedia-api-access, wikimedia-diffs]
 skill_discovery_hints:
   - keywords: ["edit history", "revision history", "page history", "user contributions", "rollback"]
   - keywords: ["revision ID", "undo", "edit summary", "minor edit", "mw-reverted"]
-last_verified: 2026-09-12
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** The history examples below use the Action API. All requests must include a descriptive `User-Agent` header or they will be blocked with HTTP 403 or 429. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns.
@@ -225,7 +225,7 @@ action=query&list=users&ususers=Username&usprop=groups&format=json
 ```
 If `groups` contains `"bot"`, the account is a bot.
 
-**User groups and edit permissions:** Autoconfirmed (4 days, 500 edits) → extended confirmed (30 days, 500 edits) → administrator (full delete/block/protect rights). Bot accounts' edits are hidden from recent changes by default.
+**User groups and edit permissions:** Autoconfirmed (4 days, 10 edits) → extended confirmed (30 days, 500 edits) → administrator (full delete/block/protect rights). Bot accounts' edits are hidden from recent changes by default.
 
 ---
 

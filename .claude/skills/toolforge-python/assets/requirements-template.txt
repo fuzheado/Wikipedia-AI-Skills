@@ -1,3 +1,5 @@
+# Pinned dependency versions — reviewed 2026-12-17 against PyPI
+# (kept in sync with SKILL.md; see the "requirements.txt" section)
 flask==3.1.0
 gunicorn==23.0.0
 requests==2.32.3

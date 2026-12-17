@@ -104,7 +104,7 @@ Bot passwords use the standard `action=login` API, **not** OAuth endpoints.
 
 | Auth Method | Anonymous | Logged In | Bot Flag |
 |-------------|-----------|-----------|----------|
-| No auth (read-only) | 500 req/s per IP | — | — |
+| No auth (read-only) | unidentified: 10 req/min; compliant UA only: 200 req/min | — | — |
 | `action=login` (user) | — | Standard user limit | — |
 | Bot password | — | Standard user limit | ✅ Higher limit |
 | OAuth (any version) | — | OAuth flag | ✅ Higher limit |
