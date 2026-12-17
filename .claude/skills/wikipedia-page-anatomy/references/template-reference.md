@@ -45,7 +45,7 @@
 | Template | Key Parameters |
 |----------|---------------|
 | `{{Infobox species}}` | `name`, `image`, `image_caption`, `status`, `status_system`, `status_ref`, `genus`, `species`, `authority`, `range_map`, `range_map_caption` |
-| `{{Infobox plant}}` | `name`, `image`, `image_caption`, `status`, `status_system`, `regnum`, `unranked_divisio`, `unranked_classis`, `unranked_ordo`, `familia`, `genus`, `species`, `binomial`, `binomial_authority`, `synonyms` |
+| `{{Taxobox}}` | `name`, `image`, `image_caption`, `status`, `status_system`, `regnum`, `unranked_divisio`, `unranked_classis`, `unranked_ordo`, `familia`, `genus`, `species`, `binomial`, `binomial_authority`, `synonyms` |
 
 ## Common Citation Templates
 

@@ -1,0 +1,255 @@
+{
+ "api_authenticated": false,
+ "generated_at": "2026-12-17T02:28:52Z",
+ "generator": "scripts/refresh-phabricator-snapshot.py",
+ "ids": {
+  "T12345": {
+   "http_status": 200,
+   "title": "Create &quot;annotation&quot; namespace on Hebrew Wikisource"
+  },
+  "T137918": {
+   "http_status": 200,
+   "title": "Test PageAssessements on test.wikipedia"
+  },
+  "T142056": {
+   "http_status": 200,
+   "title": "Test PageAssessements on English Wikivoyage"
+  },
+  "T146679": {
+   "http_status": 200,
+   "title": "Deploy PageAssessments to English Wikipedia"
+  },
+  "T153393": {
+   "http_status": 200,
+   "title": "Deploy PageAssessments to French wikipedia"
+  },
+  "T181107": {
+   "http_status": 200,
+   "title": "Deploy Reading Lists Service to production"
+  },
+  "T182351": {
+   "http_status": 200,
+   "title": "Make HTML dumps available"
+  },
+  "T184969": {
+   "http_status": 200,
+   "title": "Deploy PageAssessments to Turkish Wikipedia"
+  },
+  "T185023": {
+   "http_status": 200,
+   "title": "Deploy PageAssessments to Arabic Wikipedia"
+  },
+  "T191697": {
+   "http_status": 200,
+   "title": "Deploy PageAssessments to Hungarian Wikipedia"
+  },
+  "T194332": {
+   "http_status": 200,
+   "title": "[builds-api,components-api,webservice,jobs-api] Make Toolforge a proper platform as a service with push-to-deploy and build packs"
+  },
+  "T258590": {
+   "http_status": 200,
+   "title": "Change incorrect usage of HTTP to HTTPS for concept URIs on Commons"
+  },
+  "T263819": {
+   "http_status": 200,
+   "title": "[Intervention] Automatic topic subscriptions"
+  },
+  "T263820": {
+   "http_status": 200,
+   "title": "[Intervention] Manual topic subscriptions"
+  },
+  "T288840": {
+   "http_status": 200,
+   "title": "Migrate WikiWho service to VPS"
+  },
+  "T299417": {
+   "http_status": 200,
+   "title": "Normalize templatelinks table"
+  },
+  "T299947": {
+   "http_status": 200,
+   "title": "Normalize pagelinks table"
+  },
+  "T299951": {
+   "http_status": 200,
+   "title": "Normalize categorylinks table"
+  },
+  "T299953": {
+   "http_status": 200,
+   "title": "Normalize imagelinks table"
+  },
+  "T314041": {
+   "http_status": 200,
+   "title": "Drop old templatelinks columns and indexes"
+  },
+  "T325505": {
+   "http_status": 200,
+   "title": "[EPIC?] Standardize ProofreadPage namespace IDs across all Wikisources"
+  },
+  "T326387": {
+   "http_status": 200,
+   "title": "Deploy PageAssessments to Chinese Wikipedia"
+  },
+  "T328224": {
+   "http_status": 200,
+   "title": "Deploy PageAssessments to Nepali Wikipedia"
+  },
+  "T343131": {
+   "http_status": 200,
+   "title": "Commons database is growing way too fast"
+  },
+  "T346108": {
+   "http_status": 200,
+   "title": "[EPIC] IP Masking: StructuredDiscussions (Flow)/LiquidThreads Community discussion"
+  },
+  "T352010": {
+   "http_status": 200,
+   "title": "Gradually drop old pagelinks columns"
+  },
+  "T360589": {
+   "http_status": 200,
+   "title": "De-fragment thumbnail sizes in mediawiki"
+  },
+  "T376979": {
+   "http_status": 200,
+   "title": "Figure out the future of Wikimedia Commons Query Service (WCQS)"
+  },
+  "T388792": {
+   "http_status": 200,
+   "title": "Audit Growth maintained features: ensure compliance with standard thumbnail image sizes"
+  },
+  "T398709": {
+   "http_status": 200,
+   "title": "FY2025-26 WE 6.4.1: Move links tables of commons to a dedicated cluster"
+  },
+  "T400119": {
+   "http_status": 200,
+   "title": "Block traffic from user-agents not honoring our policy"
+  },
+  "T402647": {
+   "http_status": 200,
+   "title": "Launch new moderator homepage MVP"
+  },
+  "T402792": {
+   "http_status": 200,
+   "title": "Consider rate limiting non-standard thumbnail sizes"
+  },
+  "T402925": {
+   "http_status": 200,
+   "title": "Drop cl_to and cl_collation from categorylinks in wmf production"
+  },
+  "T404439": {
+   "http_status": 200,
+   "title": "Request a gerrit repository for the PersonalDashboard extension"
+  },
+  "T409297": {
+   "http_status": 200,
+   "title": "Phase 6: Offer Usability Improvements as default-on feature at English Wikipedia"
+  },
+  "T412971": {
+   "http_status": 200,
+   "title": "Propose a new set of standard thumbnail sizes"
+  },
+  "T414805": {
+   "http_status": 200,
+   "title": "FY 25/26 WE 5.4.10 Standard Thumbnail Sizes Only"
+  },
+  "T415145": {
+   "http_status": 200,
+   "title": "GSoC 2026: Bulk OCR Improvements"
+  },
+  "T417492": {
+   "http_status": 200,
+   "title": "Drop support for cl_to, cl_collation and il_to from wikireplicas"
+  },
+  "T418367": {
+   "http_status": 200,
+   "title": "Deploy Extension:PersonalDashboard to English Wikipedia"
+  },
+  "T419358": {
+   "http_status": 200,
+   "title": "[EPIC] Personal Dashboard + Homepage [FY26-27, Deepen Engagement 1.3]"
+  },
+  "T419770": {
+   "http_status": 200,
+   "title": "Intermittent errors from Wikidata reconciliation service (wikidata.reconci.link) used by OpenRefine"
+  },
+  "T420680": {
+   "http_status": 200,
+   "title": "[GSoC 2026 Proposal] Bulk OCR Improvements"
+  },
+  "T421415": {
+   "http_status": 200,
+   "title": "Set live configuration for Extension:PersonalDashboard on English Wikipedia"
+  },
+  "T421461": {
+   "http_status": 200,
+   "title": "Add &#039;iommu=pt&#039; kernel parameter on MI300x nodes for direct GPU-to-GPU communication (PCIe P2P)"
+  },
+  "T426749": {
+   "http_status": 200,
+   "title": "Access control for LiftWing LLM services exposed to external clients through REST Gateway"
+  },
+  "T427465": {
+   "http_status": 200,
+   "title": "Move thumbnail caching from upload cluster to text"
+  },
+  "T429597": {
+   "http_status": 200,
+   "title": "LLM observability"
+  },
+  "T430520": {
+   "http_status": 200,
+   "title": "epic: Require hCaptcha for API edits by December 1, 2026"
+  },
+  "T431136": {
+   "http_status": 200,
+   "title": "Enable vLLM Prometheus metrics for LiftWing LLM inference services"
+  },
+  "T431554": {
+   "http_status": 200,
+   "title": "vllm bench serve metrics explained"
+  },
+  "T431851": {
+   "http_status": 200,
+   "title": "Establish a benchmarking baseline for LiftWing LLM serving"
+  },
+  "T432860": {
+   "http_status": 200,
+   "title": "ST5.4.2 Toolforge Alerting System"
+  },
+  "T435979": {
+   "http_status": 200,
+   "title": "TemplateStyles should allow linking to thumb.wikimedia.org"
+  },
+  "T436892": {
+   "http_status": 200,
+   "title": "Host a tool-server on LiftWing"
+  },
+  "T439327": {
+   "http_status": 200,
+   "title": "Follow up with high priority publishers blocking citoid"
+  },
+  "T440223": {
+   "http_status": 200,
+   "title": "Deploy an open-weight decision model for classification use cases"
+  },
+  "T442971": {
+   "http_status": 200,
+   "title": "Update Citoid User-Agent to a current browser version"
+  },
+  "T66214": {
+   "http_status": 200,
+   "title": "Define an official thumb API"
+  },
+  "T74525": {
+   "http_status": 200,
+   "title": "harmonize Wikisource namespaces used by the ProofreadPage extension"
+  }
+ },
+ "method": "HTML fallback (maniphest.search requires auth; fetched https://phabricator.wikimedia.org/T<id>)",
+ "note": "Ground truth for T-ids cited in .claude/skills. Existence was verified live at generated_at; verify-phabricator-ids.py checks the docs against this snapshot offline.",
+ "source": "phabricator.wikimedia.org \u2014 maniphest.search when an api.token is available, else the public task page https://phabricator.wikimedia.org/T<id>",
+ "user_agent": "HermesAgent/1.0 (https://en.wikipedia.org/wiki/User:Fuzheado) wais-audit/1.0"
+}
