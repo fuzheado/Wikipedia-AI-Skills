@@ -42,21 +42,44 @@ class TestProofreadChecker(unittest.TestCase):
     @patch("ws_proofread_checker.requests.Session.get")
     def test_get_work_stats(self, mock_get):
         """Work stats should compute correct totals."""
-        mock_resp = MagicMock()
-        mock_resp.json.return_value = {
+        ns_resp = MagicMock()
+        ns_resp.json.return_value = {
+            "query": {"proofreadnamespaces": {"page": {"id": 104},
+                                              "index": {"id": 106}}}
+        }
+        pages_resp = MagicMock()
+        pages_resp.json.return_value = {
             "query": {
                 "pages": {
                     "100": {
                         "pageid": 100,
-                        "title": "Index:Test.djvu",
-                        "proofreadinfo": {
-                            "quality": {"1": 3, "2": 3, "3": 2, "4": 2, "5": 2}
-                        },
-                    }
+                        "title": "Page:Test.djvu/1",
+                        "proofread": {"quality": 4, "quality_text": "Validated"},
+                    },
+                    "101": {
+                        "pageid": 101,
+                        "title": "Page:Test.djvu/2",
+                        "proofread": {"quality": 4, "quality_text": "Validated"},
+                    },
+                    "102": {
+                        "pageid": 102,
+                        "title": "Page:Test.djvu/3",
+                        "proofread": {"quality": 3, "quality_text": "Proofread"},
+                    },
+                    "103": {
+                        "pageid": 103,
+                        "title": "Page:Test.djvu/4",
+                        "proofread": {"quality": 3, "quality_text": "Proofread"},
+                    },
+                    "104": {
+                        "pageid": 104,
+                        "title": "Page:Test.djvu/5",
+                        "proofread": {"quality": 3, "quality_text": "Proofread"},
+                    },
                 }
             }
         }
-        mock_get.return_value = mock_resp
+        mock_get.side_effect = [ns_resp, pages_resp]
 
         stats = self.checker.get_work_stats("Index:Test.djvu")
         self.assertEqual(stats["total"], 5)
@@ -65,13 +88,23 @@ class TestProofreadChecker(unittest.TestCase):
         self.assertEqual(stats["problematic"], 0)
         self.assertEqual(stats["without_text"], 0)
         self.assertAlmostEqual(stats["percent_done"], 100.0)
+        # the second call is the generator query over Page namespace 104
+        params = mock_get.call_args_list[1].kwargs["params"]
+        self.assertEqual(params["generator"], "allpages")
+        self.assertEqual(params["gapnamespace"], "104")
+        self.assertEqual(params["prop"], "proofread")
+        self.assertEqual(params["gapprefix"], "Test.djvu/")
 
     @patch("ws_proofread_checker.requests.Session.get")
     def test_get_work_stats_empty(self, mock_get):
         """Empty work should return zero stats."""
-        mock_resp = MagicMock()
-        mock_resp.json.return_value = {"query": {"pages": {"-1": {}}}}
-        mock_get.return_value = mock_resp
+        ns_resp = MagicMock()
+        ns_resp.json.return_value = {
+            "query": {"proofreadnamespaces": {"page": {"id": 104}}}
+        }
+        empty_resp = MagicMock()
+        empty_resp.json.return_value = {"query": {"pages": {}}}
+        mock_get.side_effect = [ns_resp, empty_resp]
 
         stats = self.checker.get_work_stats("Index:Nonexistent.djvu")
         self.assertEqual(stats["total"], 0)
@@ -92,8 +125,9 @@ class TestProofreadChecker(unittest.TestCase):
         """Progress summary should be a formatted string."""
         with patch.object(self.checker, "get_work_stats") as mock_stats:
             mock_stats.return_value = {
-                "total": 100, "without_text": 10, "problematic": 5,
-                "proofread": 40, "validated": 45, "percent_done": 85.0,
+                "total": 100, "without_text": 10, "not_proofread": 0,
+                "problematic": 5, "proofread": 40, "validated": 45,
+                "percent_done": 85.0,
             }
             summary = self.checker.get_progress_summary("Index:Test.djvu")
             self.assertIn("100 pages", summary)
@@ -103,9 +137,10 @@ class TestProofreadChecker(unittest.TestCase):
     def test_quality_labels(self):
         """Quality labels should be correct for all levels."""
         self.assertEqual(ProofreadChecker.QUALITY_LABELS[0], "Without text")
-        self.assertEqual(ProofreadChecker.QUALITY_LABELS[1], "Problematic")
-        self.assertEqual(ProofreadChecker.QUALITY_LABELS[2], "Proofread")
-        self.assertEqual(ProofreadChecker.QUALITY_LABELS[3], "Validated")
+        self.assertEqual(ProofreadChecker.QUALITY_LABELS[1], "Not proofread")
+        self.assertEqual(ProofreadChecker.QUALITY_LABELS[2], "Problematic")
+        self.assertEqual(ProofreadChecker.QUALITY_LABELS[3], "Proofread")
+        self.assertEqual(ProofreadChecker.QUALITY_LABELS[4], "Validated")
 
 
 # ── TextExtractor Tests ───────────────────────────────────────────────────
@@ -401,7 +436,8 @@ class TestSkillContent(unittest.TestCase):
 
     def test_ai_norms_documented(self):
         """The community's OCR/LLM norms belong in the skill, not just the endpoints."""
-        self.assertIn("pagequality", self.skill_text.lower() + self.reference.lower())
+        self.assertIn("proofread_page_quality_level",
+                      self.skill_text.lower() + self.reference.lower())
         self.assertIn("advisor", self.skill_text.lower() + self.reference.lower())
 
     def test_reference_has_namespace_table(self):
