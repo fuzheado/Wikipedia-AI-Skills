@@ -1,0 +1,16 @@
+{
+ "generated_at": "2026-12-17T00:00:00Z",
+ "generator": "fixture",
+ "note": "mutation fixture",
+ "sources": [],
+ "system_schemas": [
+  "information_schema"
+ ],
+ "tables": {
+  "page": [
+   "page_id",
+   "page_title",
+   "page_namespace"
+  ]
+ }
+}

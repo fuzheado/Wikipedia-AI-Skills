@@ -14,6 +14,14 @@ on:
       - 'scripts/wikidata-surface.json'
       - 'scripts/wiki-vocabulary.json'
       - 'scripts/liftwing-surface.json'
+      - 'scripts/claim-ledger.json'
+      - 'scripts/phabricator-snapshot.json'
+      - 'scripts/response-shapes.json'
+      - 'scripts/sql-schema.json'
+      - 'scripts/template-snapshot.json'
+      - 'scripts/governance-allow.txt'
+      - 'tests/verifier-mutations.json'
+      - 'tests/fixtures/**'
   workflow_dispatch:
 
 jobs:
@@ -52,6 +60,22 @@ jobs:
         run: python3 scripts/verify-sparql-v2.py
       - name: Documented script flags and env vars exist in the scripts
         run: python3 scripts/verify-doc-vs-script.py
+      - name: Numbers asserted in the skills match the claim ledger
+        run: python3 scripts/verify-claims.py
+      - name: The same constant agrees across files
+        run: python3 scripts/verify-cross-file-consistency.py
+      - name: last_verified dates are plausible and attributable
+        run: python3 scripts/verify-provenance.py
+      - name: Phabricator task ids cited in the skills exist
+        run: python3 scripts/verify-phabricator-ids.py
+      - name: Wikitext template names cited in the skills exist
+        run: python3 scripts/verify-wikitext-templates.py
+      - name: Code reads JSON fields the API actually returns
+        run: python3 scripts/verify-response-shapes.py
+      - name: Version claims are attributable and agree
+        run: python3 scripts/verify-version-claims.py
+      - name: SQL names real replica tables and columns
+        run: python3 scripts/verify-sql-schema.py
       - name: Install skill-asset dependencies
         # The guard step below executes every skill script with no arguments.
         # Without these deps (same set the tests job installs) 22 of 142 scripts
@@ -79,3 +103,5 @@ jobs:
         run: python3 scripts/verify-script-smoke.py
       - name: Skill scripts refuse to do work when invoked with no arguments
         run: python3 scripts/verify-script-guards.py
+      - name: Snapshots and last_verified dates are not stale
+        run: python3 scripts/verify-governance.py

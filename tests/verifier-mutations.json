@@ -2,147 +2,311 @@
   "_comment": "Mutation registry for scripts/verify-*.py. Every verifier must have an entry: a known-bad fixture under tests/fixtures/<verifier>/ that makes the verifier exit nonzero with `expected_message`, and a real-repo run that exits 0. `offline: false` is only for a verifier that genuinely cannot be exercised offline; it must carry a `reason` and the meta-test reports it instead of skipping silently. Placeholders: {fixture} = tests/fixtures/<verifier-stem>, {repo} = repository root.",
   "verifiers": {
     "verify-api.py": {
-      "fixture": "tests/fixtures/verify-api",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "unknown query prop=revisons",
+      "fixture": "tests/fixtures/verify-api",
+      "offline": true
+    },
+    "verify-claims.py": {
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills",
+        "--ledger",
+        "scripts/claim-ledger.json"
+      ],
+      "expected_exit": "nonzero",
+      "expected_message": "qwen38_context_window: found 32,768 tokens, expected 262144",
+      "fixture": "tests/fixtures/verify-claims",
       "offline": true
     },
     "verify-commands.py": {
-      "fixture": "tests/fixtures/verify-commands",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "unknown subcommand of toolforge",
+      "fixture": "tests/fixtures/verify-commands",
+      "offline": true
+    },
+    "verify-cross-file-consistency.py": {
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
+      "expected_exit": "nonzero",
+      "expected_message": "autoconfirmed-threshold",
+      "fixture": "tests/fixtures/verify-cross-file-consistency",
       "offline": true
     },
     "verify-doc-vs-script.py": {
-      "fixture": "tests/fixtures/verify-doc-vs-script",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "documented flag is not accepted by the script",
+      "fixture": "tests/fixtures/verify-doc-vs-script",
       "offline": true
     },
     "verify-freshness.py": {
-      "fixture": "tests/fixtures/verify-freshness",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "days old (>365)",
+      "fixture": "tests/fixtures/verify-freshness",
       "offline": true
     },
     "verify-governance.py": {
-      "fixture": "tests/fixtures/verify-governance",
-      "args": ["--skills-dir", "{fixture}/.claude/skills", "--scripts-dir", "{fixture}/scripts", "--allow-file", "{fixture}/scripts/governance-allow.txt"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills",
+        "--scripts-dir",
+        "{fixture}/scripts"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "stale snapshot",
+      "fixture": "tests/fixtures/verify-governance",
       "offline": true
     },
     "verify-liftwing-models.py": {
-      "fixture": "tests/fixtures/verify-liftwing-models",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "not in liftwing-surface",
+      "fixture": "tests/fixtures/verify-liftwing-models",
       "offline": true
     },
     "verify-links.py": {
-      "fixture": "tests/fixtures/verify-links",
-      "args": ["--skills-dir", "{fixture}/.claude/skills", "--no-url-registry"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills",
+        "--no-url-registry"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "broken local reference",
+      "fixture": "tests/fixtures/verify-links",
       "offline": true
     },
     "verify-markdown-structure.py": {
-      "fixture": "tests/fixtures/verify-markdown-structure",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "unclosed code fence",
+      "fixture": "tests/fixtures/verify-markdown-structure",
       "offline": true
     },
     "verify-mul-labels.py": {
-      "fixture": "tests/fixtures/verify-mul-labels",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "SPARQL label service without mul",
+      "fixture": "tests/fixtures/verify-mul-labels",
+      "offline": true
+    },
+    "verify-phabricator-ids.py": {
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills",
+        "--snapshot",
+        "{fixture}/scripts/phabricator-snapshot.json"
+      ],
+      "expected_exit": "nonzero",
+      "expected_message": "T999999999",
+      "fixture": "tests/fixtures/verify-phabricator-ids",
+      "offline": true
+    },
+    "verify-provenance.py": {
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills",
+        "--today",
+        "2026-12-17"
+      ],
+      "expected_exit": "nonzero",
+      "expected_message": "last_verified 2099-01-01 is in the future",
+      "fixture": "tests/fixtures/verify-provenance",
       "offline": true
     },
     "verify-python-lint.py": {
-      "fixture": "tests/fixtures/verify-python-lint",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "F821",
-      "offline": true,
-      "note": "needs pyflakes in the test interpreter; the meta-test asserts F821 specifically so a missing-pyflakes exit 2 cannot masquerade as a passing mutation test."
+      "fixture": "tests/fixtures/verify-python-lint",
+      "note": "needs pyflakes in the test interpreter; the meta-test asserts F821 specifically so a missing-pyflakes exit 2 cannot masquerade as a passing mutation test.",
+      "offline": true
     },
     "verify-python-syntax.py": {
-      "fixture": "tests/fixtures/verify-python-syntax",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "SyntaxError",
+      "fixture": "tests/fixtures/verify-python-syntax",
+      "offline": true
+    },
+    "verify-response-shapes.py": {
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills",
+        "--snapshot",
+        "{fixture}/scripts/response-shapes.json"
+      ],
+      "expected_exit": "nonzero",
+      "expected_message": "query.pagetriagelist.pages",
+      "fixture": "tests/fixtures/verify-response-shapes",
       "offline": true
     },
     "verify-rest-enums.py": {
-      "fixture": "tests/fixtures/verify-rest-enums",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "unknown endpoint",
-      "offline": true,
-      "note": "reads the checked-in scripts/rest-surface.json snapshot; no network."
+      "fixture": "tests/fixtures/verify-rest-enums",
+      "note": "reads the checked-in scripts/rest-surface.json snapshot; no network.",
+      "offline": true
     },
     "verify-script-guards.py": {
-      "fixture": "tests/fixtures/verify-script-guards",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "no zero-argument guard",
+      "fixture": "tests/fixtures/verify-script-guards",
       "offline": true
     },
     "verify-script-smoke.py": {
-      "fixture": "tests/fixtures/verify-script-smoke",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "traceback on --help",
+      "fixture": "tests/fixtures/verify-script-smoke",
       "offline": true
     },
     "verify-shell-lint.py": {
-      "fixture": "tests/fixtures/verify-shell-lint",
-      "args": ["--skills-dir", "{fixture}/.claude/skills", "--no-shellcheck"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills",
+        "--no-shellcheck"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "bash -n",
+      "fixture": "tests/fixtures/verify-shell-lint",
       "offline": true
     },
     "verify-snippets.py": {
-      "fixture": "tests/fixtures/verify-snippets",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "python syntax error",
+      "fixture": "tests/fixtures/verify-snippets",
       "offline": true
     },
     "verify-sparql-v2.py": {
-      "fixture": "tests/fixtures/verify-sparql-v2",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "wikibase:mwapi",
+      "fixture": "tests/fixtures/verify-sparql-v2",
       "offline": true
     },
     "verify-sql-live.py": {
-      "fixture": "tests/fixtures/verify-sql-live",
-      "args": ["--skills-dir", "{fixture}/.claude/skills", "--host", "127.0.0.1", "--port-enwiki", "1"],
-      "env": {"PYTHONPATH": "{fixture}/stubs", "TOOLFORGE_SQL_USER": "uFixtures", "TOOLFORGE_SQL_PASSWORD": "fixture"},
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills",
+        "--host",
+        "127.0.0.1",
+        "--port-enwiki",
+        "1"
+      ],
+      "env": {
+        "PYTHONPATH": "{fixture}/stubs",
+        "TOOLFORGE_SQL_PASSWORD": "fixture",
+        "TOOLFORGE_SQL_USER": "uFixtures"
+      },
       "expected_exit": "nonzero",
       "expected_message": "cannot connect to enwiki_p",
-      "offline": true,
-      "note": "offline stub pymysql driver (fixture stubs dir) plus dummy credentials exercise SQL extraction and the connection-failure path; schema/column validation of real SQL still requires live replicas and is not claimed by this fixture."
+      "fixture": "tests/fixtures/verify-sql-live",
+      "note": "offline stub pymysql driver (fixture stubs dir) plus dummy credentials exercise SQL extraction and the connection-failure path; schema/column validation of real SQL still requires live replicas and is not claimed by this fixture.",
+      "offline": true
+    },
+    "verify-sql-schema.py": {
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills",
+        "--snapshot",
+        "{fixture}/scripts/sql-schema.json"
+      ],
+      "expected_exit": "nonzero",
+      "expected_message": "totally_fake_table",
+      "fixture": "tests/fixtures/verify-sql-schema",
+      "offline": true
+    },
+    "verify-version-claims.py": {
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
+      "expected_exit": "nonzero",
+      "expected_message": "pywikibot==99.9.0",
+      "fixture": "tests/fixtures/verify-version-claims",
+      "offline": true
     },
     "verify-wiki-vocabulary.py": {
-      "fixture": "tests/fixtures/verify-wiki-vocabulary",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "unknown language code",
+      "fixture": "tests/fixtures/verify-wiki-vocabulary",
       "offline": true
     },
     "verify-wikidata-ids.py": {
-      "fixture": "tests/fixtures/verify-wikidata-ids",
-      "args": ["--skills-dir", "{fixture}/.claude/skills"],
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills"
+      ],
       "expected_exit": "nonzero",
       "expected_message": "not in wikidata-surface",
+      "fixture": "tests/fixtures/verify-wikidata-ids",
+      "offline": true
+    },
+    "verify-wikitext-templates.py": {
+      "args": [
+        "--skills-dir",
+        "{fixture}/.claude/skills",
+        "--snapshot",
+        "{fixture}/scripts/template-snapshot.json"
+      ],
+      "expected_exit": "nonzero",
+      "expected_message": "Phantombox",
+      "fixture": "tests/fixtures/verify-wikitext-templates",
       "offline": true
     }
   }

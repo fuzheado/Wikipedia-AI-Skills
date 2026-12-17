@@ -1,0 +1,10 @@
+{
+ "generated_at": "2026-12-17T00:00:00Z",
+ "generator": "fixture",
+ "method": "fixture",
+ "api_authenticated": false,
+ "source": "fixture",
+ "user_agent": "fixture",
+ "note": "mutation fixture: no tasks recorded",
+ "ids": {}
+}

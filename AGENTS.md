@@ -102,7 +102,11 @@ For new or changed skills (`.claude/skills/<name>/`):
   && python3 scripts/verify-python-syntax.py && python3 scripts/verify-markdown-structure.py \
   && python3 scripts/verify-doc-vs-script.py && python3 scripts/verify-python-lint.py \
   && python3 scripts/verify-shell-lint.py && python3 scripts/verify-script-smoke.py \
-  && python3 scripts/verify-script-guards.py`
+  && python3 scripts/verify-claims.py && python3 scripts/verify-cross-file-consistency.py \
+  && python3 scripts/verify-provenance.py && python3 scripts/verify-phabricator-ids.py \
+  && python3 scripts/verify-wikitext-templates.py && python3 scripts/verify-response-shapes.py \
+  && python3 scripts/verify-version-claims.py && python3 scripts/verify-sql-schema.py \
+  && python3 scripts/verify-governance.py && python3 scripts/verify-script-guards.py`
 
   `verify-sparql-v2.py` matters when you touch SPARQL: the Wikidata Query Service is
   moving from Blazegraph (v1) to QLever (v2). Both serve until June 2027 and v1 may
