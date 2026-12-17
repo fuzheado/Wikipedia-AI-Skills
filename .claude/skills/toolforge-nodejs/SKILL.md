@@ -13,7 +13,7 @@ skill_discovery_hints:
   - keywords: ["Toolforge logs", "kubectl logs", "webservice logs", "debug", "tail logs", "toolforge debug"]
   - keywords: ["Node streaming", "buffer", "readFile", "createReadStream", "Pannellum", "XHR", "WebGL"]
   - keywords: ["Toolforge cron", "node job", "scheduled task", "cron node", "batch job"]
-last_verified: 2026-10-14
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **Prerequisites:** This skill assumes you have a Toolforge account and can SSH in. See **[wikimedia-toolforge](../wikimedia-toolforge/SKILL.md)** for account setup, tool creation, and basic SSH configuration.

@@ -9,7 +9,7 @@ skill_discovery_hints:
   - keywords: ["person category", "occupation category", "people by occupation", "surname index"]
   - keywords: ["Catapult", "Wikidata to Commons", "category from Wikidata", "P106 category"]
   - keywords: ["the Netherlands", "definite article", "country category", "category naming"]
-last_verified: 2026-09-29
+last_verified: 2026-12-17
 ---
 
 > ?? **User-Agent required:** All API calls below hit Wikimedia endpoints. Requests without a descriptive `User-Agent` are blocked with HTTP 403/429. See **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)**.
