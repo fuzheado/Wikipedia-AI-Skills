@@ -24,6 +24,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 
 UA = ("Wikipedia-AI-Skills/1.0 (https://github.com/fuzheado/Wikipedia-AI-Skills) "
       "refresh-rest-surface")
@@ -92,6 +93,7 @@ def json_get(url, tries=3):
 def main():
     out = {
         "generated_by": "scripts/refresh-rest-surface.py",
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "note": ("Paths come from the live OpenAPI/REST specs; parameter values are probed "
                  "live. A value listed under 'invalid' returns 400/404 and must never be "
                  "presented in a skill as usable."),

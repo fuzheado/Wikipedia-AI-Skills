@@ -1,5 +1,6 @@
 {
  "generated_by": "scripts/refresh-rest-surface.py",
+ "generated_at": "2026-10-03T17:47:27Z",
  "note": "Paths come from the live OpenAPI/REST specs; parameter values are probed live. A value listed under 'invalid' returns 400/404 and must never be presented in a skill as usable.",
  "paths": [
   "/metrics/pageviews/legacy/pagecounts/aggregate/{project}/{access-site}/{granularity}/{start}/{end}",
