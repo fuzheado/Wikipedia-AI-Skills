@@ -29,6 +29,7 @@ Usage:
 
 import os
 import secrets
+import sys
 import time
 from typing import Optional
 from urllib.parse import urlencode
@@ -379,9 +380,11 @@ def main():
     import argparse
 
     parser = argparse.ArgumentParser(description="Test Wikimedia OAuth 2.0 client")
-    parser.add_argument("--client-id", envvar="OAUTH_CLIENT_ID",
+    # argparse has no `envvar` option (it is a click/typer feature); the
+    # environment fallback is applied after parsing, below.
+    parser.add_argument("--client-id",
                         help="OAuth consumer key (or set OAUTH_CLIENT_ID)")
-    parser.add_argument("--client-secret", envvar="OAUTH_CLIENT_SECRET",
+    parser.add_argument("--client-secret",
                         help="OAuth consumer secret (or set OAUTH_CLIENT_SECRET)")
     parser.add_argument("--test", action="store_true",
                         help="Test owner-only token fetch and profile")
@@ -400,6 +403,7 @@ def main():
 
     client = WikimediaOAuth2Client(client_id, client_secret)
 
+    token = None
     if args.test:
         print("Testing owner-only token fetch...")
         try:
