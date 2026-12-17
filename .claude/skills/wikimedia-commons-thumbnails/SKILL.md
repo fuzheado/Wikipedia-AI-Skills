@@ -76,7 +76,7 @@ deployed 2026-08-27).
 > ⚡ **This skill is about the rendering pipeline only.** For file-type-specific concerns (SVG editing, PDF Wikisource integration, audio/video transcoding), see the dedicated skills cross-referenced below.
 >
 > 💡 **Quickest thumbnail from just a filename:** Skip hash-path computation and
-> extra API calls — use `Special:FilePath` instead. See [Section 0](#0-the-easiest-way-special-filepath).
+> extra API calls — use `Special:FilePath` instead. See [Section 0](#0-the-easiest-way-specialfilepath).
 
 
 

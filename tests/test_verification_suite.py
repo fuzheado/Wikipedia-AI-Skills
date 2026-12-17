@@ -768,3 +768,89 @@ def test_snippets_sparql_ignores_braces_in_strings_and_comments(tmp_path):
 def test_snippets_skips_templated_sparql(tmp_path):
     d = make_skill(tmp_path, "```sparql\nSELECT ?item WHERE { ?item schema:isPartOf <https://{lang}.wikisource.org/> }\n```\n")
     assert snippets.scan_file(d / "SKILL.md") == []
+
+
+# ---------------------------------------------------------------------------
+# verify-python-syntax (a .py asset that does not compile)
+# ---------------------------------------------------------------------------
+
+py_syntax = load("verify-python-syntax")
+
+
+def test_python_syntax_clean_on_real_repo():
+    violations, checked, exempted = py_syntax.check(SKILLS)
+    assert checked > 50, checked
+    assert violations == [], violations
+    assert len(exempted) == 2, exempted
+
+
+def test_python_syntax_flags_indentation_error(tmp_path):
+    d = tmp_path / "skills" / "demo"
+    (d / "assets").mkdir(parents=True)
+    (d / "assets" / "broken.py").write_text(
+        "def f():\n    x = {\"a\": 1}\n        y = 2\n")
+    violations, checked, _ = py_syntax.check(tmp_path / "skills")
+    assert checked == 1
+    assert [v["rule"] for v in violations] == ["IndentationError"]
+
+
+def test_python_syntax_accepts_prose_template_exempt(tmp_path):
+    d = tmp_path / "skills" / "toolforge-python" / "assets"
+    d.mkdir(parents=True)
+    (d / "cron-template.py").write_text("# prose template\n\nCopy this file.\n```bash\nx\n```\n")
+    violations, checked, exempted = py_syntax.check(tmp_path / "skills")
+    assert violations == [] and checked == 0
+    assert exempted == ["toolforge-python/assets/cron-template.py"]
+
+
+# ---------------------------------------------------------------------------
+# verify-markdown-structure (duplicated block, unclosed fence, dead anchor)
+# ---------------------------------------------------------------------------
+
+md_struct = load("verify-markdown-structure")
+
+
+def test_markdown_structure_clean_on_real_repo():
+    violations, _, n = md_struct.scan(SKILLS)
+    assert n > 100, n
+    assert violations == [], [f"{v['file']}:{v['line']} {v['rule']}" for v in violations]
+
+
+def _md(tmp_path, body):
+    d = tmp_path / "skills" / "demo"
+    d.mkdir(parents=True)
+    (d / "SKILL.md").write_text(body)
+    return tmp_path / "skills"
+
+
+def test_markdown_structure_flags_duplicated_block(tmp_path):
+    block = "This paragraph was inserted twice by an eager patch. " * 12
+    skills = _md(tmp_path, f"# Title\n\n{block}\n\n## Next\n\n{block}\n")
+    violations, _, _ = md_struct.scan(skills)
+    assert [v["rule"] for v in violations] == ["duplicated block"]
+
+
+def test_markdown_structure_allows_marked_duplicate(tmp_path):
+    block = "Deliberately repeated table row for two models. " * 12
+    body = (f"# Title\n\n<!-- duplicate-ok: same table for two models -->\n{block}\n\n"
+            f"## Next\n\n{block}\n")
+    violations, _, _ = md_struct.scan(_md(tmp_path, body))
+    assert violations == []
+
+
+def test_markdown_structure_flags_unclosed_fence(tmp_path):
+    skills = _md(tmp_path, "# Title\n\n```python\nprint(1)\n")
+    violations, _, _ = md_struct.scan(skills)
+    assert [v["rule"] for v in violations] == ["unclosed code fence"]
+
+
+def test_markdown_structure_flags_dead_anchor(tmp_path):
+    skills = _md(tmp_path, "# Title\n\n## Installation & Setup\n\nSee [setup](#installation-setup).\n")
+    violations, _, _ = md_struct.scan(skills)
+    assert [v["rule"] for v in violations] == ["dead anchor"]
+
+
+def test_markdown_structure_accepts_github_double_hyphen(tmp_path):
+    skills = _md(tmp_path, "# Title\n\n## Installation & Setup\n\nSee [setup](#installation--setup).\n")
+    violations, _, _ = md_struct.scan(skills)
+    assert violations == []

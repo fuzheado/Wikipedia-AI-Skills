@@ -58,5 +58,9 @@ jobs:
         # requirements.txt (it belongs to the pywikibot skill) but one guarded
         # script imports it.
         run: python3 -m pip install -r requirements.txt pywikibot
+      - name: Every skill .py compiles
+        run: python3 scripts/verify-python-syntax.py
+      - name: Markdown structure (duplicated blocks, unclosed fences, dead anchors)
+        run: python3 scripts/verify-markdown-structure.py
       - name: Skill scripts refuse to do work when invoked with no arguments
         run: python3 scripts/verify-script-guards.py

@@ -107,7 +107,7 @@ and not in Studio ([`references/clef-flash-decision-models.md`](references/clef-
 |---|---|---|---|
 | `llm-qwen3-14b` | [Qwen3-14B-FP8](https://huggingface.co/Qwen/Qwen3-14B-FP8) | 16K tokens | 14B general-purpose chat model; good default |
 | `llm-qwen36-27b` | [Qwen3.6-27B-FP8](https://huggingface.co/Qwen/Qwen3.6-27B-FP8) | 32K tokens | 27B chat model; previously largest public model; still works |
-| `llm-qwen38-27b` | [Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) | 32K tokens | Newer 27B public model; Wikitech says "same as qwen3.6" |
+| `llm-qwen38-27b` | [Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) | **262,144** tokens (Wikitech, 2026-11-27); 32,768 until then | Newer 27B public model; the context length was raised after the 2026-10-16 probe that measured a 32K ceiling |
 
 The public Wikitech table also lists `llm-gpt-oss-safeguard-20b` (OpenAI gpt-oss-safeguard, ~20B MoE, 16K context, 2 GPUs TP) as a public safeguard/policy-violation classifier. **Its OpenAI chat route does not work** — HTTP 404 on 2026-10-07 and re-confirmed 2026-10-16 — but it is reachable on the KServe route: `POST …/llm-gpt-oss-safeguard-20b:predict` with `{"messages": [{"role": "user", "content": "…"}]}` returns HTTP 200 in 1.4–2.2 s with `{"reasoning": …, "verdict": …}` (verified 2026-10-16). Use `:predict`, not an OpenAI client, and treat it as a classifier rather than a chat model.
 
