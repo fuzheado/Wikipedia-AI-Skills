@@ -10,7 +10,7 @@ Usage:
     fetcher = WikidataLabelFetcher()
 
     # Fetch labels for a single entity
-    labels = fetcher.get_labels("Q937", languages=["en", "fr"])
+    labels = fetcher.get_labels("Q937", languages=["en", "fr", "mul"])
     # → {"en": "Albert Einstein", "fr": "Albert Einstein"}
 
     # Fetch with fallback (gets best available language)

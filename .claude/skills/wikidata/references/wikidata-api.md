@@ -63,7 +63,7 @@ same shape (`?query=…`, `format=json`), so migrating is a URL change plus a qu
 | `wikibase:decodeURI()` | **not supported** | decode outside SPARQL |
 | `bd:slice`, `bd:sample`, GAS, `hint:*` | not supported / ignored | subqueries, `LIMIT`+`OFFSET`, QLever path search |
 | `"YYYY-MM-DD"^^xsd:dateTime` | **silently matches nothing** | `"YYYY-MM-DDT00:00:00"^^xsd:date` |
-| `"PnD"^^xsd:duration` | not supported | `xsd:dayTimeDuration` |
+| `"PnD"^^xsd:duration` | not supported | `xsd:dayTimeDuration` | <!-- sparql-v2-allow (documents the v1 trap; rewrite is in the next cell) -->
 | `application/x-binary-rdf-results-table` | 500, not 406 | request `application/sparql-results+json` |
 
 Measured on the live endpoints 2026-11-30: the date-literal row is the dangerous one — v1 returned

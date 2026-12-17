@@ -172,10 +172,12 @@ test_endpoint \
 # ══════════════════════════════════════════════
 echo ""
 echo -e "${CYAN}📊 Pageviews API${NC}"
-pv_date=$(date -v-3d +%Y/%m/%d 2>/dev/null || date -d '3 days ago' +%Y/%m/%d 2>/dev/null || echo "2026/05/20")
+pv_year=$(date -v-3d +%Y 2>/dev/null || date -d '3 days ago' +%Y 2>/dev/null || echo "2026")
+pv_month=$(date -v-3d +%m 2>/dev/null || date -d '3 days ago' +%m 2>/dev/null || echo "05")
+pv_day=$(date -v-3d +%d 2>/dev/null || date -d '3 days ago' +%d 2>/dev/null || echo "20")
 test_endpoint \
     "Pageviews (top articles)" \
-    "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/${pv_date}" \
+    "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/${pv_year}/${pv_month}/${pv_day}" \
     '"articles"'
 
 # ══════════════════════════════════════════════

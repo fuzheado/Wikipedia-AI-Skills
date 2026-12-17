@@ -183,6 +183,7 @@ def cmd_inspect(session, csrf, args):
             "action": "wbgetentities",
             "ids": m_id,
             "props": "labels|claims",
+            # No languages= filter: the response includes `mul` default captions too.
             "format": "json",
         },
     )

@@ -102,6 +102,7 @@ for ((i=0; i<TOTAL; i+=BATCH_SIZE)); do
         M_IDS="${M_IDS}${M_IDS:+,}M${pid}"
     done
 
+    # No languages= filter: all labels, including `mul` defaults, are returned.
     RESP=$(curl -s -G "$API" \
         -d "action=wbgetentities" -d "props=labels|claims" \
         --data-urlencode "ids=$M_IDS" -d "format=json" \

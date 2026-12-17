@@ -9,7 +9,7 @@ skill_discovery_hints:
   - keywords: ["depicts", "P180", "schema:url", "schema:contentUrl", "image grid", "commons-query"]
   - keywords: ["federated query Commons", "Commons Wikidata federation", "cross-project SPARQL"]
   - keywords: ["file metadata", "copyright SPARQL", "license SPARQL", "media dimensions", "camera data"]
-last_verified: 2026-12-15
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** All HTTP requests to Wikimedia endpoints need a descriptive `User-Agent` header. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns. Requests without a proper User-Agent will be blocked with HTTP 403.
@@ -99,7 +99,7 @@ BIND(URI(CONCAT("http://commons.wikimedia.org/entity/M", ?pageid)) AS ?file)
 | Get file dimensions | `?file schema:width ?w ; schema:height ?h .` | Both |
 | Find files by camera model | `?file wdt:P4082 wd:Q64955 .` (Canon EOS 5D) | Both |
 | Federated: file depicts + Wikidata label | `SERVICE <https://query.wikidata.org/sparql> { ... }` | Both |
-| Files in a Commons category | Action API `list=categorymembers` → `VALUES ?file { <…/entity/M…> }` (or `SERVICE wikibase:mwapi`, **Blazegraph only**) | v1 / WCQS; **not on QLever** |
+| Files in a Commons category | Action API `list=categorymembers` → `VALUES ?file { <…/entity/M…> }` (or `SERVICE wikibase:mwapi`, **Blazegraph only**) | v1 / WCQS; **not on QLever** | <!-- sparql-v2-allow (documented as Blazegraph-only in the same row) -->
 | Count files by file type | `SELECT ?encoding (COUNT(*) AS ?total) { ?file schema:encodingFormat ?encoding . } GROUP BY ?encoding` | Both |
 | Find files with point-of-view coordinates | `?file wdt:P1259 ?coords .` (Map view) | Both |
 
