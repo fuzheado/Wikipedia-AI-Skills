@@ -61,7 +61,12 @@ jobs:
         # script imports it.
         # pyflakes is needed by verify-python-lint.py (F821/F601); shellcheck-py lets
         # verify-shell-lint.py report ShellCheck findings instead of only bash -n.
-        run: python3 -m pip install -r requirements.txt pywikibot pyflakes shellcheck-py
+        # The rest are skill-asset deps the verify job installs so verify-script-smoke
+        # and verify-script-guards actually exercise these scripts instead of skipping
+        # them: two --help defects (flask-oauth2-app.py, app-template.py) only showed
+        # up once flask was importable.
+        run: python3 -m pip install -r requirements.txt pywikibot pyflakes shellcheck-py \
+          flask aiohttp python-dotenv beautifulsoup4 pandas
       - name: Every skill .py compiles
         run: python3 scripts/verify-python-syntax.py
       - name: Markdown structure (duplicated blocks, unclosed fences, dead anchors)
