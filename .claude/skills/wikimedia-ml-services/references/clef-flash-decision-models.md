@@ -1,4 +1,4 @@
-# Decision models on Lift Wing — `llm-clef-flash` (`:predict` only)
+# Decision models on Lift Wing — `llm-clef-flash` (`:predict` only) and `llm-clef-omni` (`/openai/v1/systemone` only)
 
 The LLM chat route is not the only LLM-shaped service on the platform. Wikitech now
 documents a third kind of deployment, *"Public — Task Specific models (public API, not in
@@ -72,8 +72,15 @@ and does not appear in LiftWing Studio. Wikitech places it in the public API tie
 - `{"error":"Question 'a' is a choice and needs 'criteria' as a mapping of at least two options."}`
 
 A web request for "no `state`" can transiently return `503 upstream connect error …` (observed
-once, 2026-10-16); retry once before treating it as a payload problem — the deterministic answer
-is the 400 above.
+once, 2026-10-16). Treat it as a payload problem only after the wait below — the deterministic
+answer for a missing `state` is the **400** `Invalid payload format. Must contain a 'state'
+field.` (re-probed 2026-12-19).
+
+**On any 5xx, pause for at least 15 minutes** — Wikimedia's
+[robot policy](https://wikitech.wikimedia.org/wiki/Robot_policy), *Rules for other resources*:
+"Pause crawling for at least 15 minutes if you receive a 5xx status code." That section is
+addressed to crawlers of other resources rather than to the API rules, so applying it here is a
+conservative reading; it supersedes the earlier "retry once after a 503" advice in this file.
 
 ## Measured behaviour
 
@@ -123,14 +130,26 @@ needed, **refuse the call and report the wait** — never shorten it silently.
 
 ## Why it looks like this (serving internals)
 
-Served by a KServe Python model-server on Hugging Face `transformers`, **not vLLM**
-(`src/models/decision_models/clef/model.py` in
-`wikimedia/machinelearning-liftwing-inference-services`), which is why there is no
-OpenAI-compatible route and no context window in the chat-completion sense: the server truncates
-via `encode_record` at 16,384 tokens and refuses a `state` longer than 60,000 characters.
-Wikitech: "9B multimodal decision model. At the moment is using HF backend (no vllm). Only
-supports `:predict` endpoint for now." Deployment trail: Phabricator T440223 (2026-10-07 /
-2026-10-09).
+**Backend changed on 2026-12-18: now vLLM, no longer Hugging Face `transformers`.**
+Deployment-charts commit `51e556bd6` — "ml-services: update llm-clef-flash isvc to model-server
+that uses vLLM 0.32" — so the 640 px image cap, the timings (0.14–0.16 s warm) and the
+question/image caps above were all measured on the **pre-move** backend and should be re-checked
+before being quoted as current. The values file still describes the split as "vLLM runs the Qwen
+backbone; the clef joint schema head runs in torch."
+
+What has **not** changed: it is still `:predict`-only (no OpenAI route — chat still 404 on
+2026-12-19), still the 16,384-token truncation via `encode_record`, and it still refuses a
+`state` longer than 60,000 characters. Wikitech's old wording ("At the moment is using HF
+backend (no vllm) … Only supports `:predict` endpoint for now") is superseded. Deployment trail:
+Phabricator T440223 (2026-10-07 / 2026-10-09), commit `51e556bd6` (2026-12-18).
+
+**Sibling model: `llm-clef-omni`** (Wikitech rev 2495017, 2026-12-17) — a second public
+decision model, 65,536-token context, text + images, served natively by vLLM 0.32, and reachable
+**only** on `POST …/models/llm-clef-omni/openai/v1/systemone` (fields `model`, `state`,
+`questions`). No chat completions, and `:predict` → 404 (probed 2026-12-19). Caps: at most 64
+questions per request, 26 options per `choice`, 10 levels per `score`; above them the server
+returns 400 before inference.
+Note that `systemone` is generic to the LLMInferenceService class, not exclusive to this model: a real call on 2026-12-19 returned a `structured_decision` from `llm-qwen3-14b` too. Use the route, and verify the answer semantics on your own data.
 
 ## Using decision models well
 

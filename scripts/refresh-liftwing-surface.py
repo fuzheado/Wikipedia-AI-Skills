@@ -7,11 +7,23 @@ LiftWing has no public model-list endpoint and its OpenAPI spec is incomplete
 
   * POST /models/<id>:predict with `{}` — an existing model answers 400/422/500
     (validation / runtime), a missing one answers 404
-  * GET  /models/<id>/openai/v1/chat/completions — 405 when the model serves
-    chat, 404 otherwise
+  * POST /models/<id>/openai/v1/chat/completions with `{}` — 400 (validation)
+    when the route is served, 404 when it is not. A GET is useless here: the
+    gateway answers 405 for /openai/v1/* on any LLMInferenceService model, so
+    405 does not prove a specific route exists (measured 2026-12-19: GET
+    /openai/v1/systemone returned 405 for the Qwen models too).
+  * POST /models/<id>/openai/v1/systemone with `{}` — same rule. Note the route
+    is generic to the LLMInferenceService class, NOT a decision-model marker:
+    on 2026-12-19 a real systemone call returned HTTP 200 with a structured
+    decision from `llm-qwen3-14b` as well as from `llm-clef-omni`.
 
-A model counts as present when either route is not 404. Polite: descriptive UA,
->=1s pacing, Retry-After / 5xx backoff.
+A model counts as present when ANY route is not 404, and the snapshot records
+which routes answer (`routes`). This matters twice over: since the move to
+LLMInferenceService `:predict` is 404 for the general-purpose and safeguard LLMs
+(so a predicate on `:predict` alone reports live chat models as missing), and
+`llm-clef-omni` is reachable only on `systemone` (so a predicate on `:predict`
+plus chat alone reports it as missing). Polite: descriptive UA, >=1s pacing,
+Retry-After / 5xx backoff.
 
 Usage:
     python3 scripts/refresh-liftwing-surface.py
@@ -37,6 +49,8 @@ MODELS_BASE = "https://api.wikimedia.org/service/lw/inference/v1/models/"
 MODEL_URL_RE = re.compile(r"/models/([A-Za-z0-9][A-Za-z0-9._:-]*)")
 # chat models are often named in tables as `llm-…` without a URL
 BACKTICK_LLM_RE = re.compile(r"`(llm-[a-z0-9][a-z0-9.-]*)`")
+# deployment namespaces that look like model ids
+NAMESPACE_IDS = {"llm-batch", "llm-experimental"}
 
 UA = os.environ.get("WIKIMEDIA_USER_AGENT") or (
     "Wikipedia-AI-Skills/1.0 (https://github.com/fuzheado/Wikipedia-AI-Skills) "
@@ -54,7 +68,8 @@ def collect_models(skills_dir: Path) -> dict[str, list[str]]:
         for tok in toks:
             mid = tok.split(":")[0].split("/")[0]
             if (not mid or "_" in mid or mid.endswith("-") or mid.startswith("{")
-                    or mid.endswith(".sh") or "toolforge" in mid):
+                    or mid.endswith(".sh") or "toolforge" in mid
+                    or mid in NAMESPACE_IDS):   # `llm-batch` is a namespace, not a model
                 continue
             found.setdefault(mid, set()).add(rel)
     return {k: sorted(v) for k, v in found.items()}
@@ -82,11 +97,16 @@ def _request(method: str, url: str, data: bytes | None = None) -> int:
 
 
 def probe_model(mid: str) -> dict:
-    predict = _request("POST", f"{MODELS_BASE}{mid}:predict", b"{}")
+    """Empty-body POSTs: 404 = route absent, 400/422 = route served (payload
+    rejected), 500 = served but errored. Never a real inference call."""
+    codes: dict[str, int] = {}
+    codes["predict"] = _request("POST", f"{MODELS_BASE}{mid}:predict", b"{}")
     time.sleep(1.0)
-    chat = _request("GET", f"{MODELS_BASE}{mid}/openai/v1/chat/completions")
-    return {"predict": predict, "chat": chat,
-            "exists": predict != 404 or chat != 404}
+    codes["chat"] = _request("POST", f"{MODELS_BASE}{mid}/openai/v1/chat/completions", b"{}")
+    time.sleep(1.0)
+    codes["systemone"] = _request("POST", f"{MODELS_BASE}{mid}/openai/v1/systemone", b"{}")
+    routes = [name for name, code in codes.items() if code != 404]
+    return {**codes, "routes": routes, "exists": bool(routes)}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -101,13 +121,14 @@ def main(argv: list[str] | None = None) -> int:
         surface[mid] = probe_model(mid)
         flag = "exists" if surface[mid]["exists"] else "NOT FOUND"
         print(f"  {mid:<32} predict={surface[mid]['predict']:<4} "
-              f"chat={surface[mid]['chat']:<4} {flag}", file=sys.stderr)
+              f"chat={surface[mid]['chat']:<4} systemone={surface[mid]['systemone']:<4} "
+              f"{flag} routes={surface[mid]['routes']}", file=sys.stderr)
         time.sleep(1.0)
 
     out = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "generator": "scripts/refresh-liftwing-surface.py",
-        "source": "live probes: POST /models/<id>:predict {} and GET /models/<id>/openai/v1/chat/completions",
+        "source": "live probes (2026-12-19+): empty-body POST to :predict, /openai/v1/chat/completions and /openai/v1/systemone; 404 = route absent",
         "user_agent": UA,
         "note": ("Ground truth for LiftWing model ids cited in .claude/skills. "
                  "Regenerate with scripts/refresh-liftwing-surface.py; "
