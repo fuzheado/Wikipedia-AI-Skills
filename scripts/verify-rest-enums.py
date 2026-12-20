@@ -6,11 +6,13 @@ Complements verify-api.py, which only covers Action API module/property names
 (URLs containing api.php). This covers the metrics half of the surface:
 
   1. ENDPOINT PATHS — a `…/api/rest_v1/metrics/<module>/…` URL or a bare
-     `GET /metrics/<module>/…` path must either match a path template from the
-     live AQS OpenAPI specs, or be a segment-prefix of one (so base URLs such as
-     `/metrics/pageviews/` stay legal). Catches endpoints that were never
-     implemented or have been retired: `/metrics/pageviews/top-by-ec/…`,
-     `/metrics/pageviews/top-by-country/{country}/{date}`.
+     `GET /metrics/<module>/…` path must match a path template from the live
+     AQS OpenAPI specs. An unknown module (`/metrics/pagevews/…`), an unknown
+     endpoint (`/metrics/pageviews/top-by-ec/…`), or a truncated concrete
+     endpoint (`/metrics/pageviews/top`, which is not itself a served path —
+     only its longer template is) is a violation. A bare module base URL such
+     as `/metrics/pageviews/` is still legal because it is a base prefix, not
+     a claimed endpoint.
 
   2. PARAMETER VALUES — a value the live service answers with HTTP 400 must not
      appear in an enumeration of accepted values. The enums are probed live by
@@ -26,11 +28,13 @@ SCOPE / LIMITS — read before extending:
     against one spec produces mostly false positives. Giving the gateway its own
     surface file is the right next step, not widening this one.
   * Paths that exist as HTTP 200 are never flagged, only paths absent from the
-    surface — a *shorter* path than a template (a partial URL a script completes
-    at runtime) is treated as a legal prefix.
+    surface — a module base URL (two path segments, `/metrics/<module>`) is
+    treated as a legal prefix.
   * Known non-findings, deliberately skipped: `.json` spec/doc links, elided
     paths containing `…`, and lines that merely warn about a bad value
-    ("no automated", "HTTP 400", "invalid", "never", "only", …).
+    ("no automated", "HTTP 400", "invalid", "never", "only", …). The warning
+    cue is only honoured in a short window around the matched value, so a
+    warning elsewhere on a long line cannot hide a real misuse.
   * One known false-positive class: a bare `POST /v2/…`-style path for a
     *non-Wikimedia* API quoted in a cross-API comparison table is resolved
     against the AQS module the file also mentions. Filtering it needs a host
@@ -45,6 +49,7 @@ Offline: no network in CI. Refresh the surface with
 Usage:
     python3 scripts/verify-rest-enums.py
     python3 scripts/verify-rest-enums.py --json
+    python3 scripts/verify-rest-enums.py --skills-dir .claude/skills
 
 Exit codes: 0 = clean, 1 = violations found.
 """
@@ -103,9 +108,6 @@ def main() -> int:
     metrics_templates = [t for t in surface.get("paths", []) if t.startswith("/metrics/")]
     compiled = [(t, re.compile(template_regex(t)), t.strip("/").split("/")) for t in metrics_templates]
     modules = {t.strip("/").split("/")[1] for t in metrics_templates}
-    # The segment after /metrics/<module>/ — e.g. 'top', 'per-article', 'aggregate'.
-    # Used to decide whether a bare `GET /x/…` path is even a candidate for an AQS module.
-    SUBPATHS = {t.strip("/").split("/")[2] for t in metrics_templates if len(t.strip("/").split("/")) > 2}
 
     violations, checked = [], 0
     root = Path(args.skills_dir)
@@ -129,11 +131,24 @@ def main() -> int:
                 cand = normalise(raw)
                 segs = cand.strip("/").split("/")
                 if segs[0] == "metrics":
-                    if len(segs) < 2 or segs[1] not in modules:
-                        continue  # a metrics module with no spec in the surface — out of scope
+                    if len(segs) < 2 or not segs[1]:
+                        continue  # the `/metrics/` root itself is a base URL
+                    module = segs[1]
+                    if module not in modules:
+                        checked += 1
+                        violations.append({"file": rel, "line": lineno, "kind": "unknown-module",
+                                           "module": module, "value": cand,
+                                           "text": line.strip()[:170]})
+                        continue
+                    if len(segs) == 2:
+                        # `/metrics/<module>` is the module's base URL — a legal prefix.
+                        checked += 1
+                        continue
                     checked += 1
-                    if any(rx.match(cand) or is_prefix_of_template(segs, tsegs)
-                           for _, rx, tsegs in compiled):
+                    # Concrete endpoint paths must match a template exactly; a
+                    # segment-prefix of a template (e.g. /metrics/pageviews/top)
+                    # is not itself served.
+                    if any(rx.match(cand) for _, rx, _ in compiled):
                         continue
                     violations.append({"file": rel, "line": lineno, "kind": "unknown-path",
                                        "value": cand, "text": line.strip()[:170]})
@@ -151,10 +166,8 @@ def main() -> int:
                 hit = False
                 for mod in mods:
                     trial = normalise(f"/metrics/{mod}/{cand.strip('/')}")
-                    tsegs = trial.strip("/").split("/")
                     checked += 1
-                    if any(rx.match(trial) or is_prefix_of_template(tsegs, ts)
-                           for _, rx, ts in compiled):
+                    if any(rx.match(trial) for _, rx, _ in compiled):
                         hit = True
                         break
                 if not hit:
@@ -176,12 +189,17 @@ def main() -> int:
                 low = line.lower()
                 name_rx = re.compile(r"(?<![a-z0-9_-])(" + "|".join(map(re.escape, sorted(names))) + r")(?![a-z0-9_-])`?\s*[=∈:(|/]")
                 m = name_rx.search(low)
-                if not m or CUE_RE.search(line):
+                if not m:
                     continue
                 window = low[m.start():m.start() + 90]
                 # only an enumeration context counts: a valid value must sit beside the
                 # parameter name, otherwise this is prose about traffic in general
                 if not any(re.search(r"(?<![a-z0-9_-])" + re.escape(v) + r"(?![a-z0-9_-])", window) for v in valid):
+                    continue
+                # Warning cues only excuse a value when they sit in a short window
+                # around the parameter/value, not anywhere on the whole line.
+                cue_window = low[max(0, m.start() - 20):m.end() + 120]
+                if CUE_RE.search(cue_window):
                     continue
                 for bad, code in invalid.items():
                     if re.search(r"(?<![a-z0-9_-])" + re.escape(bad) + r"(?![a-z0-9_-])", window):
@@ -200,7 +218,9 @@ def main() -> int:
         print(f"verify-rest-enums: {len(violations)} violation(s) "
               f"({checked} AQS path references checked)\n")
         for v in violations:
-            if v["kind"] == "unknown-path":
+            if v["kind"] == "unknown-module":
+                print(f"  {v['file']}:{v['line']}  unknown AQS module: {v['module']} ({v['value']})")
+            elif v["kind"] == "unknown-path":
                 print(f"  {v['file']}:{v['line']}  unknown endpoint: {v['value']}")
             else:
                 print(f"  {v['file']}:{v['line']}  {v['param']}={v['value']} -> HTTP {v['http_status']}")

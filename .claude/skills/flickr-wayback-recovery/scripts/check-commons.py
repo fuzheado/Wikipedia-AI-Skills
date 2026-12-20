@@ -64,6 +64,8 @@ def get_sdc(titles):
     out = {}
     for i in range(0, len(titles), 50):
         chunk = titles[i:i + 50]
+        # No languages= filter: the response keeps all languages, including the
+        # `mul` default labels (only claims are used below).
         data = api({
             "action": "wbgetentities", "sites": "commonswiki",
             "titles": "|".join(chunk), "props": "claims|labels|descriptions",

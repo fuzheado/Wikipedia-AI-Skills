@@ -33,6 +33,18 @@ def api_request(params):
     return resp.json()
 
 
+def revision_wikitext(rev):
+    """Wikitext from a revision dict, in either API content shape.
+
+    These queries omit formatversion=2, so MediaWiki answers in the legacy
+    shape: the text is under `slots.main["*"]` (or plain `"*"`), never under
+    `content`. Reading `.content` alone always returned "" — the audit then
+    reported no infobox, no sections and no references for every article.
+    """
+    main = (rev.get("slots") or {}).get("main") or {}
+    return main.get("content") or main.get("*") or rev.get("content") or rev.get("*") or ""
+
+
 def fetch_page_info(title):
     """Fetch basic page info, categories, templates, and protection."""
     params = {
@@ -67,7 +79,7 @@ def fetch_talk_page(title):
         if "missing" not in page:
             revs = page.get("revisions", [])
             if revs:
-                return revs[0].get("slots", {}).get("main", {}).get("content", "")
+                return revision_wikitext(revs[0])
     return ""
 
 
@@ -169,7 +181,7 @@ def audit(title, project="en.wikipedia.org", output_json=False):
 
     # Get wikitext
     revs = page.get("revisions", [])
-    wikitext = revs[0].get("slots", {}).get("main", {}).get("content", "") if revs else ""
+    wikitext = revision_wikitext(revs[0]) if revs else ""
 
     # Talk page
     talk_content = fetch_talk_page(resolved_title)

@@ -49,7 +49,9 @@ STATEMENT_ID_RE = re.compile(
     r"^[QM]\d+\$[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
     re.I)
 # well-known date/time properties, used to nudge on bare-year mistakes
-TIME_PROPERTY_HINTS = {"P569", "P570", "P571", "P572", "P575", "P576", "P577",
+# (the hint between P571 and P575 was dropped 2026-12-17: Wikidata has no
+# property at that slot — wbgetentities answers no-such-entity for it)
+TIME_PROPERTY_HINTS = {"P569", "P570", "P571", "P575", "P576", "P577",
                        "P580", "P582", "P585", "P813", "P1319", "P1326",
                        "P2960", "P2031", "P2032"}
 # QS 3.0-only command lines

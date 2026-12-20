@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T22:30:15Z",
+ "generated_at": "2026-12-17T01:52:06Z",
  "generator": "scripts/refresh-wikidata-surface.py",
  "ids": {
   "P10": {
@@ -292,6 +292,22 @@
    "label": "earliest date",
    "type": "property"
   },
+  "P1326": {
+   "aliases": [
+    "before this date",
+    "earlier than",
+    "terminus ante quem",
+    "prior to",
+    "on or before this date",
+    "maximum date",
+    "max date",
+    "no later than",
+    "last possible date"
+   ],
+   "description": "latest possible time that something could have occurred. Use as qualifier for other date properties",
+   "label": "latest date",
+   "type": "property"
+  },
   "P1329": {
    "aliases": [
     "telephone number",
@@ -408,6 +424,22 @@
    ],
    "description": "published name of a work, such as a newspaper article, a literary work, piece of music, a website, or a performance work",
    "label": "title",
+   "type": "property"
+  },
+  "P1480": {
+   "aliases": [
+    "accuracy",
+    "reliability",
+    "confidence",
+    "precision",
+    "certainty",
+    "validity",
+    "qualitative valuation",
+    "source circumstances",
+    "evidentiality"
+   ],
+   "description": "qualification of the truth or accuracy of a source: circa (Q5727902), near (Q21818619), presumably (Q18122778), etc.",
+   "label": "sourcing circumstances",
    "type": "property"
   },
   "P1545": {
@@ -716,6 +748,47 @@
    ],
    "description": "most specific known (e.g. city instead of country, or hospital instead of city) death location of a person, animal or fictional character",
    "label": "place of death",
+   "type": "property"
+  },
+  "P2031": {
+   "aliases": [
+    "floruit (start)",
+    "floruit start",
+    "flourished (start)",
+    "fl. (start)",
+    "active since",
+    "start time for work",
+    "years active",
+    "start date of activity",
+    "date of activity (start)",
+    "work period start",
+    "work starts",
+    "career start",
+    "career began",
+    "start working",
+    "debut",
+    "work period (start)"
+   ],
+   "description": "start of period during which a person or group flourished (fl. = \"floruit\") in their professional activity",
+   "label": "start of work period",
+   "type": "property"
+  },
+  "P2032": {
+   "aliases": [
+    "floruit (end of work)",
+    "floruit end",
+    "flourished (end)",
+    "fl. (end)",
+    "active until",
+    "end time for work",
+    "years active end",
+    "end date of activity",
+    "date of activity (end)",
+    "work ends",
+    "retirement"
+   ],
+   "description": "end of period during which a person or group flourished (fl. = \"floruit\") in their professional activity",
+   "label": "end of work period",
    "type": "property"
   },
   "P2044": {
@@ -1043,6 +1116,17 @@
    "label": "fax number",
    "type": "property"
   },
+  "P2960": {
+   "aliases": [
+    "archival date",
+    "archived in",
+    "date archived",
+    "archivedate"
+   ],
+   "description": "date a document was archived",
+   "label": "archive date",
+   "type": "property"
+  },
   "P301": {
    "aliases": [
     "cmt",
@@ -1169,6 +1253,35 @@
    "label": "edition number",
    "type": "property"
   },
+  "P40": {
+   "aliases": [
+    "son",
+    "daughter",
+    "kid",
+    "has child",
+    "children",
+    "sons",
+    "daughters",
+    "kids",
+    "has children",
+    "has son",
+    "has sons",
+    "has daughter",
+    "has daughters",
+    "has kid",
+    "has kids",
+    "offspring",
+    "progeny",
+    "issue",
+    "parent of",
+    "descendants",
+    "father of",
+    "mother of"
+   ],
+   "description": "subject has object as child. Do not use for stepchildren\u2014use \"relative\" (P1038), qualified with \"kinship to subject\" (P1039)",
+   "label": "child",
+   "type": "property"
+  },
   "P407": {
    "aliases": [
     "broadcasting language",
@@ -1204,6 +1317,15 @@
    ],
    "description": "equipment (e.g. model of camera, lens, microphone), used to capture this image, video, audio, or data",
    "label": "captured with",
+   "type": "property"
+  },
+  "P4224": {
+   "aliases": [
+    "is set of",
+    "is a category of instances of"
+   ],
+   "description": "category contains elements that are instances of this item",
+   "label": "category contains",
    "type": "property"
   },
   "P4342": {
@@ -1492,6 +1614,26 @@
    "label": "inception",
    "type": "property"
   },
+  "P575": {
+   "aliases": [
+    "date discovered",
+    "discovery date",
+    "date of discovery",
+    "discovered on",
+    "date of invention",
+    "time of discovery",
+    "time of invention",
+    "discovered",
+    "discovery time",
+    "invented",
+    "invention time",
+    "invented in",
+    "invented on"
+   ],
+   "description": "date or point in time when the item was discovered or invented",
+   "label": "time of discovery or invention",
+   "type": "property"
+  },
   "P576": {
    "aliases": [
     "abolished",
@@ -1550,6 +1692,51 @@
    ],
    "description": "point in time at which the subject (organisation, building) ceased to exist; see \"date of official closure\" (P3999) for closing a facility, \"service retirement\" (P730) for retiring equipment, \"discontinued date\" (P2669) for stopping a product",
    "label": "dissolved, abolished or demolished",
+   "type": "property"
+  },
+  "P577": {
+   "aliases": [
+    "air date",
+    "airdate",
+    "be published during",
+    "be published in",
+    "broadcast date",
+    "date of first publication",
+    "date of publication",
+    "date of release",
+    "date published",
+    "date released",
+    "dop",
+    "first publication",
+    "first published",
+    "first released",
+    "initial release",
+    "launch date",
+    "launched",
+    "pubdate",
+    "publication",
+    "publication time",
+    "published",
+    "release date",
+    "released",
+    "released in",
+    "time of publication",
+    "was published during",
+    "was published in",
+    "year of publication",
+    "issued",
+    "drop date",
+    "date issued",
+    "release to the public date",
+    "original air date",
+    "first air date",
+    "date of first airing",
+    "date of original airing",
+    "official release date",
+    "pub date"
+   ],
+   "description": "date or point in time when a work or product was first published or released",
+   "label": "publication date",
    "type": "property"
   },
   "P580": {
@@ -1642,6 +1829,23 @@
    ],
    "description": "date something took place, existed or a statement was true; for providing time use the \"refine date\" property (P4241)",
    "label": "point in time",
+   "type": "property"
+  },
+  "P6": {
+   "aliases": [
+    "mayor",
+    "prime minister",
+    "premier",
+    "first minister",
+    "head of national government",
+    "chancellor",
+    "governor",
+    "government headed by",
+    "executive power headed by",
+    "president"
+   ],
+   "description": "head of the executive power of this town, city, municipality, state, country, or other governmental body",
+   "label": "head of government",
    "type": "property"
   },
   "P6022": {
@@ -2084,6 +2288,18 @@
    "label": "email address",
    "type": "property"
   },
+  "P971": {
+   "aliases": [
+    "cct",
+    "combines topics",
+    "topics of category",
+    "subjects of category",
+    "category intersects topics"
+   ],
+   "description": "this category combines (intersects) these two or more topics",
+   "label": "category combines topics",
+   "type": "property"
+  },
   "P973": {
    "aliases": [
     "info URL",
@@ -2124,6 +2340,29 @@
    "description": "file on Wikimedia Commons related to the content of the source/book/report",
    "label": "document file on Wikimedia Commons",
    "type": "property"
+  },
+  "Q1": {
+   "aliases": [
+    "macrocosm",
+    "the universe",
+    "the cosmos",
+    "our universe",
+    "cosmos",
+    "yin and yang",
+    "world",
+    "space",
+    "outer space",
+    "metagalaxy",
+    "heaven and earth",
+    "existence",
+    "everything",
+    "all",
+    "system",
+    "creation"
+   ],
+   "description": "totality consisting of space, time, matter and energy",
+   "label": "universe",
+   "type": "item"
   },
   "Q1000123": {
    "aliases": [
@@ -2286,13 +2525,29 @@
    "label": "film",
    "type": "item"
   },
-  "Q115": {
+  "Q12136": {
    "aliases": [
-    "Federal Democratic Republic of Ethiopia",
-    "et"
+    "medical condition",
+    "medical disorder",
+    "illness",
+    "sickness",
+    "disease of anatomical entity",
+    "condition",
+    "disorder",
+    "other disease",
+    "diseases and disorders",
+    "disease or disorder",
+    "disease or disorder, non-neoplastic",
+    "diseases",
+    "disorders",
+    "diseased condition",
+    "ailment",
+    "ailments",
+    "pox",
+    "malady"
    ],
-   "description": "country in the Horn of Africa",
-   "label": "Ethiopia",
+   "description": "abnormal biological process in an organism driven by a specific pathophysiological mechanism",
+   "label": "disease",
    "type": "item"
   },
   "Q1214098": {
@@ -2342,21 +2597,31 @@
    "label": "photograph",
    "type": "item"
   },
-  "Q13442814": {
+  "Q13406463": {
    "aliases": [
-    "article",
-    "academic paper",
-    "research paper",
-    "scientific paper",
-    "scholarly paper",
-    "academic article",
-    "article in science",
-    "collection of articles",
-    "scientific article",
-    "data article"
+    "list",
+    "list article",
+    "Wikipedia list article",
+    "WMF list article",
+    "article with list",
+    "Wikimedia list",
+    "Wikimedia list page",
+    "lists",
+    "list (Wikimedia)",
+    "list (Wikipedia)",
+    "WM list article",
+    "list (WM)",
+    "list (WP)",
+    "WM list",
+    "WP list article",
+    "WP list",
+    "WMF list",
+    "wikilist",
+    "Wikipedia list",
+    "Wikipedia list page"
    ],
-   "description": "article in an academic publication, usually peer reviewed",
-   "label": "scholarly article",
+   "description": "page of a Wikimedia project with a list of something",
+   "label": "Wikimedia list article",
    "type": "item"
   },
   "Q140965123": {
@@ -2375,6 +2640,23 @@
    "aliases": [],
    "description": "film festival edition",
    "label": "Crossing Europe 2004",
+   "type": "item"
+  },
+  "Q1415395": {
+   "aliases": [
+    "motion picture industry",
+    "movie industry"
+   ],
+   "description": "comprises the technological and commercial institutions of filmmaking",
+   "label": "film industry",
+   "type": "item"
+  },
+  "Q142": {
+   "aliases": [
+    "French Republic"
+   ],
+   "description": "country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)",
+   "label": "France",
    "type": "item"
   },
   "Q143": {
@@ -2466,6 +2748,17 @@
    "label": "Creative Commons Attribution-ShareAlike 3.0 Unported",
    "type": "item"
   },
+  "Q15077007": {
+   "aliases": [
+    "podcasthost",
+    "podcast presenter",
+    "podcast host",
+    "caster of the pod"
+   ],
+   "description": "person who creates podcasts",
+   "label": "podcaster",
+   "type": "item"
+  },
   "Q152332": {
    "aliases": [
     "Copyleft Attitude",
@@ -2473,6 +2766,24 @@
    ],
    "description": "type of free content license",
    "label": "Free Art License",
+   "type": "item"
+  },
+  "Q15407973": {
+   "aliases": [
+    "disambiguation category",
+    "Wikimedia category disambiguation",
+    "disambig category"
+   ],
+   "description": "type of page in the Wikimedia system. Use with P31 'instance of' for disambiguation categories",
+   "label": "Wikimedia disambiguation category",
+   "type": "item"
+  },
+  "Q155": {
+   "aliases": [
+    "Federative Republic of Brazil"
+   ],
+   "description": "country in South America",
+   "label": "Brazil",
    "type": "item"
   },
   "Q16521": {
@@ -2625,6 +2936,18 @@
    "label": "Creative Commons Attribution-ShareAlike 4.0 International",
    "type": "item"
   },
+  "Q183": {
+   "aliases": [
+    "Federal Republic of Germany",
+    "DE",
+    "DEU",
+    "FRG",
+    "BRD"
+   ],
+   "description": "country in Central Europe",
+   "label": "Germany",
+   "type": "item"
+  },
   "Q185": {
    "aliases": [
     "Lawrence Mark \"Larry\" Sanger"
@@ -2711,6 +3034,18 @@
    "label": "proleptic Julian calendar",
    "type": "item"
   },
+  "Q2": {
+   "aliases": [
+    "Planet Earth",
+    "World",
+    "Mother Earth",
+    "The Blue Planet",
+    "The Earth"
+   ],
+   "description": "third planet from the Sun in the Solar System",
+   "label": "Earth",
+   "type": "item"
+  },
   "Q20007257": {
    "aliases": [
     "CC Attribution 4.0",
@@ -2725,6 +3060,32 @@
    ],
    "description": "Creative Commons license",
    "label": "Creative Commons Attribution 4.0 International",
+   "type": "item"
+  },
+  "Q2045208": {
+   "aliases": [
+    "online celebrity",
+    "netculture personality",
+    "social media celebrity",
+    "social media personality",
+    "social media star",
+    "Internet personality",
+    "Internet star",
+    "cyberstar",
+    "online personality",
+    "internet personalities",
+    "social media personalities",
+    "social media influencers",
+    "internet celebrities",
+    "social media phenomenon",
+    "Influencers",
+    "Influencer celebrity",
+    "social media Influencer",
+    "Influencer",
+    "Internet Influencer"
+   ],
+   "description": "someone who has become famous by means of the Internet",
+   "label": "Internet celebrity",
    "type": "item"
   },
   "Q20748091": {
@@ -2749,6 +3110,15 @@
    "aliases": [],
    "description": "badge being used as a Wikisource work status indicator",
    "label": "problematic",
+   "type": "item"
+  },
+  "Q213": {
+   "aliases": [
+    "Czechia",
+    "the Czech Republic"
+   ],
+   "description": "country in Central Europe",
+   "label": "Czech Republic",
    "type": "item"
   },
   "Q214051": {
@@ -2793,6 +3163,12 @@
    "aliases": [],
    "description": "",
    "label": "Got\u014d Ichij\u014d",
+   "type": "item"
+  },
+  "Q22811707": {
+   "aliases": [],
+   "description": "person who decorates for a living",
+   "label": "decorator",
    "type": "item"
   },
   "Q23445": {
@@ -2939,6 +3315,14 @@
    "label": "Python",
    "type": "item"
   },
+  "Q3": {
+   "aliases": [
+    "biota"
+   ],
+   "description": "matter capable of extracting energy from the environment for replication",
+   "label": "life",
+   "type": "item"
+  },
   "Q30": {
    "aliases": [
     "the States",
@@ -2970,6 +3354,14 @@
    "aliases": [],
    "description": "music festival in Salon-de-Provence",
    "label": "International Chamber Music Festival of Salon-de-Provence",
+   "type": "item"
+  },
+  "Q31": {
+   "aliases": [
+    "Kingdom of Belgium"
+   ],
+   "description": "country in western Europe",
+   "label": "Belgium",
    "type": "item"
   },
   "Q3107329": {
@@ -3103,6 +3495,20 @@
    "label": "toll-free telephone number",
    "type": "item"
   },
+  "Q35": {
+   "aliases": [
+    "dk",
+    "TAN",
+    "Denmark proper",
+    "metropolitan Denmark",
+    "Dania",
+    "Danmark",
+    "Danemark"
+   ],
+   "description": "country in Northern Europe",
+   "label": "Denmark",
+   "type": "item"
+  },
   "Q350": {
    "aliases": [],
    "description": "city in Cambridgeshire, England",
@@ -3181,6 +3587,15 @@
    "label": "San Dalmazio",
    "type": "item"
   },
+  "Q38": {
+   "aliases": [
+    "Italian Republic",
+    "Republic of Italy"
+   ],
+   "description": "country in southern Europe",
+   "label": "Italy",
+   "type": "item"
+  },
   "Q380": {
    "aliases": [],
    "description": "American technology company",
@@ -3201,6 +3616,16 @@
    ],
    "description": "Dog breed",
    "label": "J\u00e4mthund",
+   "type": "item"
+  },
+  "Q39": {
+   "aliases": [
+    "Swiss Confederation",
+    "Swiss",
+    "Confoederatio Helvetica"
+   ],
+   "description": "country in Central Europe",
+   "label": "Switzerland",
    "type": "item"
   },
   "Q3918": {
@@ -3253,6 +3678,25 @@
    ],
    "description": "municipality of Rio Grande do Sul state, Brazil",
    "label": "Porto Alegre",
+   "type": "item"
+  },
+  "Q408": {
+   "aliases": [
+    "Commonwealth of Australia",
+    "Straya",
+    "Aussieland",
+    "Oz",
+    "Stralia",
+    "New Holland",
+    "New Hollandia",
+    "Nova Hollandia",
+    "Down Under",
+    "Stria",
+    "The Commonwealth of Australia",
+    "'Straya"
+   ],
+   "description": "country in Oceania",
+   "label": "Australia",
    "type": "item"
   },
   "Q4115189": {
@@ -3354,6 +3798,18 @@
    "label": "Douglas Adams",
    "type": "item"
   },
+  "Q4220920": {
+   "aliases": [],
+   "description": "activity of a person that is part of the filmmaking business",
+   "label": "filmmaking occupation",
+   "type": "item"
+  },
+  "Q42804": {
+   "aliases": [],
+   "description": "facial hair on the chin, upper lip, cheeks and neck",
+   "label": "beard",
+   "type": "item"
+  },
   "Q43229": {
    "aliases": [
     "organisation",
@@ -3418,6 +3874,20 @@
    ],
    "description": "conscious or subconscious facial muscular movement conveying mirth or pleasure",
    "label": "smile",
+   "type": "item"
+  },
+  "Q5": {
+   "aliases": [
+    "human being",
+    "people",
+    "nonfictional human",
+    "non-fictional human",
+    "individual Homo sapiens",
+    "modern human",
+    "person"
+   ],
+   "description": "any single member of Homo sapiens, unique extant species of the genus Homo",
+   "label": "human",
    "type": "item"
   },
   "Q50423863": {
@@ -3490,6 +3960,25 @@
    ],
    "description": "medium for recording information (words or images) typically on bound pages or more abstractly in electronic or audio form",
    "label": "book",
+   "type": "item"
+  },
+  "Q5727902": {
+   "aliases": [
+    "c.",
+    "~",
+    "c",
+    "ca.",
+    "circ.",
+    "cca.",
+    "around",
+    "approx.",
+    "approximately",
+    "about",
+    "cca",
+    "approximate date value"
+   ],
+   "description": "approximative date",
+   "label": "circa",
    "type": "item"
   },
   "Q615498": {
@@ -3602,6 +4091,23 @@
    ],
    "description": "value to indicate source of an image on Wikimedia Commons",
    "label": "original creation by uploader",
+   "type": "item"
+  },
+  "Q668": {
+   "aliases": [
+    "Republic of India",
+    "Bharatvarsh",
+    "Hindustan",
+    "Bharata",
+    "Hindoostan",
+    "Indostan",
+    "Bharat Ganarajya",
+    "Al Hind",
+    "Tianzhu",
+    "Tenjiku"
+   ],
+   "description": "country in South Asia",
+   "label": "India",
    "type": "item"
   },
   "Q682894": {
@@ -3818,6 +4324,19 @@
    "label": "Albert Einstein",
    "type": "item"
   },
+  "Q937857": {
+   "aliases": [
+    "football player",
+    "association footballer",
+    "footballer",
+    "soccer player",
+    "player",
+    "association soccer player"
+   ],
+   "description": "person who plays association football (soccer)",
+   "label": "association football player",
+   "type": "item"
+  },
   "Q97": {
    "aliases": [
     "Atlantic",
@@ -3854,5 +4373,5 @@
  },
  "note": "Ground truth for Q/P ids cited in .claude/skills. Regenerate with scripts/refresh-wikidata-surface.py; verify-wikidata-ids.py checks the docs against it offline.",
  "source": "wikidata.org wbgetentities (props=info)",
- "user_agent": "WikipediaSkill/1.0 (https://github.com/fuzheado/Wikipedia-AI-Skills; andrew.lih@gmail.com) ContentGapResearch"
+ "user_agent": "HermesAgent/1.0 (https://en.wikipedia.org/wiki/User:Fuzheado) wais-audit/1.0"
 }

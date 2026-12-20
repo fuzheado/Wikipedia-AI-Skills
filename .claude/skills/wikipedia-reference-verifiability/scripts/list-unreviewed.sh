@@ -42,7 +42,6 @@ echo "Fetching ${LIMIT} unreviewed pages from ${DOMAIN} ..." >&2
 curl -s "${API}" \
   --data-urlencode "action=pagetriagelist" \
   --data-urlencode "showunreviewed=1" \
-  --data-urlencode "noredirects=1" \
   --data-urlencode "limit=${LIMIT}" \
   --data-urlencode "format=json" \
   | python3 -c "

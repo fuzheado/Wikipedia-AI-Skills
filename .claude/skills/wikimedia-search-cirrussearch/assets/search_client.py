@@ -163,7 +163,7 @@ class CirrusClient:
             "list": "search",
             "srsearch": query,
             "srnamespace": namespace,
-            "srwhat": "near_match",
+            "srwhat": "nearmatch",
             "srlimit": limit,
             "srprop": "size|timestamp",
         }

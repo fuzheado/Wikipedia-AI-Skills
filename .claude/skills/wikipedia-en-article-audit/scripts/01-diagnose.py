@@ -382,12 +382,18 @@ def extract_citations(wt, sentences):
 # ── Output ──────────────────────────────────────────────────────────
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: python3 01-diagnose.py 'Article Title' [--project-dir DIR]")
-        sys.exit(1)
+    import argparse
 
-    title = sys.argv[1]
-    project_dir = Path(sys.argv[3]) if len(sys.argv) > 2 and sys.argv[2] == "--project-dir" else Path.cwd()
+    parser = argparse.ArgumentParser(
+        description="Phase 1: fetch a Wikipedia article and write diagnosis.json, "
+                    "sentences.jsonl and sources/.")
+    parser.add_argument("title", help="article title to diagnose")
+    parser.add_argument("--project-dir", type=Path, default=Path.cwd(),
+                        help="directory for outputs (default: current directory)")
+    args = parser.parse_args()
+
+    title = args.title
+    project_dir = args.project_dir
 
     print(f"🔍 Diagnosing: {title}")
     print(f"📁 Project dir: {project_dir}")

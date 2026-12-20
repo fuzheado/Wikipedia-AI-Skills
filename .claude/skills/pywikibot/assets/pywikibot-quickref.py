@@ -7,8 +7,17 @@ Usage:
     # Create user-config.py first (see SKILL.md)
     python pywikibot-quickref.py
 
-Or import individual functions into your own scripts.
+Or import individual functions into your own scripts. Run with --help to read this
+text without touching the network.
 """
+
+import sys
+
+if __name__ == "__main__" and ("-h" in sys.argv or "--help" in sys.argv):
+    # Handle --help before importing pywikibot: importing it can reach the network
+    # (site config/siteinfo), and running this file with __main__ executes live reads.
+    print(__doc__)
+    raise SystemExit(0)
 
 import pywikibot
 from pywikibot import pagegenerators

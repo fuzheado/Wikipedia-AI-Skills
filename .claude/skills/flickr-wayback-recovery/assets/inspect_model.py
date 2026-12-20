@@ -175,7 +175,15 @@ def url_decode(s):
 
 
 if __name__ == "__main__":
-    path = sys.argv[1]
+    import argparse
+
+    ap = argparse.ArgumentParser(
+        description="Extract and resolve the modelExport JSON blob from an "
+                    "archived Flickr photo page.")
+    ap.add_argument("path", help="archived Flickr photo page (HTML file)")
+    args = ap.parse_args()
+
+    path = args.path
     html = open(path, encoding="utf-8", errors="replace").read()
     data = extract_model(html)
     if not data:

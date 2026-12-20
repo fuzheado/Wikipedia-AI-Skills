@@ -153,7 +153,8 @@ def string_claim(entity, prop):
 def english_label(entity, fallback_qid=""):
     if not entity:
         return fallback_qid
-    en = (entity.get("labels") or {}).get("en") or {}
+    labels = entity.get("labels") or {}
+    en = labels.get("en") or labels.get("mul") or {}
     if isinstance(en, dict) and en.get("value"):
         return en["value"]
     return fallback_qid

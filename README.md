@@ -349,6 +349,10 @@ cases must be either live-good or recorded as explicit, reviewable registry exce
 | SPARQL that still runs on the WDQS v2 (QLever) backend | — (offline) | `scripts/verify-sparql-v2.py` |
 | `.py` assets compile (a broken file is not caught by the bare-run guard) | — (offline) | `scripts/verify-python-syntax.py` |
 | Markdown structure — duplicated blocks, unclosed fences, dead anchors | — (offline) | `scripts/verify-markdown-structure.py` |
+| Documented script flags/env vars exist in the script that ships them | — (offline) | `scripts/verify-doc-vs-script.py` |
+| Skill python lints clean — undefined names (F821), duplicate dict keys (F601) | pyflakes | `scripts/verify-python-lint.py` |
+| Skill shell parses — `bash -n`, plus ShellCheck errors when available | — (offline) | `scripts/verify-shell-lint.py` |
+| Skill scripts survive `--help` (no traceback on import/arg parsing) | — (executed) | `scripts/verify-script-smoke.py` |
 | Script zero-argument guards (each in-scope script executed bare; network blocked) | — (executed) | `scripts/verify-script-guards.py` |
 | SQL semantics against the live replicas (opt-in; needs Toolforge credentials) | — (local only) | `scripts/verify-sql-live.py` |
 
@@ -364,6 +368,10 @@ python3 scripts/verify-mul-labels.py
 python3 scripts/verify-sparql-v2.py
 python3 scripts/verify-python-syntax.py
 python3 scripts/verify-markdown-structure.py
+python3 scripts/verify-doc-vs-script.py
+python3 scripts/verify-python-lint.py
+python3 scripts/verify-shell-lint.py
+python3 scripts/verify-script-smoke.py
 python3 scripts/verify-script-guards.py
 ```
 
