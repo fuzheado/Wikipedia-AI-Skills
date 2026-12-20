@@ -8,7 +8,7 @@ skill_discovery_hints:
   - keywords: ["pattypan", "batch upload", "bulk upload", "spreadsheet", "xls", "Excel 97-2003"]
   - keywords: ["GLAM", "upload template", "Information template", "Commons upload"]
   - keywords: ["upload metadata", "file descriptions", "wikitext template"]
-last_verified: 2026-08-10
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **This skill is derived from the pattypan source code and verified against its actual libraries (jxl + FreeMarker).** If you have the source checkout, trust this skill over online tutorials: the format contract below is exactly what `pattypan/src/pattypan/panes/{LoadPane,CreateFilePane}.java`, `Util.java`, and `Template.java` implement.

@@ -7,7 +7,7 @@ compatibility: opencode
 skill_discovery_hints:
   - keywords: ["authentication", "OAuth", "bot password", "login", "CSRF token", "credential"]
   - keywords: ["authorization", "access token", "refresh token", "consumer registration", "Special:BotPasswords"]
-last_verified: 2026-08-08
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** All API calls below need a descriptive `User-Agent` header.

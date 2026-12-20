@@ -41,16 +41,16 @@ Each `Page:` page represents a single scanned image. The wikitext contains the
 extracted text layer:
 
 ```wikitext
-{{header|1=1|2=Pride and Prejudice|3=Chapter 1}}
+<noinclude><pagequality level="3" user="Example" />{{running header|1|Pride and Prejudice|Chapter 1}}</noinclude>
 <pages index="Pride and Prejudice" from=1 to=1 />
 It is a truth universally acknowledged, that a single man in possession
 of a good fortune, must be in want of a wife.
 {{c|{{smaller|CHAP. I.}}}}
 {{nop}}
-{{footer|1=1|2=Pride and Prejudice|3=Chapter 1}}
 ```
 
-The actual text to proofread is between `{{header}}` and `{{footer}}`. The
+The actual text to proofread sits below the running header (`{{running header}}`,
+usually wrapped in `<noinclude>` with the page-quality tag). The
 `{{nop}}` template ensures paragraph breaks carry over correctly.
 
 ### Main Namespace (Compiled Work)
@@ -172,8 +172,7 @@ page edit path the UI uses.
 
 | Template | Purpose | Placement |
 |----------|---------|-----------|
-| `{{header}}` | Page header with chapter/number | Top of each Page: page |
-| `{{footer}}` | Page footer | Bottom of each Page: page |
+| `{{running header}}` | Running header (page number, title) inside `<noinclude>` | Top of each Page: page |
 | `{{nop}}` | No paragraph break (preserve spacing) | After paragraphs |
 | `{{c|text}}` | Centered text | For chapter headings, centered text |
 | `{{larger|text}}` | Larger font | Chapter titles |
@@ -181,7 +180,7 @@ page edit path the UI uses.
 | `{{gap}}` | Horizontal spacing | Poetry, indented text |
 | `{{raw image}}` | Image that should not be cropped | Illustrations, diagrams |
 | `{{missing image}}` | Placeholder for missing image | Illustrations not yet uploaded |
-| `{{eh}}` | End of hyphenation | Words split across page breaks |
+| `{{hwe}}` | End of hyphenation | Words split across page breaks |
 
 ---
 

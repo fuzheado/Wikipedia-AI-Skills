@@ -10,7 +10,7 @@ skill_discovery_hints:
   - keywords: ["thumb.php", "thumbhandler", "thumbnailUrl", "contentUrl", "rendering pipeline", "image thumbnail API"]
   - keywords: ["SVG rasterize", "PDF page render", "DjVu thumbnail", "keyframe", "video thumbnail", "page rendering"]
   - keywords: ["resize image", "downscale", "preview size", "Varnish cache", "thumb cache"]
-last_verified: 2026-12-15
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** All curl and code examples in this skill access Wikimedia APIs. Requests without a descriptive `User-Agent` header will be blocked with HTTP 403 or 429. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns.
@@ -446,14 +446,14 @@ But again — you rarely need this. Just use `thumburl` directly.
 
 | Context | Max Width | Notes |
 |---------|-----------|-------|
-| Default API / URL request | **2048 px** | The standard maximum for unauthenticated thumbnails |
-| Logged-in users (via API) | **4096 px** | Larger thumbs available to authenticated requests |
-| SVG (any request) | **4096 px** | SVGs can be rendered larger because they scale cleanly |
-| PDF/DjVu (any request) | **4096 px** | Same reasoning — page rendering is resolution-independent |
+| Default API / URL request | **3840 px** | Hard cap on `iiurlwidth` (verified live 2026-12-17: values above 3,840 are rejected with a warning); top rung of the standard width ladder |
+| Logged-in users (via API) | **3840 px** | Same API-level cap — no larger widths are served |
+| SVG (any request) | **3840 px** | Same parameter cap; SVG/PDF rasterization is independent of resolution but `iiurlwidth` still caps at 3,840 |
+| PDF/DjVu (any request) | **3840 px** | Same parameter cap as raster and SVG thumbs |
 
 **What happens when you exceed the limit?**
 
-The server returns the largest allowed thumbnail (e.g., 2048px instead of 3000px). It does NOT return an error — it silently caps the width. Always check `thumbwidth` in the response to confirm the actual size.
+The server returns the largest allowed thumbnail (e.g., 3840px instead of 5000px). It does NOT return an error — it silently caps the width. Always check `thumbwidth` in the response to confirm the actual size.
 
 ### The Retina Multiplier and Max Width
 

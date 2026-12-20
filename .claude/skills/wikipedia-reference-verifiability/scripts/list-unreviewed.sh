@@ -54,13 +54,13 @@ if 'error' in data:
     print(f\"ERROR: {data['error'].get('info', 'unknown')}\", file=sys.stderr)
     sys.exit(1)
 
-pages = data.get('query', {}).get('pagetriagelist', [])
+pages = data.get('pagetriagelist', {}).get('pages', [])
 print(f\"{'PAGEID':<8} {'TITLE':<55} {'CREATED':<16} {'CREATOR':<20}\")
 print('-' * 99)
 for p in pages:
-    meta = p.get('metadata', {})
-    created = meta.get('created_at', '')[:10] if meta.get('created_at') else '?'
-    creator = meta.get('user_name', '?') if meta.get('user_name') else '?'
+    raw = p.get('creation_date', '')
+    created = f'{raw[:4]}-{raw[4:6]}-{raw[6:8]}' if len(raw) >= 8 else '?'
+    creator = p.get('user_name') or '?'
     print(f\"{p.get('pageid', '?'):<8} {p.get('title', '?'):<55} {created:<16} {creator:<20}\")
 print(f\"\n{len(pages)} results\", file=sys.stderr)
 " 2>&1

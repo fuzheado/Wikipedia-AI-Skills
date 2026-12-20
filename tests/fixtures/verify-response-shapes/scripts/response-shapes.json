@@ -1,0 +1,28 @@
+{
+ "generated_at": "2026-12-17T00:00:00Z",
+ "generator": "fixture",
+ "note": "mutation fixture",
+ "source": "fixture",
+ "user_agent": "fixture",
+ "endpoints": {
+  "query+list=pagetriagelist": {
+   "host": "en.wikipedia.org",
+   "request": {
+    "action": "query",
+    "format": "json",
+    "list": "pagetriagelist"
+   },
+   "shape": {
+    "batchcomplete": "str",
+    "query": {
+     "pagetriagelist": [
+      {
+       "pageid": "int",
+       "title": "str"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -80,8 +80,11 @@ class PageTriageClient:
     ) -> list[dict[str, Any]]:
         """Return list of unreviewed pages in the given namespace.
 
-        Each entry contains keys: pageid, title, metadata (created_at,
-        user_name, length, etc.).
+        The live response is ``{"pagetriagelist": {"result": "success",
+        "pages": [...]}}`` — the list is at the top level under
+        ``pagetriagelist.pages``, not under ``query``.  Each entry contains
+        keys: pageid, title, creation_date, user_name, page_len, rev_count,
+        patrol_status, ... (there is no nested ``metadata`` object).
 
         Requires the ``patrol`` user right.  Without it the API returns
         an empty result or a permission error.
@@ -105,7 +108,7 @@ class PageTriageClient:
                 )
             raise RuntimeError(f"API error: {err}")
 
-        return data.get("query", {}).get("pagetriagelist", [])
+        return data.get("pagetriagelist", {}).get("pages", [])
 
     # ------------------------------------------------------------------
     # Checking review status (works without authentication)

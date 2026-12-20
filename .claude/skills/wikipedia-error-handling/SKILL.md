@@ -10,7 +10,7 @@ skill_discovery_hints:
   - keywords: ["error", "exception", "retry", "timeout", "connection", "failure", "debug"]
   - keywords: ["422", "parent revision", "model error", "Lift Wing error"]
   - keywords: ["SPARQL timeout", "query timeout", "504", "gateway"]
-last_verified: 2026-10-04
+last_verified: 2026-12-17
 ---
 
 > ⚠️ **User-Agent required:** All API calls below need a descriptive `User-Agent` header. See the **[wikimedia-api-access](../wikimedia-api-access/SKILL.md)** skill for the correct format and rate-limiting patterns.
@@ -52,7 +52,7 @@ Wikimedia enforces rate limits at **two levels** simultaneously — you can hit 
 
 | Service | Anonymous Limit | Authenticated Limit | Granularity |
 |---------|:---------------:|:------------------:|:------------|
-| Action API | 200 req/s (burst), 50 req/s (sustained) | Higher for bots | Per IP + User-Agent |
+| Action API | unidentified: 10 req/min; compliant UA only: 200 req/min | authenticated (logged-in session): 2000 req/min; exempt with bot flag/WMCS | Per IP + User-Agent |
 | REST API | No documented hard limit, but aggressive 429 enforcement | Same | Per IP + User-Agent |
 | SPARQL (WDQS) | 1 query per ~second (variable), 60s processing per 60s window | Same | Per User-Agent + IP pair |
 | Lift Wing ML | 50,000 req/h, 15 req/s | 100,000 req/h, 100 req/s (OAuth) | Per IP (anon) or token (auth) |

@@ -291,7 +291,7 @@ the endpoint path includes the model name.
 |---|---|---|
 | Article quality | `{wiki}-articlequality:predict` | Active — predicts FA/GA/B/C/Start/Stub |
 | Draft quality | `{wiki}-draftquality:predict` | Active |
-| Language-agnostic quality | `articlequality-language-agnostic:predict` | Active |
+| Article quality (modern) | `articlequality:predict` | Active — named `articlequality` (not `articlequality-language-agnostic`); see wikimedia-ml-services |
 
 #### Article Topic
 | Model | Endpoint | Status |
@@ -310,12 +310,12 @@ the endpoint path includes the model name.
 #### Other Models
 | Model | Endpoint | Status |
 |---|---|---|
-| Readability | `readability:predict` | Active |
+| Readability | `readability:predict` | ⚠️ 404 since 2026-12-15 (currently unavailable) |
 | Reference need | `reference-need:predict` | Active |
 | Reference risk | `reference-risk:predict` | Active |
 | Language identification | `language-identification:predict` | Active |
-| Content translation | `content-translation-recommendation:predict` | Active |
-| Article descriptions | `article-descriptions:predict` | Active |
+| Content translation | GET REST `/service/lw/recommendation/api/v1/translation` | Active (REST API, not a `:predict` inference model) |
+| Article descriptions | `article-descriptions:predict` | ⚠️ 404 since 2026-12-15 (currently unavailable) |
 | Article country | `article-country:predict` | Active |
 
 ### Usage
