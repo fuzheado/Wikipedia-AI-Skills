@@ -1,282 +1,298 @@
 {
-  "generated_at": "2026-12-17T00:00:00Z",
-  "note": "Canonical hard numbers asserted by the skill corpus. Extracted from the prose of .claude/skills and checked against the source URL on 2026-12-17. 'verification' records whether the value was fetched live from the source that day ('live') or taken from the cited document read-only ('read-only'). verify-claims.py compares numeric claims found by each entry's 'patterns' with canonical_value/unit; a per-line 'claim: allow - <reason>' marker suppresses a known intentional variant.",
-  "entries": [
-    {
-      "topic": "gateway_rate_unidentified",
-      "canonical_value": 10,
-      "unit": "req/min",
-      "source_url": "https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "unidentified",
-        "IP only",
-        "No auth (read-only)"
-      ],
-      "patterns": [
-        "(?i)(?:unidentified|IP[- ]only)[^\\n;]{0,45}?(?P<value>[\\d,]+)\\s*(?P<unit>req/min|req/s|requests?/(?:min(?:ute)?|s(?:ec(?:ond)?)?)|/(?:min|s))",
-        "(?i)No auth \\(read-only\\)[^\\n;]{0,15}?(?P<value>[\\d,]+)\\s*(?P<unit>req/min|req/s|/(?:min|s))"
-      ],
-      "note": "2026 REST-gateway class table: unidentified (IP only) = 10 req/min."
-    },
-    {
-      "topic": "gateway_rate_ua_only",
-      "canonical_value": 200,
-      "unit": "req/min",
-      "source_url": "https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "compliant User-Agent only",
-        "UA-only class"
-      ],
-      "patterns": [
-        "(?i)(?:Compliant User-Agent only|UA-only class|compliant UA only|User-Agent only)[^\\n;]{0,30}?(?P<value>[\\d,]+)\\s*(?P<unit>req/min|req/s|/(?:min|s))"
-      ],
-      "note": "2026 REST-gateway class table: user-agent only = 200 req/min (unauthenticated web browser is also 200/min)."
-    },
-    {
-      "topic": "gateway_rate_authenticated",
-      "canonical_value": 2000,
-      "unit": "req/min",
-      "source_url": "https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "authenticated (logged-in session)",
-        "authenticated (bot password + cookies)"
-      ],
-      "patterns": [
-        "(?i)(?:Authenticated \\(logged-in session\\)|authenticated \\(bot password \\+ cookies\\))[^\\n;]{0,20}?(?P<value>[\\d,]+)\\s*(?P<unit>req/min|req/s|/(?:min|s))"
-      ],
-      "note": "2026 REST-gateway class table: established authenticated editors = 2000 req/min; bot-flag and WMCS are exempt."
-    },
-    {
-      "topic": "action_api_burst_rate",
-      "canonical_value": 200,
-      "unit": "req/min",
-      "source_url": "https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "Action API burst/sustained limits"
-      ],
-      "patterns": [
-        "(?i)Action API[^\\n]{0,160}?(?P<value>[\\d,]+)\\s*(?P<unit>req/s|req/min)[^\\n]{0,25}?(?:burst|sustained)"
-      ],
-      "note": "No 200 req/s burst or 50 req/s sustained limit exists in the current docs: the gateway class for a compliant UA is 200 req/min and Robot policy etiquette is <5 req/s. Former 200 req/s / 50 req/s table rows were wrong."
-    },
-    {
-      "topic": "liftwing_rate_anonymous",
-      "canonical_value": 15,
-      "unit": "req/s",
-      "source_url": "https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/API/External_usage",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "Lift Wing anonymous 15 req/s"
-      ],
-      "patterns": [
-        "(?i)(?P<value>[\\d,]+)\\s*(?P<unit>req/s)\\s+anonymous\\b",
-        "(?i)Anonymous:\\s*(?P<value>[\\d,]+)\\s*(?P<unit>req/s)",
-        "(?i)Lift Wing ML[^\\n]{0,30}?50,000\\s*req/h,\\s*(?P<value>[\\d,]+)\\s*(?P<unit>req/s)"
-      ],
-      "note": "Lift Wing external usage table: anonymous = 50,000 req/h, 15 req/s."
-    },
-    {
-      "topic": "liftwing_rate_authenticated",
-      "canonical_value": 100,
-      "unit": "req/s",
-      "source_url": "https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/API/External_usage",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "Lift Wing authenticated 100 req/s"
-      ],
-      "patterns": [
-        "(?i)(?P<value>[\\d,]+)\\s*(?P<unit>req/s)\\s+authenticated\\b",
-        "(?i)Authenticated:\\s*(?P<value>[\\d,]+)\\s*(?P<unit>req/s)",
-        "(?i)(?P<value>[\\d,]+)\\s*(?P<unit>req/s)\\s*\\(OAuth\\)",
-        "(?i)Authenticate[^\\n]{0,30}?(?P<value>[\\d,]+)\\s*(?P<unit>req/s)",
-        "(?i)raise the ceiling to (?P<value>[\\d,]+)\\s*(?P<unit>req/s)"
-      ],
-      "note": "Lift Wing external usage table: authenticated = 100,000 req/h, 100 req/s."
-    },
-    {
-      "topic": "liftwing_llm_public_rate",
-      "canonical_value": 100,
-      "unit": "req/hour",
-      "source_url": "https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/Large_Language_Models",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "LiftWingLLM public 100 req/hour"
-      ],
-      "patterns": [
-        "(?i)Public / anonymous[^\\n]{0,20}?\\*\\*(?P<value>[\\d,]+)\\s*req/hour\\*\\*",
-        "(?i)(?:public|anonymous public access:)[^\\n]{0,25}?(?P<value>[\\d,]+)\\s*(?P<unit>req/hour|requests/hour|req/h)",
-        "(?i)(?P<value>[\\d,]+)\\s*req/hour\\s+(?:cap|budget)",
-        "(?i)anonymous (?P<value>[\\d,]+)\\s*(?P<unit>req/hour|req/h)"
-      ],
-      "note": "LiftWingLLM policy (phab T426749): public/anonymous budget is 100 requests/hour, shared across all llm-* models."
-    },
-    {
-      "topic": "qwen38_context_window",
-      "canonical_value": 262144,
-      "unit": "tokens",
-      "source_url": "https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/Large_Language_Models",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "llm-qwen38-27b context length"
-      ],
-      "patterns": [
-        "llm-qwen38-27b[^\\n]{0,160}?(?P<value>[\\d,]+)\\s*K?\\s*tokens",
-        "\\|\\s*`?llm-qwen38-27b`?\\s*\\|[^\\n]*?\\|\\s*\\*\\*(?P<value>[\\d,]+)\\*\\*\\s*\\|",
-        "(?P<value>[\\d,]{4,})\\s+claimed for\\s+`?llm-qwen38-27b`?",
-        "(?P<value>[\\d,]{4,})\\s+tokens?\\s+on\\s+`?llm-qwen38-27b`?"
-      ],
-      "note": "Live Wikisource/Wikitech public model table says 262,144; the page's older deployment table still says 32,768 for the same model, and the 2026-10-16 probe measured a 32,768 ceiling before the 2026-11-27 raise. The skill keeps both facts labelled."
-    },
-    {
-      "topic": "qwen36_context_window",
-      "canonical_value": 32768,
-      "unit": "tokens",
-      "source_url": "https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/Large_Language_Models",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "llm-qwen36-27b context length"
-      ],
-      "patterns": [
-        "llm-qwen36-27b[^\\n]{0,160}?(?P<value>[\\d,]+)\\s*K?\\s*tokens",
-        "\\|\\s*`?llm-qwen36-27b`?\\s*\\|[^\\n]*?\\|\\s*\\*\\*(?P<value>[\\d,]+)\\*\\*\\s*\\|",
-        "(?P<value>[\\d,]+)\\s+on\\s+`?llm-qwen36-27b`?",
-        "(?P<value>[\\d,]+)\\s+tokens?\\s+on\\s+`?llm-qwen36-27b`?"
-      ],
-      "note": "Wikitech public model table: llm-qwen36-27b = 32,768 tokens (32K)."
-    },
-    {
-      "topic": "autoconfirmed_min_days",
-      "canonical_value": 4,
-      "unit": "days",
-      "source_url": "https://en.wikipedia.org/wiki/Wikipedia:User_groups",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "autoconfirmed account age"
-      ],
-      "patterns": [
-        "(?i)[Aa]utoconfirmed[^\\n]{0,70}?(?P<value>\\d+)\\s*\\+?\\s*days?\\b"
-      ],
-      "note": "English Wikipedia autoconfirmed: at least 10 edits and 4 days since the first edit (live Wikipedia:User_groups)."
-    },
-    {
-      "topic": "autoconfirmed_min_edits",
-      "canonical_value": 10,
-      "unit": "edits",
-      "source_url": "https://en.wikipedia.org/wiki/Wikipedia:User_groups",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "autoconfirmed edit count"
-      ],
-      "patterns": [
-        "(?i)[Aa]utoconfirmed[^\\n]{0,80}?(?P<value>[\\d,]+)\\s*\\+?\\s*edits?\\b"
-      ],
-      "note": "English Wikipedia autoconfirmed: 10 edits (not 500 \u2014 500 edits belongs to extended confirmed, with 30 days)."
-    },
-    {
-      "topic": "max_thumbnail_width",
-      "canonical_value": 3840,
-      "unit": "px",
-      "source_url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File:Example.jpg&prop=imageinfo&iiurlwidth=9000&format=json",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "iiurlwidth maximum"
-      ],
-      "patterns": [
-        "\\|\\s*(?:Default API / URL request|Logged-in users \\(via API\\)|SVG \\(any request\\)|PDF/DjVu \\(any request\\))\\s*\\|\\s*\\*\\*(?P<value>[\\d,]+)\\s*px\\*\\*\\s*\\|",
-        "largest allowed thumbnail \\(e\\.g\\., (?P<value>[\\d,]+)px"
-      ],
-      "note": "Live probe 2026-12-17: iiurlwidth=9000 returns warning 'must be between -1 and 3,840' and caps thumbwidth at 3840; $wgThumbnailSteps top rung is 3840. Older 2048/4096 table was stale."
-    },
-    {
-      "topic": "wdqs_query_timeout",
-      "canonical_value": 60,
-      "unit": "seconds",
-      "source_url": "https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/User_Manual",
-      "checked_at": "2026-12-17",
-      "verification": "read-only",
-      "aliases": [
-        "WDQS 60s query timeout"
-      ],
-      "patterns": [
-        "(?i)(?:SPARQL|WDQS)[^\\n]{0,130}?(?P<value>\\d+)\\s*s\\s*(?:timeout|processing per)"
-      ],
-      "note": "Read-only from the skill's citation of the WDQS manual (could not fetch the wiki page during this audit); 60s per query is the documented default."
-    },
-    {
-      "topic": "srlimit_max_user",
-      "canonical_value": 50,
-      "unit": "results",
-      "source_url": "https://www.mediawiki.org/wiki/API:Search",
-      "checked_at": "2026-12-17",
-      "verification": "read-only",
-      "aliases": [
-        "srlimit unprivileged max"
-      ],
-      "patterns": [
-        "(?i)srlimit[^\\n]{0,80}?max\\s+(?P<value>[\\d,]+)\\s+for unprivileged"
-      ],
-      "note": "Read-only from API:Search docs: default 10, max 50 for normal users, 500 for bots (apihighlimits)."
-    },
-    {
-      "topic": "srlimit_max_bots",
-      "canonical_value": 500,
-      "unit": "results",
-      "source_url": "https://www.mediawiki.org/wiki/API:Search",
-      "checked_at": "2026-12-17",
-      "verification": "read-only",
-      "aliases": [
-        "srlimit bot max"
-      ],
-      "patterns": [
-        "(?i)srlimit[^\\n]{0,90}?(?P<value>[\\d,]+)\\s+for bots"
-      ],
-      "note": "Read-only from API:Search docs: 500 results per call for bots."
-    },
-    {
-      "topic": "action_api_titles_batch",
-      "canonical_value": 50,
-      "unit": "titles",
-      "source_url": "https://www.mediawiki.org/wiki/API:Query",
-      "checked_at": "2026-12-17",
-      "verification": "read-only",
-      "aliases": [
-        "titles parameter batch limit"
-      ],
-      "patterns": [
-        "(?i)batches? under (?P<value>\\d+)[^\\n]{0,20}?titles"
-      ],
-      "note": "Read-only: Action API titles=/ids= limit is 50 per request for normal clients (500 for apihighlimits)."
-    },
-    {
-      "topic": "search_api_unauth_rate",
-      "canonical_value": 200,
-      "unit": "req/min",
-      "source_url": "https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits",
-      "checked_at": "2026-12-17",
-      "verification": "live",
-      "aliases": [
-        "CirrusSearch unauthenticated requests/second"
-      ],
-      "patterns": [
-        "(?i)(?:Unauthenticated|Bot/user-agent with contact):?\\*{0,2}\\s*~?(?P<value>[\\d,]+)\\s*(?:[\u2013-]\\s*[\\d,]+\\s*)?requests?/second"
-      ],
-      "note": "Search goes through the same 2026 gateway classes as the rest of the Action API: 200 req/min for a compliant User-Agent (~3.3 req/s), 10 req/min unidentified. The old single-digit/50-100 req/s figures exceed the enforced class."
-    }
-  ]
+ "generated_at": "2026-12-19T00:00:00Z",
+ "note": "Canonical hard numbers asserted by the skill corpus. Extracted from the prose of .claude/skills and checked against the source URL on 2026-12-17. 'verification' records whether the value was fetched live from the source that day ('live') or taken from the cited document read-only ('read-only'). verify-claims.py compares numeric claims found by each entry's 'patterns' with canonical_value/unit; a per-line 'claim: allow - <reason>' marker suppresses a known intentional variant.",
+ "entries": [
+  {
+   "topic": "gateway_rate_unidentified",
+   "canonical_value": 10,
+   "unit": "req/min",
+   "source_url": "https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "unidentified",
+    "IP only",
+    "No auth (read-only)"
+   ],
+   "patterns": [
+    "(?i)(?:unidentified|IP[- ]only)[^\\n;]{0,45}?(?P<value>[\\d,]+)\\s*(?P<unit>req/min|req/s|requests?/(?:min(?:ute)?|s(?:ec(?:ond)?)?)|/(?:min|s))",
+    "(?i)No auth \\(read-only\\)[^\\n;]{0,15}?(?P<value>[\\d,]+)\\s*(?P<unit>req/min|req/s|/(?:min|s))"
+   ],
+   "note": "2026 REST-gateway class table: unidentified (IP only) = 10 req/min."
+  },
+  {
+   "topic": "gateway_rate_ua_only",
+   "canonical_value": 200,
+   "unit": "req/min",
+   "source_url": "https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "compliant User-Agent only",
+    "UA-only class"
+   ],
+   "patterns": [
+    "(?i)(?:Compliant User-Agent only|UA-only class|compliant UA only|User-Agent only)[^\\n;]{0,30}?(?P<value>[\\d,]+)\\s*(?P<unit>req/min|req/s|/(?:min|s))"
+   ],
+   "note": "2026 REST-gateway class table: user-agent only = 200 req/min (unauthenticated web browser is also 200/min)."
+  },
+  {
+   "topic": "gateway_rate_authenticated",
+   "canonical_value": 2000,
+   "unit": "req/min",
+   "source_url": "https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "authenticated (logged-in session)",
+    "authenticated (bot password + cookies)"
+   ],
+   "patterns": [
+    "(?i)(?:Authenticated \\(logged-in session\\)|authenticated \\(bot password \\+ cookies\\))[^\\n;]{0,20}?(?P<value>[\\d,]+)\\s*(?P<unit>req/min|req/s|/(?:min|s))"
+   ],
+   "note": "2026 REST-gateway class table: established authenticated editors = 2000 req/min; bot-flag and WMCS are exempt."
+  },
+  {
+   "topic": "action_api_burst_rate",
+   "canonical_value": 200,
+   "unit": "req/min",
+   "source_url": "https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "Action API burst/sustained limits"
+   ],
+   "patterns": [
+    "(?i)Action API[^\\n]{0,160}?(?P<value>[\\d,]+)\\s*(?P<unit>req/s|req/min)[^\\n]{0,25}?(?:burst|sustained)"
+   ],
+   "note": "No 200 req/s burst or 50 req/s sustained limit exists in the current docs: the gateway class for a compliant UA is 200 req/min and Robot policy etiquette is <5 req/s. Former 200 req/s / 50 req/s table rows were wrong."
+  },
+  {
+   "topic": "liftwing_rate_anonymous",
+   "canonical_value": 15,
+   "unit": "req/s",
+   "source_url": "https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/API/External_usage",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "Lift Wing anonymous 15 req/s"
+   ],
+   "patterns": [
+    "(?i)(?P<value>[\\d,]+)\\s*(?P<unit>req/s)\\s+anonymous\\b",
+    "(?i)Anonymous:\\s*(?P<value>[\\d,]+)\\s*(?P<unit>req/s)",
+    "(?i)Lift Wing ML[^\\n]{0,30}?50,000\\s*req/h,\\s*(?P<value>[\\d,]+)\\s*(?P<unit>req/s)"
+   ],
+   "note": "Lift Wing external usage table: anonymous = 50,000 req/h, 15 req/s."
+  },
+  {
+   "topic": "liftwing_rate_authenticated",
+   "canonical_value": 100,
+   "unit": "req/s",
+   "source_url": "https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/API/External_usage",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "Lift Wing authenticated 100 req/s"
+   ],
+   "patterns": [
+    "(?i)(?P<value>[\\d,]+)\\s*(?P<unit>req/s)\\s+authenticated\\b",
+    "(?i)Authenticated:\\s*(?P<value>[\\d,]+)\\s*(?P<unit>req/s)",
+    "(?i)(?P<value>[\\d,]+)\\s*(?P<unit>req/s)\\s*\\(OAuth\\)",
+    "(?i)Authenticate[^\\n]{0,30}?(?P<value>[\\d,]+)\\s*(?P<unit>req/s)",
+    "(?i)raise the ceiling to (?P<value>[\\d,]+)\\s*(?P<unit>req/s)"
+   ],
+   "note": "Lift Wing external usage table: authenticated = 100,000 req/h, 100 req/s."
+  },
+  {
+   "topic": "liftwing_llm_public_rate",
+   "canonical_value": 100,
+   "unit": "req/hour",
+   "source_url": "https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/Large_Language_Models",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "LiftWingLLM public 100 req/hour"
+   ],
+   "patterns": [
+    "(?i)Public / anonymous[^\\n]{0,20}?\\*\\*(?P<value>[\\d,]+)\\s*req/hour\\*\\*",
+    "(?i)(?:public|anonymous public access:)[^\\n]{0,25}?(?P<value>[\\d,]+)\\s*(?P<unit>req/hour|requests/hour|req/h)",
+    "(?i)(?P<value>[\\d,]+)\\s*req/hour\\s+(?:cap|budget)",
+    "(?i)anonymous (?P<value>[\\d,]+)\\s*(?P<unit>req/hour|req/h)"
+   ],
+   "note": "LiftWingLLM policy (phab T426749): public/anonymous budget is 100 requests/hour, shared across all llm-* models."
+  },
+  {
+   "topic": "qwen38_context_window",
+   "canonical_value": 262144,
+   "unit": "tokens",
+   "source_url": "https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/Large_Language_Models",
+   "checked_at": "2026-12-19",
+   "verification": "live",
+   "aliases": [
+    "llm-qwen38-27b context length"
+   ],
+   "patterns": [
+    "llm-qwen38-27b[^\\n]{0,160}?(?P<value>[\\d,]+)\\s*K?\\s*tokens",
+    "\\|\\s*`?llm-qwen38-27b`?\\s*\\|[^\\n]*?\\|\\s*\\*\\*(?P<value>[\\d,]+)\\*\\*\\s*\\|",
+    "(?P<value>[\\d,]{4,})\\s+claimed for\\s+`?llm-qwen38-27b`?",
+    "(?P<value>[\\d,]{4,})\\s+tokens?\\s+on\\s+`?llm-qwen38-27b`?"
+   ],
+   "note": "Live Wikisource/Wikitech public model table says 262,144; the page's older deployment table still says 32,768 for the same model, and the 2026-10-16 probe measured a 32,768 ceiling before the 2026-11-27 raise. The skill keeps both facts labelled. Second source, 2026-12-19: deployment settings helmfile.d/ml-services/llm/values-ml-serve-eqiad.yaml sets --max-model-len 262144. The llm-batch copy of qwen38-27b sets 32768. Still no long-prompt probe."
+  },
+  {
+   "topic": "qwen36_context_window",
+   "canonical_value": 32768,
+   "unit": "tokens",
+   "source_url": "https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/Large_Language_Models",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "llm-qwen36-27b context length"
+   ],
+   "patterns": [
+    "llm-qwen36-27b[^\\n]{0,160}?(?P<value>[\\d,]+)\\s*K?\\s*tokens",
+    "\\|\\s*`?llm-qwen36-27b`?\\s*\\|[^\\n]*?\\|\\s*\\*\\*(?P<value>[\\d,]+)\\*\\*\\s*\\|",
+    "(?P<value>[\\d,]+)\\s+on\\s+`?llm-qwen36-27b`?",
+    "(?P<value>[\\d,]+)\\s+tokens?\\s+on\\s+`?llm-qwen36-27b`?"
+   ],
+   "note": "Wikitech public model table: llm-qwen36-27b = 32,768 tokens (32K)."
+  },
+  {
+   "topic": "autoconfirmed_min_days",
+   "canonical_value": 4,
+   "unit": "days",
+   "source_url": "https://en.wikipedia.org/wiki/Wikipedia:User_groups",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "autoconfirmed account age"
+   ],
+   "patterns": [
+    "(?i)[Aa]utoconfirmed[^\\n]{0,70}?(?P<value>\\d+)\\s*\\+?\\s*days?\\b"
+   ],
+   "note": "English Wikipedia autoconfirmed: at least 10 edits and 4 days since the first edit (live Wikipedia:User_groups)."
+  },
+  {
+   "topic": "autoconfirmed_min_edits",
+   "canonical_value": 10,
+   "unit": "edits",
+   "source_url": "https://en.wikipedia.org/wiki/Wikipedia:User_groups",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "autoconfirmed edit count"
+   ],
+   "patterns": [
+    "(?i)[Aa]utoconfirmed[^\\n]{0,80}?(?P<value>[\\d,]+)\\s*\\+?\\s*edits?\\b"
+   ],
+   "note": "English Wikipedia autoconfirmed: 10 edits (not 500 \u2014 500 edits belongs to extended confirmed, with 30 days)."
+  },
+  {
+   "topic": "max_thumbnail_width",
+   "canonical_value": 3840,
+   "unit": "px",
+   "source_url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File:Example.jpg&prop=imageinfo&iiurlwidth=9000&format=json",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "iiurlwidth maximum"
+   ],
+   "patterns": [
+    "\\|\\s*(?:Default API / URL request|Logged-in users \\(via API\\)|SVG \\(any request\\)|PDF/DjVu \\(any request\\))\\s*\\|\\s*\\*\\*(?P<value>[\\d,]+)\\s*px\\*\\*\\s*\\|",
+    "largest allowed thumbnail \\(e\\.g\\., (?P<value>[\\d,]+)px"
+   ],
+   "note": "Live probe 2026-12-17: iiurlwidth=9000 returns warning 'must be between -1 and 3,840' and caps thumbwidth at 3840; $wgThumbnailSteps top rung is 3840. Older 2048/4096 table was stale."
+  },
+  {
+   "topic": "wdqs_query_timeout",
+   "canonical_value": 60,
+   "unit": "seconds",
+   "source_url": "https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/User_Manual",
+   "checked_at": "2026-12-17",
+   "verification": "read-only",
+   "aliases": [
+    "WDQS 60s query timeout"
+   ],
+   "patterns": [
+    "(?i)(?:SPARQL|WDQS)[^\\n]{0,130}?(?P<value>\\d+)\\s*s\\s*(?:timeout|processing per)"
+   ],
+   "note": "Read-only from the skill's citation of the WDQS manual (could not fetch the wiki page during this audit); 60s per query is the documented default."
+  },
+  {
+   "topic": "srlimit_max_user",
+   "canonical_value": 50,
+   "unit": "results",
+   "source_url": "https://www.mediawiki.org/wiki/API:Search",
+   "checked_at": "2026-12-17",
+   "verification": "read-only",
+   "aliases": [
+    "srlimit unprivileged max"
+   ],
+   "patterns": [
+    "(?i)srlimit[^\\n]{0,80}?max\\s+(?P<value>[\\d,]+)\\s+for unprivileged"
+   ],
+   "note": "Read-only from API:Search docs: default 10, max 50 for normal users, 500 for bots (apihighlimits)."
+  },
+  {
+   "topic": "srlimit_max_bots",
+   "canonical_value": 500,
+   "unit": "results",
+   "source_url": "https://www.mediawiki.org/wiki/API:Search",
+   "checked_at": "2026-12-17",
+   "verification": "read-only",
+   "aliases": [
+    "srlimit bot max"
+   ],
+   "patterns": [
+    "(?i)srlimit[^\\n]{0,90}?(?P<value>[\\d,]+)\\s+for bots"
+   ],
+   "note": "Read-only from API:Search docs: 500 results per call for bots."
+  },
+  {
+   "topic": "action_api_titles_batch",
+   "canonical_value": 50,
+   "unit": "titles",
+   "source_url": "https://www.mediawiki.org/wiki/API:Query",
+   "checked_at": "2026-12-17",
+   "verification": "read-only",
+   "aliases": [
+    "titles parameter batch limit"
+   ],
+   "patterns": [
+    "(?i)batches? under (?P<value>\\d+)[^\\n]{0,20}?titles"
+   ],
+   "note": "Read-only: Action API titles=/ids= limit is 50 per request for normal clients (500 for apihighlimits)."
+  },
+  {
+   "topic": "search_api_unauth_rate",
+   "canonical_value": 200,
+   "unit": "req/min",
+   "source_url": "https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits",
+   "checked_at": "2026-12-17",
+   "verification": "live",
+   "aliases": [
+    "CirrusSearch unauthenticated requests/second"
+   ],
+   "patterns": [
+    "(?i)(?:Unauthenticated|Bot/user-agent with contact):?\\*{0,2}\\s*~?(?P<value>[\\d,]+)\\s*(?:[\u2013-]\\s*[\\d,]+\\s*)?requests?/second"
+   ],
+   "note": "Search goes through the same 2026 gateway classes as the rest of the Action API: 200 req/min for a compliant User-Agent (~3.3 req/s), 10 req/min unidentified. The old single-digit/50-100 req/s figures exceed the enforced class."
+  },
+  {
+   "topic": "clef_omni_context_window",
+   "canonical_value": 65536,
+   "unit": "tokens",
+   "source_url": "https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/Large_Language_Models",
+   "checked_at": "2026-12-19",
+   "verification": "live",
+   "aliases": [
+    "llm-clef-omni context"
+   ],
+   "patterns": [
+    "llm-clef-omni[^\\n]{0,160}?(?P<value>[\\d,]{4,})\\s*-?\\s*tokens?",
+    "llm-clef-omni[^\\n]{0,80}?\\|\\s*\\*{0,2}(?P<value>[\\d,]{4,})\\*{0,2}\\s*\\|"
+   ],
+   "note": "From Wikitech rev 2495017 (2026-12-17) and the deployment settings helmfile.d/ml-services/llm/values-ml-serve-eqiad.yaml (--max-model-len 65536), both read 2026-12-19. Not exercised with a 65K prompt."
+  }
+ ]
 }

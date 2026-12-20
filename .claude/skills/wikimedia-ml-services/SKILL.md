@@ -1,6 +1,6 @@
 ---
 name: wikimedia-ml-services
-description: LiftWing/ORES API endpoints incl. quality, revert risk, topics, references, langid, LLM chat (Qwen) and DECISION models (clef-flash via :predict). Read before probing any LiftWing route.
+description: LiftWing/ORES API endpoints incl. quality, revert risk, topics, references, langid, LLM chat (Qwen) and DECISION models (clef-flash via :predict, clef-omni via /openai/v1/systemone). Read before probing any LiftWing route.
 depends_on: [wikimedia-api-access]
 license: MIT
 compatibility: opencode
@@ -14,7 +14,7 @@ skill_discovery_hints:
   - keywords: ["translation", "content translation", "cross-language", "recommendation"]
   - keywords: ["LLM", "chat completions", "Qwen", "OpenAI-compatible", "text generation", "LiftWing Studio", "large language model"]
   - keywords: ["429", "rate limited", "rate limit", "Toolforge", "high-throughput", "burst", "LLM testing"]
-last_verified: 2026-12-15
+last_verified: 2026-12-19
 ---
 
 > 🛑 **Read this BEFORE writing a probe or a request.** The endpoint contracts are in
@@ -91,7 +91,9 @@ Replace `{wiki}` with the wiki code (e.g., `enwiki`, `frwiki`, `arwiki`). Availa
 ## Reference: LiftWing Large Language Models (chat completions)
 
 LiftWing also hosts **open-weight LLM chat models** — a different service from
-the scoring models above (OpenAI-compatible chat API, not `:predict` POSTs).
+the scoring models above (OpenAI-compatible chat API, not `:predict` POSTs). Since the
+LLMInferenceService move, `:predict` answers 404 for every `llm-*` chat model — see
+`references/lift-wing-llm.md` for the per-model route table (probed 2026-12-19).
 Quickstart: the [Wikimania 2026 page](https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/Large_Language_Models/Wikimania_2026);
 full platform reference: the [main LLM docs](https://wikitech.wikimedia.org/wiki/Machine_Learning/LiftWing/Large_Language_Models).
 ⚠️ The Wikimania page is a **frozen hackathon quickstart** (last edited 2026-08-12): its capability
@@ -100,7 +102,7 @@ main docs (and the notes below) for anything current.
 
 Lift Wing hosts **three kinds of model**, and they do not share a calling convention: the
 **scoring models** (`:predict`, see the reference tables above), the **chat models** (OpenAI route,
-below), and **task-specific decision models** — `llm-clef-flash`, `:predict`-only, no OpenAI route
+below), and **task-specific decision models** — `llm-clef-flash` (`:predict`-only) and `llm-clef-omni` (`/openai/v1/systemone`-only), neither answering chat completions
 and not in Studio ([`references/clef-flash-decision-models.md`](references/clef-flash-decision-models.md)).
 
 | Model | Card | Context | Notes |
@@ -109,7 +111,9 @@ and not in Studio ([`references/clef-flash-decision-models.md`](references/clef-
 | `llm-qwen36-27b` | [Qwen3.6-27B-FP8](https://huggingface.co/Qwen/Qwen3.6-27B-FP8) | 32K tokens | 27B chat model; previously largest public model; still works |
 | `llm-qwen38-27b` | [Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) | **262,144** tokens (Wikitech, 2026-11-27); 32,768 until then | Newer 27B public model; the context length was raised after the 2026-10-16 probe that measured a 32K ceiling |
 
-The public Wikitech table also lists `llm-gpt-oss-safeguard-20b` (OpenAI gpt-oss-safeguard, ~20B MoE, 16K context, 2 GPUs TP) as a public safeguard/policy-violation classifier. **Its OpenAI chat route does not work** — HTTP 404 on 2026-10-07 and re-confirmed 2026-10-16 — but it is reachable on the KServe route: `POST …/llm-gpt-oss-safeguard-20b:predict` with `{"messages": [{"role": "user", "content": "…"}]}` returns HTTP 200 in 1.4–2.2 s with `{"reasoning": …, "verdict": …}` (verified 2026-10-16). Use `:predict`, not an OpenAI client, and treat it as a classifier rather than a chat model.
+The public Wikitech table also lists `llm-gpt-oss-safeguard-20b` (OpenAI gpt-oss-safeguard, ~20B MoE, 16K context, 2 GPUs TP) as a public safeguard/policy-violation classifier. **Route note (changed 2026-12): the OpenAI chat route is now the live one and `:predict` is gone.** In 2026-10 it was the other way round (chat 404, `:predict` 200); after the move to LLMInferenceService, Wikitech rev 2495017 (2026-12-17) states that `:predict` is removed for the general-purpose and safeguard LLMs, and a probe on 2026-12-19 confirmed `:predict` → 404 and `…/llm-gpt-oss-safeguard-20b/openai/v1/chat/completions` → 200. The model always reasons (harmony format; control with `reasoning_effort`) and returns the reasoning in a separate `reasoning` field, not in `content`. Treat it as a classifier rather than a general chat model.
+
+**`llm-clef-omni` is the second public decision model**: 65,536-token context, text + images (no audio), served natively by vLLM 0.32, and reachable **only** on the structured-decisions route `POST …/llm-clef-omni/openai/v1/systemone` (`model`, `state`, `questions`) — no chat completions, `:predict` → 404 (probed 2026-12-19). Caps: at most **64 questions per request**, 26 options per `choice`, 10 levels per `score`; above them the server returns 400 before inference.
 
 The Qwen models are multilingual and instruction-tuned; responses stream token-by-token.
 

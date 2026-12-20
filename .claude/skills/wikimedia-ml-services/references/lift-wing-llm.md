@@ -25,12 +25,13 @@ task-specific (API, **not** in Studio), and internal (neither).
 | `llm-qwen3-14b` | Qwen3-14B-FP8 | FP8 + FP8 KV | 16,384 | 1 | Default general-purpose chat model |
 | `llm-qwen36-27b` | Qwen3.6-27B-FP8 | FP8 + FP8 KV | 32,768 | 1 | Still served; text-only (multimodal disabled) |
 | `llm-qwen38-27b` | Qwen3.8-27B-FP8 | FP8 + FP8 KV | **262,144** | 1 | Wikitech raised the context length to 262,144 on **2026-11-27** (ISarantopoulos-WMF). The 2026-10-16 measurement (`32,769`-token prompt → `VLLMValidationError … maximum context length is 32768`) described the earlier serving config and is superseded; this skill has not re-probed the larger window |
-| `llm-gpt-oss-safeguard-20b` | gpt-oss-safeguard-20b, ~20B MoE | MXFP4 | 16,384 | 2 (TP) | Public safeguard/policy-violation classifier. **Chat route 404s**, but `…:predict` with `{"messages": […]}` works (HTTP 200, 1.4–2.2 s, returns `{"reasoning": …, "verdict": …}`) — verified 2026-10-16 |
+| `llm-gpt-oss-safeguard-20b` | gpt-oss-safeguard-20b, ~20B MoE | MXFP4 | 16,384 | 2 (TP) | Public safeguard/policy-violation classifier. **Chat route is the live one** (HTTP 200, re-probed 2026-12-19); `:predict` on this model now answers 404 per the LLMInferenceService move (Wikitech rev 2495017, 2026-12-17). Always reasons (harmony format) — set effort with `reasoning_effort` |
 
 ### Public — task-specific (API, NOT in Studio)
 | Model ID | Type | Precision | Context | GPUs | Notes |
 |---|---|---|---|---|---|
-| `llm-clef-flash` | Decision model — [clef-flash](https://huggingface.co/Cloudflare/clef-flash) 9B multimodal | BF16 | 16,384 | 1 | **`:predict` only** — no OpenAI route (404), not in Studio, HF transformers backend (no vLLM). Typed `questions` in, one probability/expected value per question out. Full contract, caps, timings: `clef-flash-decision-models.md` |
+| `llm-clef-flash` | Decision model — [clef-flash](https://huggingface.co/Cloudflare/clef-flash) 9B multimodal | BF16 | 16,384 | 1 | **`:predict` only** — no OpenAI route (404), not in Studio. On vLLM since 2026-12-18 (deployment commit `51e556bd6`, model-server image using vLLM 0.32) — the backend moved off HF transformers, so treat the timings below as pre-move. Typed `questions` in, one probability/expected value per question out. Full contract, caps, timings: `clef-flash-decision-models.md` |
+| `llm-clef-omni` | Decision model — [clef-omni](https://huggingface.co/Cloudflare/clef-omni), Qwen3-Omni-30B-A3B backbone (MoE ~35B total / ~3B active) | multimodal: text + images, no audio | **65,536** | 1 | **Structured-decisions endpoint only** — `/openai/v1/systemone`; no chat completions, `:predict` 404 (probed 2026-12-19). Served natively by vLLM 0.32. Caps: **≤64 questions per request**, 26 options per `choice`, 10 levels per `score` — above them the server returns 400 before inference. Added by Wikitech rev 2495017 (2026-12-17) |
 
 ### Internal (NOT public, NOT in Studio)
 
@@ -38,7 +39,7 @@ task-specific (API, **not** in Studio), and internal (neither).
 |---|---|---|---|
 | `cope-b-a4b` | Zentropi CoPE-B, 26B MoE / ~4B active | bf16 | policy-violation detection |
 | `cope-a-9b` | Zentropi CoPE-A, 9B (Gemma-2-9b LoRA) | bf16 | policy-violation (experimental ns) |
-| `qwen3-embedding` | Qwen3-Embedding-0.6B | fp16 | text embeddings (not a chat model) |
+| ~~`qwen3-embedding`~~ | Qwen3-Embedding-0.6B | fp16 | **removed from the deployment 2026-12-01** (deployment-charts commit `5081dc61b` "remove qwen3-embedding model"); Wikitech still lists it (stale). Public `:predict` 404 either way — internal models are not publicly routed |
 | `jina-embedding` | jina-embeddings-v5-text-nano 0.2B | bf16 | text embeddings (not a chat model) |
 
 ## Endpoint
@@ -65,19 +66,42 @@ Note: the LiftWing OpenAPI spec (`/service/lw/specs/openapi.yaml`) now includes 
 
 ### Which route does this model use?
 
-Every `llm-*` model is `:predict`-capable, but the payload differs by model, and only the chat
-models answer the OpenAI route. Check before wiring a client (all four verified 2026-10-16):
+**The `:predict` route is gone for the LLM chat models** (Wikitech rev 2495017, 2026-12-17:
+*"`:predict` is removed for the general-purpose and safeguard LLMs … Since the move to
+LLMInferenceService, `llm-qwen3-14b`, `llm-qwen36-27b`, `llm-qwen38-27b` and
+`llm-gpt-oss-safeguard-20b` return `404` for `:predict`. Use the OpenAI endpoints."*). Probed
+2026-12-19: all four `:predict` calls → 404, chat route → 200/405. This also breaks the old
+"does the model exist" probe: **POST `:predict` with `{}` no longer tells you anything about a
+chat model.** Use a route-specific test instead (GET a route: 405 = route exists, 404 = absent).
 
-| Model | OpenAI chat route | KServe `:predict` payload |
-|---|---|---|
-| `llm-qwen3-14b`, `llm-qwen36-27b`, `llm-qwen38-27b` | ✅ 200 | `{"model": …, "prompt": "<string>", "max_tokens": N}` → `{"model_name", "response", "prompt_tokens", "completion_tokens"}`. Sending `messages` here → 400 `Expected a 'prompt' field (string) in the payload.` |
-| `llm-gpt-oss-safeguard-20b` | ❌ 404 | `{"messages": [{"role": "user", "content": …}]}` → 200 `{"reasoning", "verdict"}` (1.4–2.2 s) |
-| `llm-clef-flash` | ❌ 404 | state + typed `questions` (+ optional base64 `images`) — see `clef-flash-decision-models.md` |
+| Model | `/openai/v1/chat/completions` | `/openai/v1/systemone` | KServe `:predict` |
+|---|---|---|---|
+| `llm-qwen3-14b`, `llm-qwen36-27b`, `llm-qwen38-27b` | ✅ live (200) | ❌ | ❌ 404 since the LLMInferenceService move |
+| `llm-gpt-oss-safeguard-20b` | ✅ live (200, re-probed 2026-12-19) | ❌ | ❌ 404 |
+| `llm-clef-flash` | ❌ 404 | ❌ (it uses `:predict`) | ✅ the only route — needs a `state` field (400 without) |
+| `llm-clef-omni` | ❌ 404 | ✅ the only route | ❌ 404 |
+
+**`systemone` is not a decision-model marker.** It answers for every model on the LLMInferenceService class: an empty POST returns 400 (validation) for the Qwen models and `llm-gpt-oss-safeguard-20b` as well, and a real call on 2026-12-19 returned HTTP 200 with a `structured_decision` from **`llm-qwen3-14b`** too. Only Wikitech's per-model table says which model is *documented* for structured decisions. Probe routes with an empty POST (404 = absent); a GET returning 405 proves nothing, because the gateway 405s every `/openai/v1/*` path on these models.
 
 Internal clients and deployment charts should use the in-cluster KServe endpoint
 `https://inference.svc.eqiad.wmnet:30443/v1/models/<model>:predict` with its `Host` header —
 **eqiad, not `inference.discovery.wmnet`**, which can resolve to codfw and 404 (Wikitech
 §"KServe Predict Endpoint").
+
+### Reasoning controls (documented 2026-12-17, Wikitech rev 2495017)
+
+An earlier note here said thinking controls were undocumented and possibly ignored. They are documented now:
+
+- **Qwen models: thinking is off by default.** Enable it with `"chat_template_kwargs": {"enable_thinking": true}`.
+- **`llm-gpt-oss-safeguard-20b` always reasons** (harmony format); control the depth with `reasoning_effort`.
+- The reasoning comes back in a **separate `reasoning` field of the message, not in `content`** — do not parse it out of the answer text, and do not assume `content` is empty because `reasoning` is present.
+
+## Batch copies (`llm-batch` namespace)
+
+Some models have a batch copy whose flags are **not** identical to the serving copy. From
+`helmfile.d/ml-services/llm-batch/values-ml-serve-eqiad.yaml` (read 2026-12-19): the batch copy
+of `llm-qwen38-27b` sets **`--max-model-len 32768`** while the serving copy sets 262,144 — do
+not carry the 262,144 figure into a batch job. The `clef-omni` batch copy keeps 65,536.
 
 ## Rate limits (policy `LiftWingLLM`, phab T426749)
 | Client class | Limit | Who |
@@ -88,6 +112,15 @@ Internal clients and deployment charts should use the in-cluster KServe endpoint
 | Approved bot | effectively unlimited | JWT auth |
 
 LiftWing Studio runs on Cloud VPS, so it rides the unlimited tier (the gateway sees Studio as one WMCS client).
+
+## When you get a 5xx
+
+Wikimedia's [robot policy](https://wikitech.wikimedia.org/wiki/Robot_policy) says, under
+*Rules for other resources*: **"Pause crawling for at least 15 minutes if you receive a 5xx
+status code."** That section is written for crawlers of other resources, not for the API
+rules, so applying it to LiftWing is a conservative reading — do it anyway: pause the worker
+for ≥15 minutes instead of retrying immediately. (This replaces the earlier "one retry after a
+503" advice in the clef-flash reference.)
 
 ## Capabilities vs limitations
 | Works today | Not yet |
@@ -160,6 +193,8 @@ it as one WMCS client), so any per-user limits are Studio's own.
 - Related phab: T426749 (rate limits), T431136 (vLLM metrics), T431554/T431851 (benchmarking/load-testing), T421461 (safeguard model pinning).
 
 ## Live tests
+
+- **2026-12-19 (routing re-probe after the LLMInferenceService move):** `:predict` with `{}` → **404** for `llm-qwen3-14b`, `llm-qwen36-27b`, `llm-qwen38-27b` and `llm-gpt-oss-safeguard-20b`; `llm-gpt-oss-safeguard-20b/openai/v1/chat/completions` → **200**; `llm-clef-flash:predict` → **400** `Invalid payload format. Must contain a 'state' field.` (alive, still `:predict`-only); `llm-clef-flash` chat → 404; `llm-clef-omni/openai/v1/systemone` GET → **405** (route exists, wrong method), `llm-clef-omni` chat and `:predict` → 404. Deployment values (`helmfile.d/ml-services/llm/values-ml-serve-eqiad.yaml`) carry `--max-model-len`: `llm-qwen3-14b` 16384, `llm-qwen36-27b` 32768, `llm-qwen38-27b` **262144**, `llm-gpt-oss-safeguard-20b` 16384, `llm-clef-omni` 65536 — the 262,144 figure now has a deployment-settings source beside the Wikitech table, still with no long-prompt probe.
 - 2026-08-14: `llm-qwen3-14b` answered a simple one-sentence prompt in ~1.1 s, returning clean OpenAI-format JSON (`id`, `choices[].message.content`, `usage` with token counts). No API key was used.
 - 2026-10-07: 1-token public API smoke tests: `llm-qwen36-27b` → HTTP 200, `llm-qwen38-27b` → HTTP 200, `llm-gpt-oss-safeguard-20b` → HTTP 404 (`{"detail":"Not Found"}`).
 - 2026-10-07 quick 3-prompt comparison (non-streaming, `max_tokens=32`, same prompts): `llm-qwen36-27b` returned 3/3 HTTP 200 with median 0.653 s (range 0.205–0.753 s); `llm-qwen38-27b` returned 3/3 HTTP 200 with median 0.610 s (range 0.244–0.994 s). Both were responsive; no 429/5xx observed.

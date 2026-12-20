@@ -1,104 +1,189 @@
 {
- "generated_at": "2026-12-16T14:08:50Z",
+ "generated_at": "2026-12-19T20:57:16Z",
  "generator": "scripts/refresh-liftwing-surface.py",
  "models": {
   "article-country": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   },
   "article-descriptions": {
    "chat": 404,
    "exists": false,
-   "predict": 404
+   "predict": 404,
+   "routes": [],
+   "systemone": 404
   },
   "articlequality": {
    "chat": 404,
    "exists": true,
-   "predict": 500
+   "predict": 500,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   },
   "enwiki-articlequality": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   },
   "enwiki-damaging": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   },
   "enwiki-goodfaith": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   },
   "langid": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   },
   "llm-clef-flash": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
+  },
+  "llm-clef-omni": {
+   "chat": 404,
+   "exists": true,
+   "predict": 404,
+   "routes": [
+    "systemone"
+   ],
+   "systemone": 400
   },
   "llm-gpt-oss-safeguard-20b": {
-   "chat": 405,
+   "chat": 400,
    "exists": true,
-   "predict": 404
+   "predict": 404,
+   "routes": [
+    "chat",
+    "systemone"
+   ],
+   "systemone": 400
   },
   "llm-qwen3-14b": {
-   "chat": 405,
+   "chat": 400,
    "exists": true,
-   "predict": 404
+   "predict": 404,
+   "routes": [
+    "chat",
+    "systemone"
+   ],
+   "systemone": 400
   },
   "llm-qwen36-27b": {
-   "chat": 405,
+   "chat": 400,
    "exists": true,
-   "predict": 404
+   "predict": 404,
+   "routes": [
+    "chat",
+    "systemone"
+   ],
+   "systemone": 400
   },
   "llm-qwen38-27b": {
-   "chat": 405,
+   "chat": 400,
    "exists": true,
-   "predict": 404
+   "predict": 404,
+   "routes": [
+    "chat",
+    "systemone"
+   ],
+   "systemone": 400
   },
   "outlink-topic-model": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   },
   "readability": {
    "chat": 404,
    "exists": false,
-   "predict": 404
+   "predict": 404,
+   "routes": [],
+   "systemone": 404
   },
   "reference-need": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   },
   "reference-risk": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   },
   "revertrisk-language-agnostic": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   },
   "revertrisk-multilingual": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   },
   "revertrisk-wikidata": {
    "chat": 404,
    "exists": true,
-   "predict": 400
+   "predict": 400,
+   "routes": [
+    "predict"
+   ],
+   "systemone": 404
   }
  },
  "note": "Ground truth for LiftWing model ids cited in .claude/skills. Regenerate with scripts/refresh-liftwing-surface.py; verify-liftwing-models.py checks the docs against it offline.",
- "source": "live probes: POST /models/<id>:predict {} and GET /models/<id>/openai/v1/chat/completions",
- "user_agent": "WikipediaSkill/1.0 (https://github.com/fuzheado/Wikipedia-AI-Skills; andrew.lih@gmail.com) ContentGapResearch"
+ "source": "live probes (2026-12-19+): empty-body POST to :predict, /openai/v1/chat/completions and /openai/v1/systemone; 404 = route absent",
+ "user_agent": "HermesAgent/1.0 (https://en.wikipedia.org/wiki/User:Fuzheado) refresh-liftwing-surface"
 }

@@ -9,6 +9,7 @@ Offline throughout.
 """
 import importlib.util
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -190,5 +191,9 @@ def test_provenance_good_case_is_clean(tmp_path):
 
 
 def test_provenance_repo_is_clean():
+    # No pinned --today: the repo legitimately carries observations newer than any
+    # fixed date (2026-12-19 LiftWing re-probe), so pinning one turns a correct
+    # last_verified into a "future date" failure. Compare against the real day.
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     assert vp.main(["--skills-dir", str(REPO_ROOT / ".claude" / "skills"),
-                    "--today", "2026-12-17"]) == 0
+                    "--today", today]) == 0
