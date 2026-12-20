@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T00:00:00Z",
+ "generated_at": "2026-12-20T00:00:00Z",
  "note": "Canonical hard numbers asserted by the skill corpus. Extracted from the prose of .claude/skills and checked against the source URL on 2026-12-17. 'verification' records whether the value was fetched live from the source that day ('live') or taken from the cited document read-only ('read-only'). verify-claims.py compares numeric claims found by each entry's 'patterns' with canonical_value/unit; a per-line 'claim: allow - <reason>' marker suppresses a known intentional variant.",
  "entries": [
   {
@@ -293,6 +293,22 @@
     "llm-clef-omni[^\\n]{0,80}?\\|\\s*\\*{0,2}(?P<value>[\\d,]{4,})\\*{0,2}\\s*\\|"
    ],
    "note": "From Wikitech rev 2495017 (2026-12-17) and the deployment settings helmfile.d/ml-services/llm/values-ml-serve-eqiad.yaml (--max-model-len 65536), both read 2026-12-19. Not exercised with a 65K prompt."
+  },
+  {
+   "topic": "clef_questions_max",
+   "canonical_value": 64,
+   "unit": "questions per request",
+   "source_url": "https://docs.vllm.ai/en/latest/models/structured_decisions_models/",
+   "checked_at": "2026-12-20",
+   "verification": "live",
+   "aliases": [
+    "64 questions per request"
+   ],
+   "patterns": [
+    "at most (?P<value>\\d+) questions per request",
+    "(?P<value>\\d+)\\s+questions\\s+per\\s+request"
+   ],
+   "note": "vLLM structured-decisions limit; confirmed by probe 2026-12-19: 65 questions to llm-clef-omni returned 400 'questions: at most 64 for this model'. Same page gives 26 options per choice and 10 levels per score."
   }
  ]
 }

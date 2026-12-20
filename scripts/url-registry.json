@@ -1771,7 +1771,7 @@
    "classification": "unicode_domain_example"
   }
  },
- "generated_at": "2026-12-19T21:03:44Z",
+ "generated_at": "2026-12-20T01:24:44Z",
  "generator": "scripts/refresh-url-registry.py",
  "skip": {
   "example": "illustrative placeholder URLs",

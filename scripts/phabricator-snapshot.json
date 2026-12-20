@@ -1,6 +1,6 @@
 {
  "api_authenticated": false,
- "generated_at": "2026-12-17T02:28:52Z",
+ "generated_at": "2026-12-20T01:34:48Z",
  "generator": "scripts/refresh-phabricator-snapshot.py",
  "ids": {
   "T12345": {
@@ -238,6 +238,10 @@
   "T442971": {
    "http_status": 200,
    "title": "Update Citoid User-Agent to a current browser version"
+  },
+  "T446314": {
+   "http_status": 200,
+   "title": "Deploy Clef-Omni on Lift Wing"
   },
   "T66214": {
    "http_status": 200,

@@ -61,6 +61,46 @@ Answer fields by type: `noul` → `noul` (probability); `choice` → `choice` + 
 `llm-clef-flash` is also absent from `https://api.wikimedia.org/service/lw/specs/openapi.yaml`
 and does not appear in LiftWing Studio. Wikitech places it in the public API tier only.
 
+## Image input: the two clef servers are incompatible (measured 2026-12-19)
+
+Sending an image is where the two decision models are **not interchangeable** — and where neither
+the Wikitech page nor Phabricator T446314 says anything. Same bytes, two encodings, and each
+endpoint refuses the other's:
+
+| | `llm-clef-flash` (Wikimedia's custom model server) | `llm-clef-omni` (native vLLM `/v1/systemone`) |
+|---|---|---|
+| accepts | **bare base64 string**: `"images": ["iVBORw0KGgo…"]` | **URL or data URL**: `"images": ["data:image/jpeg;base64,iVBORw0KGgo…"]` |
+| rejects the other | data URL → `400 Image at index 0 is not valid base64: Only base64 data is allowed` | bare base64 → `400 media: The URL must be either a HTTP, data or file URL.` |
+
+Not "opposite" in any logical sense — omni's contract is the **wider** one (it also takes real
+`http(s)` and `file` URLs). The data URL is the same base64 with a `data:<mime>;base64,` prefix: no
+change to the bytes, ~22 extra characters.
+
+- **The field must be `images`.** `media` is accepted with HTTP 200 but **silently ignored**: you get
+  the text-only answer and `usage.input_tokens` falls back to the no-image baseline (175 vs 1,166 for
+  one 640 px JPEG + 7 questions). A silent drop, not an error.
+- **A wrong MIME type in the data URL is tolerated** (`image/png` on a JPEG still worked, same token
+  count), so vLLM sniffs the bytes rather than trusting the label. Use the honest type anyway.
+- **Assert the image arrived.** Because a dropped image is otherwise indistinguishable from a low
+  score (a text-only `face_visible` of 0.59–0.93 is not unusual), check `usage.input_tokens`: ~1,166
+  with a 640 px photo, ~175 without.
+
+**Why it is this way.** Flash's server (`src/models/decision_models/clef/model.py` in
+`machinelearning-liftwing-inference-services`) was written 2026-10-07, before vLLM supported decision
+models (vllm-project/vllm#61064 merged 2026-10-12, released in vLLM v0.32.0 on 2026-10-18), against
+Cloudflare's *Python* API where `images` are PIL images — its own code says "images are base64 strings
+rather than PIL images, because this arrives over HTTP". vLLM's endpoint is the generic one, so it
+takes URL-shaped media; its docs list "media URLs or data URLs" for Clef-2, Clef-Flash, Clef-Omni,
+Decision 3.0, DiffusionGemma, Kanana-2-v-decide, Liquid d1 and multimodal NextTokenStrategy models
+such as Qwen3.5. Cloudflare's own clef-omni API example also sends a data URL.
+
+**Migration risk.** Native Clef-Flash needs vLLM ≥0.33 (LiftWing's image is 0.32, per T446314). When
+flash moves to native vLLM its image contract becomes the URL/data-URL one, so a client that posts
+bare base64 today — as `wikiportraits-eval` does — will start getting 400s. Branch on the model now.
+
+Limits on the vLLM route (docs + probe): **64 questions per request**, 26 options per `choice`,
+10 levels per `score`; 65 questions → `400 questions: at most 64 for this model`.
+
 ## Guard rails (verbatim HTTP 400 bodies, re-verified 2026-10-16)
 
 - `{"error":"Invalid payload format. Must contain a 'state' field."}`

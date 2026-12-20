@@ -14,7 +14,7 @@ skill_discovery_hints:
   - keywords: ["translation", "content translation", "cross-language", "recommendation"]
   - keywords: ["LLM", "chat completions", "Qwen", "OpenAI-compatible", "text generation", "LiftWing Studio", "large language model"]
   - keywords: ["429", "rate limited", "rate limit", "Toolforge", "high-throughput", "burst", "LLM testing"]
-last_verified: 2026-12-19
+last_verified: 2026-12-20
 ---
 
 > 🛑 **Read this BEFORE writing a probe or a request.** The endpoint contracts are in
@@ -102,7 +102,8 @@ main docs (and the notes below) for anything current.
 
 Lift Wing hosts **three kinds of model**, and they do not share a calling convention: the
 **scoring models** (`:predict`, see the reference tables above), the **chat models** (OpenAI route,
-below), and **task-specific decision models** — `llm-clef-flash` (`:predict`-only) and `llm-clef-omni` (`/openai/v1/systemone`-only), neither answering chat completions
+below), and **task-specific decision models** — `llm-clef-flash` (`:predict`-only) and `llm-clef-omni` (`/openai/v1/systemone`-only), neither answering chat completions; note their image encodings differ — flash takes bare base64, omni takes a data URL, and
+neither accepts the other's form (see `references/clef-flash-decision-models.md`)
 and not in Studio ([`references/clef-flash-decision-models.md`](references/clef-flash-decision-models.md)).
 
 | Model | Card | Context | Notes |

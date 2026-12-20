@@ -81,6 +81,11 @@ chat model.** Use a route-specific test instead (GET a route: 405 = route exists
 | `llm-clef-flash` | ❌ 404 | ❌ (it uses `:predict`) | ✅ the only route — needs a `state` field (400 without) |
 | `llm-clef-omni` | ❌ 404 | ✅ the only route | ❌ 404 |
 
+**Images are encoded differently on the two clef models** (measured 2026-12-19): `llm-clef-flash`
+takes a bare base64 string, `llm-clef-omni` takes a URL or data URL, and each returns 400 for the
+other's form. The field is `images` — `media` is silently ignored (200, text-only answer). Details,
+the reason, and the migration risk: `clef-flash-decision-models.md`.
+
 **`systemone` is not a decision-model marker.** It answers for every model on the LLMInferenceService class: an empty POST returns 400 (validation) for the Qwen models and `llm-gpt-oss-safeguard-20b` as well, and a real call on 2026-12-19 returned HTTP 200 with a `structured_decision` from **`llm-qwen3-14b`** too. Only Wikitech's per-model table says which model is *documented* for structured decisions. Probe routes with an empty POST (404 = absent); a GET returning 405 proves nothing, because the gateway 405s every `/openai/v1/*` path on these models.
 
 Internal clients and deployment charts should use the in-cluster KServe endpoint
